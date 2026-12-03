@@ -12,9 +12,19 @@ framework-free JS, offline PWA), but its **own look**: it must not resemble the 
 - `book/NN-*.md`: the text, one file per step (`02-addim1-…` … `09-addim8-…`, appendices, `13-edebiyyat.md`).
   Made once by `python build/split_docx.py` (rerun only for a new docx: it overwrites `book/`).
 - `book/img/`: the 4 figures from the docx; each is to be replaced by an interactive version in `sims/`.
-- `sims/<name>.js`: one interactive tool per file (contract in `.claude/rules/sims.md`).
-- `design/`: the design concept (`konsept.html`) and tokens; the approved look lives in `.claude/rules/design.md`.
+- `sims/<name>.js`: one interactive tool per file (contract in `.claude/rules/sims.md`); shared helpers in
+  `sims/lib/` (`core.js`: PRNG, number format, canvas, lifecycle, RK4; `ui.js`: figure chrome), chrome CSS
+  `sims/sim.css`. `sims/index.html` is the gallery (`?only=chsh` for one tool).
+- `design/`: `tokens.css` (fonts, colours, base — shared), `konsept.html`, and `aletler.md` — the list of all ~40
+  illustrations/tools with status. Read `aletler.md` to pick the next tool; mark ✓ when one is done.
 - `build/`: scripts and `package.json` (KaTeX, fonts via npm). `libs/`, `fonts/`, `docs/`: vendored or built.
+
+## Check
+
+```bash
+cd build && npm test          # physics checks for every tool (build/test/physics.test.mjs)
+python -m http.server 8765    # from the repo root; then /sims/ and /design/konsept.html (launch config "site")
+```
 
 Details load by themselves when a matching file is opened (`.claude/rules/`): `content.md` (book format, math,
 figures, references), `sims.md` (tool contract), `design.md` (look and tokens).

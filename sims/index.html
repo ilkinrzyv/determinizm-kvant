@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alətlər qalereyası</title>
+<link rel="stylesheet" href="../design/tokens.css">
+<link rel="stylesheet" href="../libs/katex-0.16.22/katex.min.css">
+<link rel="stylesheet" href="sim.css">
+<style>
+  main{max-width:60rem;margin:0 auto;padding:1.5rem 1rem 5rem}
+  header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:1rem}
+  h1{font:300 2.2rem/1 var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;margin:0}
+  nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
+  nav a{font:500 .7rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink-2);
+    border:1px solid var(--rule);border-radius:999px;padding:.35rem .7rem}
+  nav a:hover{border-color:var(--ink-3)}
+  .err{color:var(--born);font-family:var(--font-mono);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><div class="mono">Hazırlanma səhifəsi · hər alət ayrıca</div><h1>Alətlər qalereyası</h1></div>
+    <button id="theme" type="button">Gecə</button>
+  </header>
+  <nav id="nav"></nav>
+  <div id="list"></div>
+</main>
+<script type="module">
+// name → section; order follows the book. ?only=chsh shows one tool.
+const SIMS = [
+  ["xaos", "1.4"], ["born", "3.4"], ["iki-yariq", "3.8"], ["modlin", "4.3"],
+  ["chsh", "5.3"], ["peres-mermin", "5.6"], ["bom", "6.2"], ["movqe", "8"],
+];
+const only = new URLSearchParams(location.search).get("only");
+const list = document.getElementById("list"), nav = document.getElementById("nav");
+window.mounted = {};
+for (const [name, sec] of SIMS) {
+  nav.append(Object.assign(document.createElement("a"), { href: "?only=" + name, textContent: sec + " · " + name }));
+  if (only && only !== name) continue;
+  const fig = document.createElement("figure");
+  fig.id = name;
+  list.append(fig);
+  import("./" + name + ".js")
+    .then((m) => { window.mounted[name] = m.default(fig, {}); })
+    .catch((e) => { fig.innerHTML = `<p class="err">${name}: ${e.message}</p>`; console.error(e); });
+}
+const btn = document.getElementById("theme");
+const dark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+const sync = () => { btn.textContent = dark() ? "Gündüz" : "Gecə"; };
+btn.onclick = () => { document.documentElement.dataset.theme = dark() ? "light" : "dark"; sync(); };
+sync();
+</script>
+</body>
+</html>
