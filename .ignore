@@ -1,0 +1,6 @@
+# generated or vendored: search the sources instead (ripgrep skips these)
+docs/
+libs/
+fonts/
+dist/
+source/

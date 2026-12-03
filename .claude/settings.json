@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/source/**)",
+      "Read(/docs/**)",
+      "Read(/libs/**)",
+      "Read(/fonts/**)",
+      "Read(/build/node_modules/**)",
+      "Read(/dist/**)"
+    ]
+  }
+}

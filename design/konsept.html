@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dizayn konsepti — Determinizm və indeterminizm</title>
+<link rel="stylesheet" href="../libs/katex-0.16.22/katex.min.css">
+<style>
+/* ---------- fonts (vendored, offline) ---------- */
+@font-face{font-family:"Fraunces";src:url(../fonts/fraunces-latin-full-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fraunces";src:url(../fonts/fraunces-latin-ext-full-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Fraunces";font-style:italic;src:url(../fonts/fraunces-latin-full-italic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:"Fraunces";font-style:italic;src:url(../fonts/fraunces-latin-ext-full-italic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-ext-opsz-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";font-style:italic;src:url(../fonts/newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:"Newsreader";font-style:italic;src:url(../fonts/newsreader-latin-ext-opsz-italic.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}
+@font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}
+
+/* ---------- tokens ---------- */
+:root{
+  --paper:#F3EEE4; --paper-2:#E9E2D3; --ink:#1A1916; --ink-2:#5A554C; --ink-3:#8C8577; --rule:#D3CAB7;
+  --laplas:#25368A; --laplas-soft:rgba(37,54,138,.16);
+  --born:#C4461C;   --born-soft:rgba(196,70,28,.14);
+  --font-display:"Fraunces",Georgia,serif; --font-text:"Newsreader",Georgia,serif; --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --measure:38rem; --margin:15rem; --gutter:3rem;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E1013; --paper-2:#171A20; --ink:#ECE6D8; --ink-2:#ACA595; --ink-3:#77716A; --rule:#2A2F37;
+  --laplas:#93A8FF; --laplas-soft:rgba(147,168,255,.2); --born:#FF7D4E; --born-soft:rgba(255,125,78,.2); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1013; --paper-2:#171A20; --ink:#ECE6D8; --ink-2:#ACA595; --ink-3:#77716A; --rule:#2A2F37;
+  --laplas:#93A8FF; --laplas-soft:rgba(147,168,255,.2); --born:#FF7D4E; --born-soft:rgba(255,125,78,.2); color-scheme:dark}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.1875rem/1.62 var(--font-text);font-optical-sizing:auto;
+  font-kerning:normal;text-rendering:optimizeLegibility;transition:background .4s,color .4s}
+::selection{background:var(--born-soft)}
+a{color:inherit}
+.mono{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.wrap{max-width:calc(var(--measure) + var(--margin) + var(--gutter));margin:0 auto;padding:0 1rem}
+.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:.7rem 1.25rem;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.topbar b{font:600 .95rem var(--font-display);letter-spacing:.01em}
+button{font:500 .72rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:transparent;
+  border:1px solid var(--rule);border-radius:999px;padding:.45rem .85rem;cursor:pointer;transition:border-color .2s,background .2s}
+button:hover{border-color:var(--ink-3)}
+button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--born);outline-offset:2px}
+
+/* ---------- cover ---------- */
+.cover{min-height:calc(100svh - 3rem);display:grid;grid-template-rows:auto 1fr auto;padding:3rem 1.25rem 2rem;max-width:72rem;margin:0 auto}
+.cover h1{font:300 clamp(2.6rem,7.4vw,6.2rem)/.95 var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;
+  letter-spacing:-.02em;margin:1.2rem 0 0;max-width:14ch}
+.cover h1 em{font-style:italic;font-weight:300;color:var(--born)}
+.cover h1 .l{color:var(--laplas)}
+.cover .sub{font:italic 300 clamp(1.15rem,2.2vw,1.6rem)/1.3 var(--font-display);color:var(--ink-2);margin:1rem 0 0;max-width:34ch}
+.plate{position:relative;margin-top:2rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1rem 0}
+.plate canvas{display:block;width:100%;height:clamp(180px,28vh,300px)}
+.plate .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.5rem;align-items:baseline;margin-top:.6rem}
+.plate .cap p{margin:0;font-size:.95rem;color:var(--ink-2);max-width:46ch}
+.legend{display:flex;gap:.5rem;flex-wrap:wrap}
+.sw{display:inline-block;width:1.6em;height:.18em;vertical-align:middle;background:var(--laplas);margin-right:.4em}
+.sw.d{height:.5em;width:.5em;border-radius:50%;background:var(--born)}
+.byline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+
+/* ---------- steps trajectory ---------- */
+.steps{max-width:72rem;margin:4rem auto 0;padding:0 1.25rem}
+.steps h2,.sec-h{font:400 clamp(1.6rem,3.4vw,2.4rem)/1.1 var(--font-display);font-variation-settings:"SOFT" 60,"opsz" 96;margin:.4rem 0 1rem}
+.traj-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#traj{width:100%;min-width:760px;height:auto;display:block;overflow:visible}
+#traj .node{cursor:pointer}
+#traj .node circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
+#traj .node:hover circle,#traj .node.on circle{fill:var(--ink)}
+#traj .node text{font:500 11px var(--font-mono);fill:var(--ink-2);letter-spacing:.06em}
+#traj .node .t{font:400 15px var(--font-display);fill:var(--ink);letter-spacing:0}
+.traj-note{display:flex;justify-content:space-between;color:var(--ink-3)}
+
+/* ---------- chapter ---------- */
+.chapter{margin-top:6rem;border-top:1px solid var(--rule);padding-top:3rem}
+.opener{display:grid;grid-template-columns:auto 1fr;gap:0 1.5rem;align-items:end;max-width:72rem;margin:0 auto;padding:0 1.25rem}
+.numeral{font:200 clamp(7rem,20vw,13rem)/.78 var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;color:var(--laplas);
+  background:linear-gradient(180deg,var(--laplas) 55%,var(--born) 55%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.opener h2{font:400 clamp(1.6rem,3.6vw,2.6rem)/1.08 var(--font-display);font-variation-settings:"SOFT" 50,"opsz" 96;margin:.3rem 0 .5rem;max-width:22ch}
+.opener h2 i{color:var(--ink-2)}
+.prose{display:grid;grid-template-columns:minmax(0,var(--measure)) var(--margin);gap:0 var(--gutter);max-width:72rem;margin:2.5rem auto 0;padding:0 1.25rem;
+  justify-content:center}
+.prose > *{grid-column:1}
+.prose h3{font:500 1.35rem/1.25 var(--font-display);font-variation-settings:"opsz" 36;margin:2.6rem 0 .6rem}
+.prose h3 .n{font:500 .8rem var(--font-mono);color:var(--born);letter-spacing:.06em;margin-right:.7em;vertical-align:.15em}
+.prose p{margin:0 0 1.05rem;hyphens:auto}
+.prose .lead{font-size:1.3rem;line-height:1.5;color:var(--ink-2)}
+.prose .lead::first-letter{font:400 3.6em/.8 var(--font-display);float:left;margin:.08em .1em 0 0;color:var(--laplas);font-variation-settings:"WONK" 1,"SOFT" 100}
+.prose ul{padding-left:1.1rem;margin:0 0 1rem}
+.prose li{margin:.35rem 0}
+.prose li::marker{color:var(--born)}
+.eq{margin:1.4rem 0;padding:1rem 0;overflow-x:auto;border-top:1px dashed var(--rule);border-bottom:1px dashed var(--rule);text-align:center}
+.eq .katex{font-size:1.12em}
+.side{grid-column:2;font-size:.86rem;line-height:1.45;color:var(--ink-2);border-left:2px solid var(--rule);padding:.1rem 0 .1rem .8rem;align-self:start;margin-top:.3rem}
+.side .mono{display:block;margin-bottom:.25rem}
+.side.ref{border-color:var(--laplas)}
+.side.term{border-color:var(--born)}
+.term-w{text-decoration:underline dotted var(--born);text-underline-offset:.22em;text-decoration-thickness:1.5px;cursor:help}
+.cite{font:500 .78em var(--font-mono);color:var(--laplas);text-decoration:none;border-bottom:1px solid var(--laplas-soft)}
+.wide{grid-column:1 / -1}
+
+/* ---------- figure / sim ---------- */
+figure.sim{margin:2.2rem 0;padding:1.2rem;background:var(--paper-2);border-radius:14px;border:1px solid var(--rule)}
+.sim-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}
+.sim-head b{font:500 1.05rem var(--font-display)}
+.sim-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;align-items:center}
+.sim-body canvas{width:100%;display:block;touch-action:none}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.9rem}
+.controls label{font:500 .72rem var(--font-mono);color:var(--ink-2);letter-spacing:.05em;display:flex;align-items:center;gap:.6rem;flex:1 1 14rem}
+input[type=range]{flex:1;accent-color:var(--laplas)}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:.9rem}
+.readout div{border-top:1px solid var(--rule);padding-top:.4rem}
+.readout span{display:block;font:500 .66rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.readout output{font:500 1.15rem var(--font-mono);font-variant-numeric:tabular-nums}
+.readout .l{color:var(--laplas)} .readout .b{color:var(--born)}
+figcaption{font-size:.92rem;color:var(--ink-2);margin-top:.9rem;line-height:1.45}
+
+/* ---------- system strip ---------- */
+.system{max-width:72rem;margin:6rem auto 4rem;padding:2.5rem 1.25rem 0;border-top:1px solid var(--rule)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+.swatches{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+.swatches i{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--rule)}
+.specimen{font:300 2.6rem/1.05 var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;margin:.3rem 0}
+.feat{list-style:none;padding:0;margin:0}
+.feat li{padding:.55rem 0;border-bottom:1px solid var(--rule);font-size:1rem}
+.feat b{font-weight:600}
+.system p{font-size:1rem;color:var(--ink-2)}
+
+@media (max-width:980px){
+  .prose{grid-template-columns:minmax(0,1fr)}
+  .side{grid-column:1;margin:-.2rem 0 1.2rem}
+  .grid3{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:1.06rem}
+  .topbar .mono{display:none}
+  .traj-note{flex-direction:column;gap:.3rem}
+  .sim-body{grid-template-columns:1fr}
+  .opener{grid-template-columns:1fr}
+  .numeral{font-size:6rem}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <b>Determinizm <span style="color:var(--ink-3)">/</span> indeterminizm</b>
+  <div class="legend">
+    <span class="mono" style="align-self:center">Dizayn konsepti · v0</span>
+    <button id="theme" aria-label="Rəng rejimi">Gecə</button>
+  </div>
+</header>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div class="mono">Magistr dissertasiyası · Fəlsəfə · 2026</div>
+  <div>
+    <h1><span class="l">Determinizm</span> və <em>indeterminizm</em></h1>
+    <p class="sub">kvant fizikası işığında — addım-addım fəlsəfi təhlil</p>
+
+    <div class="plate">
+      <canvas id="plate" aria-label="Tək elektron interferensiyası: nöqtələr bir-bir toplanır, xətt isə Şrödinger tənliyinin proqnozudur" role="img"></canvas>
+      <div class="cap">
+        <p><span class="mono">Lövhə 0 · iki yarıq</span><br>
+        Elektronlar bir-bir gəlir. <span class="sw"></span>Xətt — Şrödinger tənliyinin dəqiq, deterministik proqnozu.
+        <span class="sw d"></span>Nöqtələr — Born qaydasının hər dəfə təsadüfi nəticəsi.</p>
+        <div class="legend">
+          <button id="layerL" aria-pressed="true">Laplas qatı</button>
+          <button id="layerB" aria-pressed="true">Born qatı</button>
+          <span class="mono" style="align-self:center">N = <span id="nCount">0</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="byline"><span>İlkin Rzayev</span><span class="mono">19 oktyabr 2026</span></div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section class="steps">
+  <div class="mono">Marşrut</div>
+  <h2>Səkkiz addım</h2>
+  <div class="traj-scroll"><svg id="traj" viewBox="0 0 1000 210" role="img" aria-label="Səkkiz addımın xəritəsi"></svg></div>
+  <div class="traj-note mono"><span>Xətt: qanunlar</span><span>Nöqtələr: ehtimal · 3-cü addımdan sonra ikisi birlikdə</span></div>
+</section>
+
+<!-- ============ SAMPLE CHAPTER ============ -->
+<article class="chapter">
+  <div class="opener">
+    <div class="numeral" aria-hidden="true">3</div>
+    <div>
+      <div class="mono">3-cü addım · Formalizm</div>
+      <h2>Kvant mexanikasının formal strukturu: <i>deterministik nüvə və ehtimali qabıq</i></h2>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p class="lead">Kvant mexanikası eyni zamanda həm deterministik, həm də indeterministik nəzəriyyədir: halın təkamülü tam deterministikdir, ölçmə nəticələri isə yalnız ehtimalla verilir.</p>
+
+    <h3><span class="n">3.2</span>Superpozisiya</h3>
+    <p>Elektron “yuxarı” və “aşağı” halların <span class="term-w">superpozisiyasında</span> ola bilər:</p>
+    <aside class="side term"><span class="mono">Termin</span><b>Superpozisiya</b> · <i>superposition</i><br>Kvant hallarının xətti kombinasiyası.</aside>
+    <div class="eq" data-tex="\left| \psi \right\rangle = \alpha\,\left| \uparrow \right\rangle + \beta\,\left| \downarrow \right\rangle,\qquad|\alpha|^{2} + |\beta|^{2} = 1"></div>
+    <p>Burada α və β kompleks ədədlərdir və <span class="term-w">ehtimal amplitudaları</span> adlanır. Superpozisiya “elektron əslində ya yuxarı, ya aşağıdır, biz sadəcə bilmirik” demək deyil.</p>
+
+    <h3><span class="n">3.3</span>Şrödinger tənliyi: deterministik təkamül</h3>
+    <div class="eq" data-tex="i\hslash\,\frac{\partial}{\partial t}\,\left| \psi(t) \right\rangle = \widehat{H}\,\left| \psi(t) \right\rangle\quad \Longrightarrow \quad\left| \psi(t) \right\rangle = e^{- i\widehat{H}t/\hslash}\,\left| \psi(0) \right\rangle"></div>
+    <p>Dalğa funksiyası səviyyəsində kvant mexanikası Laplas üçün ideal mənzərədir. <a class="cite" href="#">Erman (2007)</a> qeyd edir ki, bu səviyyədə kvant mexanikası bəzi baxımlardan klassik mexanikadan daha “səliqəli” deterministikdir.</p>
+    <aside class="side ref"><span class="mono">Ədəbiyyat</span>Earman, J. (2007). Aspects of determinism in modern physics. In <i>Philosophy of Physics, Part B</i>, 1369–1434. Elsevier.</aside>
+
+    <h3><span class="n">3.4</span>Ölçmə və Born qaydası: ehtimal</h3>
+    <p>Spin ölçüldükdə nəticə ya ↑, ya da ↓ olur, heç vaxt superpozisiya müşahidə olunmur. Nəticənin ehtimalı <span class="term-w">Born qaydası</span> ilə verilir:</p>
+    <aside class="side term"><span class="mono">Termin</span><b>Born qaydası</b> · <i>Born rule</i><br>Ölçmə ehtimalı amplitudanın modulunun kvadratına bərabərdir.</aside>
+    <div class="eq" data-tex="P( \uparrow ) = \left| \left\langle \uparrow \middle| \psi \right\rangle \right|^{2} = |\alpha|^{2},\qquad P( \downarrow ) = |\beta|^{2}"></div>
+
+    <figure class="sim wide">
+      <div class="sim-head"><b>Born qaydası əlinizdə</b><span class="mono">Alət 3.4</span></div>
+      <div class="sim-body">
+        <canvas id="bornState" height="300" aria-label="Hal vektoru: çevirmək üçün sürüşdürün"></canvas>
+        <canvas id="bornHist" height="300" aria-label="Ölçmə nəticələrinin histoqramı"></canvas>
+      </div>
+      <div class="controls">
+        <label>θ <input id="theta" type="range" min="0" max="90" value="45" step="1"><output id="thetaOut">45°</output></label>
+        <button id="m1">Bir dəfə ölç</button>
+        <button id="m100">100 dəfə</button>
+        <button id="mReset">Sıfırla</button>
+      </div>
+      <div class="readout">
+        <div><span>Proqnoz |α|²</span><output id="pPred" class="l">0,50</output></div>
+        <div><span>Tezlik ↑</span><output id="pFreq" class="b">—</output></div>
+        <div><span>Ölçmə sayı</span><output id="nMeas">0</output></div>
+      </div>
+      <figcaption>Vektoru sürüşdürün. Kvadratların sahəsi |α|² və |β|²-dir; cəmləri həmişə 1 (Pifaqor). Xətt nə qədər dəqiq olsa da, növbəti ölçmənin nəticəsini heç nə demir — yalnız çoxlu ölçmədə tezlik proqnoza yaxınlaşır.</figcaption>
+    </figure>
+
+    <p>Məsələn, α = β = 1/√2 olduqda hər nəticənin ehtimalı 50%-dir. Eyni şəkildə hazırlanmış min elektronun təxminən yarısı ↑, yarısı ↓ verəcək. Lakin konkret elektronun hansı nəticəni verəcəyini nəzəriyyə müəyyən etmir.</p>
+  </div>
+</article>
+
+<!-- ============ SYSTEM ============ -->
+<section class="system">
+  <div class="mono">Dizayn sistemi</div>
+  <h2 class="sec-h">İki qat: Laplas və Born</h2>
+  <div class="grid3">
+    <div>
+      <div class="mono">Rənglər</div>
+      <div class="swatches"><i style="background:var(--paper)"></i><i style="background:var(--ink)"></i><i style="background:var(--laplas)"></i><i style="background:var(--born)"></i></div>
+      <p><b style="color:var(--laplas)">Laplas göyü</b> — qanunlar, ψ, trayektoriyalar: həmişə nazik xətt.<br><b style="color:var(--born)">Born qızılı</b> — ölçmə, təsadüf, nəticə: həmişə nöqtə. Kağız və mürəkkəb fon; gecə rejimi “qaranlıq laboratoriya”.</p>
+    </div>
+    <div>
+      <div class="mono">Şriftlər</div>
+      <div class="specimen">Ə ə Ğ ğ Ş ş<br>I ı İ i</div>
+      <p><b>Fraunces</b> — başlıqlar, “yumşaq” oxlu antik-elmi xarakter. <b>Newsreader</b> — uzun oxu üçün mətn. <b style="font-family:var(--font-mono);font-weight:500">JetBrains Mono</b> — rəqəmlər, etiketlər, alət idarəsi.</p>
+    </div>
+    <div>
+      <div class="mono">Xüsusi imkanlar</div>
+      <ul class="feat">
+        <li><b>Kənar qeydlər</b> — terminlər, istinadlar, “bax: 6.2” önbaxışı haşiyədə</li>
+        <li><b>Müdafiə rejimi</b> — <kbd>P</kbd> düyməsi: hər bölmə alətləri ilə slayda çevrilir</li>
+        <li><b>Arqument xəritəsi</b> — 8-ci addımın iddia / etiraz / cavab qrafı</li>
+        <li><b>Mövqe seçici</b> — fərziyyələri seç, A və ya B mövqeyinə gəl</li>
+        <li><b>Oflayn PWA</b> — internetsiz, telefona quraşdırılır</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script src="../libs/katex-0.16.22/katex.min.js"></script>
+<script>
+/* ---------- helpers ---------- */
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt = (x, d = 2) => x.toFixed(d).replace(".", ",");
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fit(cv){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);
+  const g=cv.getContext("2d");g.setTransform(d,0,0,d,0,0);return {g,w:r.width,h:r.height}}
+
+/* ---------- KaTeX ---------- */
+document.querySelectorAll("[data-tex]").forEach(el => katex.render(el.dataset.tex, el, {displayMode:true, throwOnError:false}));
+
+/* ---------- theme ---------- */
+const themeBtn = document.getElementById("theme");
+function isDark(){const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+function syncTheme(){themeBtn.textContent=isDark()?"Gündüz":"Gecə"}
+themeBtn.onclick=()=>{document.documentElement.dataset.theme=isDark()?"light":"dark";syncTheme();redrawAll()};
+syncTheme();
+
+/* ---------- plate: single-electron double slit ---------- */
+const plate = document.getElementById("plate");
+const P = {dots:[], N:0, showL:true, showB:true, rnd:mulberry32(7)};
+// intensity on screen, x in [-1,1]: two-slit fringes under a single-slit envelope
+const I = x => { const a = 3.1*x, s = a===0?1:Math.sin(a)/a; return Math.cos(11.5*x)**2 * s*s; };
+function sampleX(){ for(;;){ const x=P.rnd()*2-1; if(P.rnd()<I(x)) return x; } }
+function drawPlate(){
+  const {g,w,h}=fit(plate); const L=css("--laplas"), B=css("--born"), R=css("--rule");
+  const base=h*.92, top=h*.06, curveH=h*.42;
+  g.clearRect(0,0,w,h);
+  g.strokeStyle=R; g.lineWidth=1; g.beginPath(); g.moveTo(0,base+.5); g.lineTo(w,base+.5); g.stroke();
+  if(P.showB){ g.fillStyle=B; for(const d of P.dots){ g.globalAlpha=.75; g.beginPath(); g.arc((d.x+1)/2*w, top+curveH+18+d.y*(base-top-curveH-26), 1.15,0,7); g.fill(); } g.globalAlpha=1; }
+  if(P.showL){ g.strokeStyle=L; g.lineWidth=1.4; g.beginPath();
+    for(let i=0;i<=w;i++){ const x=i/w*2-1, y=top+curveH-I(x)*curveH; i?g.lineTo(i,y):g.moveTo(i,y); } g.stroke();
+    g.fillStyle=L; g.font=`500 11px ${css("--font-mono")}`; g.fillText("|ψ(x)|²", 8, top+12); }
+  document.getElementById("nCount").textContent=P.N.toLocaleString("az");
+}
+function stepPlate(){
+  const k = Math.min(1+Math.floor(P.N/60), 28);
+  for(let i=0;i<k;i++){ P.dots.push({x:sampleX(), y:P.rnd()}); P.N++; }
+  if(P.N>9000){ P.dots=[]; P.N=0; }
+  drawPlate();
+}
+let plateOn=true;
+new IntersectionObserver(e=>{plateOn=e[0].isIntersecting}).observe(plate);
+if(reduce){ for(let i=0;i<4000;i++){P.dots.push({x:sampleX(),y:P.rnd()});P.N++;} drawPlate(); }
+else (function loop(){ if(plateOn) stepPlate(); requestAnimationFrame(loop); })();
+for(const [id,key] of [["layerL","showL"],["layerB","showB"]]){
+  const b=document.getElementById(id); b.onclick=()=>{P[key]=!P[key]; b.setAttribute("aria-pressed",P[key]); drawPlate();};
+}
+
+/* ---------- trajectory of eight steps ---------- */
+const STEPS=["Anlayışlar","Tarix","Formalizm","Ölçmə problemi","Bell teoremi","İnterpretasiyalar","Fəlsəfi nəticələr","Müzakirə"];
+function drawTraj(){
+  const svg=document.getElementById("traj"), ns="http://www.w3.org/2000/svg", rnd=mulberry32(3);
+  svg.innerHTML="";
+  const X=i=>60+i*(880/7), Y=i=>105+Math.sin(i*0.9)*28;
+  const path=t=>{const i=Math.min(6.999,t*7),k=Math.floor(i),f=i-k,s=f*f*(3-2*f);return [X(k)+(X(k+1)-X(k))*f, Y(k)+(Y(k+1)-Y(k))*s]};
+  // law line: whole route
+  let d=""; for(let t=0;t<=1.0001;t+=.004){const [x,y]=path(t);d+=(d?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}
+  const line=document.createElementNS(ns,"path"); line.setAttribute("d",d); line.setAttribute("fill","none");
+  line.setAttribute("stroke","var(--laplas)"); line.setAttribute("stroke-width","1.4"); svg.appendChild(line);
+  // probability halo: grows after step 3
+  const g=document.createElementNS(ns,"g"); g.setAttribute("fill","var(--born)");
+  for(let n=0;n<900;n++){const t=2/7+rnd()*(5/7), spread=4+(t-2/7)*70; const [x,y]=path(t);
+    const u=(rnd()+rnd()+rnd()-1.5)/1.5;
+    const c=document.createElementNS(ns,"circle"); c.setAttribute("cx",x.toFixed(1)); c.setAttribute("cy",(y+u*spread).toFixed(1));
+    c.setAttribute("r","1.1"); c.setAttribute("opacity",(0.25+0.5*rnd()).toFixed(2)); g.appendChild(c);}
+  svg.appendChild(g);
+  STEPS.forEach((s,i)=>{const n=document.createElementNS(ns,"g"); n.setAttribute("class","node"+(i===2?" on":"")); n.setAttribute("tabindex","0");
+    n.innerHTML=`<circle cx="${X(i)}" cy="${Y(i)}" r="7"/><text x="${X(i)}" y="${Y(i)-46}" text-anchor="middle">${i+1}-ci addım</text>`+
+      `<text class="t" x="${X(i)}" y="${Y(i)+(i%2?-24:34)+ (i%2?0:0)}" text-anchor="middle">${s}</text>`;
+    svg.appendChild(n);});
+  svg.querySelectorAll(".node text:not(.t)").forEach((t,i)=>{t.textContent=`${i+1}`.padStart(2,"0")+" ·";});
+}
+
+/* ---------- Born sim ---------- */
+const S={theta:45, up:0, down:0, rnd:mulberry32(42), recent:[]};
+const stC=document.getElementById("bornState"), hC=document.getElementById("bornHist");
+const prob=()=>Math.cos(S.theta*Math.PI/180)**2;
+function drawState(){
+  const {g,w,h}=fit(stC); const L=css("--laplas"),B=css("--born"),I2=css("--ink-3"),R=css("--rule"),soft=css("--laplas-soft"),bs=css("--born-soft");
+  const r=Math.min((w-70)/2,h*.7), ox=r+16, oy=h*.88;
+  const a=Math.cos(S.theta*Math.PI/180), b=Math.sin(S.theta*Math.PI/180);
+  g.clearRect(0,0,w,h);
+  g.fillStyle=soft; g.fillRect(ox-a*r,oy-a*r,a*r,a*r);              // |α|² square on ↑ axis
+  g.fillStyle=bs;   g.fillRect(ox,oy-b*r,b*r,b*r);                   // |β|² square on ↓ axis
+  g.strokeStyle=R; g.lineWidth=1; g.beginPath(); g.arc(ox,oy,r,-Math.PI/2,0); g.stroke();
+  g.strokeStyle=I2; g.beginPath(); g.moveTo(ox,oy); g.lineTo(ox,oy-r-14); g.moveTo(ox,oy); g.lineTo(ox+r+14,oy); g.stroke();
+  g.setLineDash([3,4]); g.strokeStyle=L; g.beginPath(); g.moveTo(ox+b*r,oy-a*r); g.lineTo(ox,oy-a*r); g.moveTo(ox+b*r,oy-a*r); g.lineTo(ox+b*r,oy); g.stroke(); g.setLineDash([]);
+  g.strokeStyle=L; g.lineWidth=2.2; g.beginPath(); g.moveTo(ox,oy); g.lineTo(ox+b*r,oy-a*r); g.stroke();
+  g.fillStyle=L; g.beginPath(); g.arc(ox+b*r,oy-a*r,7,0,7); g.fill();
+  const f=css("--font-mono"); g.font=`500 12px ${f}`; g.fillStyle=css("--ink-2");
+  g.fillText("|↑⟩",ox-12,oy-r-20); g.fillText("|↓⟩",ox+r+18,oy+4);
+  g.fillStyle=L; g.fillText("|ψ⟩",ox+b*r+10,oy-a*r-8);
+  g.save();g.translate(ox-8,oy-a*r/2);g.rotate(-Math.PI/2);g.textAlign="center";g.fillText("α = "+fmt(a),0,0);g.restore();
+  g.fillStyle=css("--ink-2");g.textAlign="center";g.fillText("|α|²",ox-a*r/2,oy-a*r/2+4);g.fillText("|β|²",ox+b*r/2,oy-b*r/2+4);g.textAlign="start";
+  g.fillStyle=B; g.textAlign="center"; g.fillText("β = "+fmt(b),ox+b*r/2,oy+18); g.textAlign="start";
+}
+function drawHist(){
+  const {g,w,h}=fit(hC); const L=css("--laplas"),B=css("--born"),R=css("--rule"),f=css("--font-mono");
+  g.clearRect(0,0,w,h);
+  const n=S.up+S.down, base=h*.86, top=h*.1, cols=[w*.3,w*.7], bw=w*.26, H=base-top;
+  g.strokeStyle=R; g.beginPath(); g.moveTo(w*.08,base+.5); g.lineTo(w*.92,base+.5); g.stroke();
+  // stacked dots: each column fills a grid; height ~ fraction of total
+  [S.up,S.down].forEach((c,j)=>{
+    const frac=n?c/n:0, hh=frac*H; const per=Math.max(1,Math.ceil(n/1200));
+    g.fillStyle=B; const cells=Math.ceil(c/per), colsN=12, rows=Math.max(1,Math.ceil(cells/colsN));
+    for(let k=0;k<cells;k++){const cx=cols[j]-bw/2+((k%colsN)+.5)*bw/colsN, cy=base-(Math.floor(k/colsN)+.5)*(hh/rows||0);
+      g.globalAlpha=.85; g.beginPath(); g.arc(cx,cy,Math.min(2.6,bw/colsN/2.4),0,7); g.fill();}
+    g.globalAlpha=1;
+  });
+  const p=[prob(),1-prob()];
+  g.strokeStyle=L; g.lineWidth=1.6; p.forEach((q,j)=>{const y=base-q*H; g.beginPath(); g.moveTo(cols[j]-bw/2-8,y); g.lineTo(cols[j]+bw/2+8,y); g.stroke();});
+  g.font=`500 12px ${f}`; g.fillStyle=css("--ink-2"); g.textAlign="center";
+  g.fillText("↑",cols[0],base+20); g.fillText("↓",cols[1],base+20);
+  g.fillStyle=L; g.textAlign="left"; g.fillText("proqnoz",w*.08,top-4);
+  g.textAlign="start";
+}
+function readout(){
+  document.getElementById("pPred").textContent=fmt(prob());
+  const n=S.up+S.down; document.getElementById("pFreq").textContent=n?fmt(S.up/n):"—";
+  document.getElementById("nMeas").textContent=n;
+  document.getElementById("thetaOut").textContent=S.theta+"°";
+}
+function measure(k){ for(let i=0;i<k;i++){ S.rnd()<prob()?S.up++:S.down++; } drawHist(); readout(); }
+function setTheta(t){ S.theta=Math.max(0,Math.min(90,Math.round(t))); document.getElementById("theta").value=S.theta; S.up=S.down=0; drawState(); drawHist(); readout(); }
+document.getElementById("theta").oninput=e=>setTheta(+e.target.value);
+document.getElementById("m1").onclick=()=>measure(1);
+document.getElementById("m100").onclick=()=>measure(100);
+document.getElementById("mReset").onclick=()=>{S.up=S.down=0;S.rnd=mulberry32((Math.random()*1e9)|0);drawHist();readout();};
+// drag the state vector
+stC.addEventListener("pointerdown",e=>{stC.setPointerCapture(e.pointerId);dragS(e)});
+stC.addEventListener("pointermove",e=>{if(e.buttons)dragS(e)});
+function dragS(e){const r=stC.getBoundingClientRect(),R=Math.min((r.width-70)/2,r.height*.7),ox=R+16,oy=r.height*.88;
+  const x=e.clientX-r.left-ox,y=oy-(e.clientY-r.top); setTheta(Math.atan2(Math.max(0,x),Math.max(0,y))*180/Math.PI);}
+stC.style.height="300px"; hC.style.height="300px";
+
+function redrawAll(){ drawPlate(); drawTraj(); drawState(); drawHist(); }
+new ResizeObserver(()=>{drawPlate();drawState();drawHist();}).observe(document.body);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{syncTheme();redrawAll();});
+document.fonts.ready.then(redrawAll);
+drawTraj(); readout();
+</script>
+</body>
+</html>
