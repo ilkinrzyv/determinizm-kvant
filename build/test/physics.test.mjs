@@ -18,6 +18,10 @@ import * as decay from "../../sims/parcalanma.js";
 import * as norton from "../../sims/norton.js";
 import * as blox from "../../sims/blox.js";
 import * as hup from "../../sims/qeyri-mueyyenlik.js";
+import * as korr from "../../sims/korrelyasiya.js";
+import * as dek from "../../sims/dekogerensiya.js";
+import * as laplas from "../../sims/laplas.js";
+import * as dun from "../../sims/dunyalar.js";
 
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`);
 
@@ -188,4 +192,43 @@ test("3.7 uncertainty: Gaussian Δx·Δp = ħ/2 for every width, other shapes mo
   const psi = hup.packet("qauss", 1), rnd = mulberry32(6);
   const xs = hup.draws(rnd, hup.X, hup.density(psi), 20000), ps = hup.draws(rnd, hup.PG, hup.momentum(psi), 20000);
   near(hup.sd(xs) * hup.sd(ps), 0.5, 0.02, "sampled product");
+});
+
+test("5.3 correlation: E = −cos θ vs the local model; local S(β) ≤ 2, quantum S(45°) = 2√2", () => {
+  for (const d of [0, 90, 180]) near(korr.Eloc(0, d), chsh.Eqm(0, d), 1e-12, `agree at ${d}°`);
+  near(korr.Eloc(0, 45), -0.5, 1e-12, "local E(45°)");
+  for (let b = 0; b <= 180; b += 1) assert.ok(korr.S(korr.Eloc, b) <= 2 + 1e-12, `local S(${b}°)`);
+  near(korr.S(chsh.Eqm, 45), 2 * Math.SQRT2, 1e-12, "quantum S at β = 45°");
+  near(korr.sampleE(mulberry32(3), korr.localPair, 0, 60, 100000), korr.Eloc(0, 60), 0.01, "sampled local model");
+});
+
+test("4.4 decoherence: off-diagonal decays as cosᵏ φ, diagonal fixed, purity → |α|⁴ + |β|⁴", () => {
+  const r0 = dek.rho(0.5, 0, 0.3), r = dek.rho(0.5, 30, 0.3);
+  near(dek.visibility(r0), 1, 1e-12, "full fringes at k = 0");
+  near(r[0][1], 0.5 * Math.cos(0.3) ** 30, 1e-12, "cos^k");
+  assert.deepEqual([r[0][0], r[1][1]], [0.5, 0.5]);
+  near(dek.purity(r0), 1, 1e-12, "pure at k = 0");
+  near(dek.purity(dek.rho(0.7, 2000, 0.3)), 0.7 ** 2 + 0.3 ** 2, 1e-9, "mixture");
+  near(dek.hitX(0.5, 1, 3), 1.5, 1e-4, "inverse CDF midpoint (a dark fringe: F is flat there)");
+  const rnd = mulberry32(1); let dark = 0, bright = 0;
+  for (let i = 0; i < 20000; i++) { const x = dek.hitX(rnd(), 1) % 1; if (Math.abs(x - 0.5) < 0.05) dark++; if (x < 0.05 || x > 0.95) bright++; }
+  assert.ok(dark < bright / 20, `dark ${dark} vs bright ${bright}`);
+});
+
+test("1.1 Laplace: reversible to round-off, speed conserved, 10⁻⁹ of ignorance grows past 0,1", () => {
+  const rnd = mulberry32(1), ps = laplas.start(rnd), gh = laplas.perturb(ps, 1e-9, rnd);
+  for (const p of ps) {
+    const q = laplas.advance(p, 6), back = laplas.reverse(laplas.advance(laplas.reverse(q), 6));
+    assert.ok(Math.hypot(back[0] - p[0], back[1] - p[1]) < 1e-9, "returns to start");
+    near(Math.hypot(q[2], q[3]), laplas.SPEED, 1e-12, "speed");
+  }
+  const err = Math.max(...ps.map((p, k) => { const a = laplas.advance(p, 12), b = laplas.advance(gh[k], 12); return Math.hypot(a[0] - b[0], a[1] - b[1]); }));
+  assert.ok(err > 0.1, "demon's error " + err);
+});
+
+test("1.2 worlds: same state at t₀ → same everywhere (deterministic), branching (stochastic)", () => {
+  const rnd = mulberry32(2), j0 = 20;
+  const d = [0, 1, 2].map(() => dun.world("det", j0, 0.6, 0.9, rnd)), s = [0, 1].map(() => dun.world("sto", j0, 0.6, 0.9, rnd));
+  assert.equal(dun.maxGap(d[0], d[1]), 0); assert.equal(dun.maxGap(d[0], d[2]), 0);
+  assert.equal(s[0][j0], s[1][j0]); assert.ok(dun.maxGap(s[0], s[1]) > 0);
 });

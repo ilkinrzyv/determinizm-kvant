@@ -56,4 +56,7 @@ Dekogerensiya nəzəriyyəsi (Zeh 1970; Zurek 1981, 2003) makroskopik superpozis
 - Nəticədə interferensiya müşahidə olunmur və cihaz lokal olaraq klassik ehtimal qarışığı kimi görünür.
 - Lakin bütövlükdə sistem və mühit hələ də superpozisiyadadır. Dekogerensiya Şrödinger tənliyinin nəticəsidir, yəni özü deterministikdir və "hansı nəticə?" sualına cavab vermir (Schlosshauer 2004).
 
+```sim dekogerensiya
+```
+
 Buna görə dekogerensiya interpretasiyanı əvəz etmir, lakin hər müasir interpretasiyanın mühüm tərkib hissəsidir. Xüsusilə Everett interpretasiyasında budaqların nə vaxt və hansı bazisdə ayrıldığını məhz dekogerensiya müəyyən edir.

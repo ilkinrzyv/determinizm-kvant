@@ -15,6 +15,9 @@ Sonralar bu təsəvvür "Laplas demonu" adlandırıldı. Laplasın formulunda ik
 
 Müasir fəlsəfədə bu iki iddia ayrılır, çünki biri doğru, digəri yanlış ola bilər (bax: 1.4).
 
+```sim laplas
+```
+
 ## 1.2. Müasir formal tərif
 
 Riçard Montequ (Richard Montague, 1974) və Con Erman (John Earman, 1986) xəttində determinizm konkret bir dünyanın deyil, qanunlar sisteminin xassəsi kimi tərif olunur. Təbiət qanunları L-ə tabe olan bütün mümkün dünyalar çoxluğunu M~L~ ilə işarə edək.
@@ -30,6 +33,9 @@ Bu tərifin üç üstünlüyü var:
 3.  Konkret fiziki nəzəriyyənin deterministik olub-olmadığını riyazi yoxlamağa imkan verir: sual tənliklərin həllinin yeganəliyi sualına çevrilir.
 
 **İndeterminizm** bu şərtin pozulmasıdır: eyni başlanğıc vəziyyətindən eyni qanunlar altında fərqli gələcəklər mümkündür. Belə halda qanunlar adətən mümkün gələcəklərə ehtimal təyin edir; bu cür qanunlar stoxastik qanunlar adlanır. Erman həmçinin irəli (gələcəyə yönəlmiş) və geri (keçmişə yönəlmiş) determinizmi fərqləndirir: məsələn, kvant kollapsı irəli istiqamətdə indeterministikdir.
+
+```sim dunyalar
+```
 
 ## 1.3. Determinizmin növləri
 

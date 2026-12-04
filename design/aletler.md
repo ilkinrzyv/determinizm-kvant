@@ -9,8 +9,8 @@ Texnika: Canvas 2D, SVG, KaTeX. Xarici qrafik kitabxanası yoxdur; 3D (Blox sfer
 |---|---|---|---|---|
 | 1 | üz | İki yarıq lövhəsi (xətt + nöqtə) | `lovhe` | ✓ |
 | 2 | üz | Səkkiz addım marşrutu | `marsrut` | ✓ |
-| 3 | 1.1 | Laplas demonu, "zamanı geri çevir" | `laplas` | |
-| 4 | 1.2 | W, W′ dünyaları: üst-üstə və ya budaqlanma | `dunyalar` | |
+| 3 | 1.1 | Laplas demonu, "zamanı geri çevir" | `laplas` | ✓ |
+| 4 | 1.2 | W, W′ dünyaları: üst-üstə və ya budaqlanma | `dunyalar` | ✓ |
 | 5 | 1.4 ◆ | Determinizm × proqnoz 2×2, xanalarda mini-animasiya | `matris-2x2` | ✓ |
 | 6 | 1.4 ★ | Xaos: iki ikiqat rəqqas, Δ₀ = 10⁻⁶, log-fərq qrafiki | `xaos` | ✓ |
 | 7 | 1.4 | Radioaktiv nümunə: tək atom təsadüfi, N(t) dəqiq | `parcalanma` | ✓ |
@@ -27,10 +27,10 @@ Texnika: Canvas 2D, SVG, KaTeX. Xarici qrafik kitabxanası yoxdur; 3D (Blox sfer
 | 18 | 4.1 | Ölçmə problemi addım-addım (dolaşıq göstərici) | `olcme` | |
 | 19 | 4.2 | Şrödingerin pişiyi, interpretasiyaya görə | `pisik` | |
 | 20 | 4.3 ◆★ | Modlinin trilemması | `modlin` | ✓ |
-| 21 | 4.4 | Dekogerensiya: sıxlıq matrisi | `dekogerensiya` | |
+| 21 | 4.4 | Dekogerensiya: sıxlıq matrisi | `dekogerensiya` | ✓ |
 | 22 | 5.1 | EPR ssenarisi | `epr` | |
 | 23 | 5.3 ★★ | CHSH oyunu: lokal strategiya ≤ 2, kvant 2√2 (+ siqnalsızlıq, superdeterminizm rejimləri) | `chsh` | ✓ |
-| 24 | 5.3 | E(θ) = −cos θ və lokal model | `korrelyasiya` | |
+| 24 | 5.3 | E(θ) = −cos θ və lokal model | `korrelyasiya` | ✓ |
 | 25 | 5.4 | Eksperimentlər 1972–2022 və boşluqlar | `eksperimentler` | |
 | 26 | 5.5 ◆ | Bell pozulmasından sonra dörd yol | `dord-yol` | ✓ |
 | 27 | 5.6 ★ | Peres–Mermin kvadratı (KS-in sadə forması) | `peres-mermin` | ✓ |

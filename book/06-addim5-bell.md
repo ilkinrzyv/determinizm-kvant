@@ -52,6 +52,9 @@ Bu, CHSH bərabərsizliyidir: istənilən lokal gizli parametr nəzəriyyəsi on
 
 $$S_{QM}\; = \; \left| - \frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2} \right|\; = \; 2\sqrt{2}\; \approx \; 2,83\; > \; 2$$
 
+```sim korrelyasiya
+```
+
 Bu qiymət kvant mexanikasında mümkün olan maksimumdur (Tsirelson həddi, 1980). **Nəticə:** kvant mexanikasının proqnozları heç bir lokal gizli parametr nəzəriyyəsi ilə təkrarlana bilməz.
 
 ```sim chsh
