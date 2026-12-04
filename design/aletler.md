@@ -23,7 +23,7 @@ Texnika: Canvas 2D, SVG, KaTeX. Xarici qrafik kitabxanası yoxdur; 3D (Blox sfer
 | 14 | 3.3 | Blox sferası: deterministik fırlanma + "ölç" | `blox` | ✓ |
 | 15 | 3.6 | İkili nəzəriyyə: U və R zaman oxunda | `ikili` | ✓ |
 | 16 | 3.7 | Dalğa paketi, Δx·Δp ≥ ħ/2 | `qeyri-mueyyenlik` | ✓ |
-| 17 | 3.8 ★ | İki yarıq: parametrlər, "hansı yol" detektoru | `iki-yariq` | ✓ |
+| 17 | 3.8 ★ | İki yarıq: yan görünüş + histoqram, yol məlumatı D (V = √(1 − D²)), kadrlar 10…10 000, güllə / dalğa / elektron | `iki-yariq` | ✓ |
 | 18 | 4.1 | Ölçmə problemi addım-addım (dolaşıq göstərici) | `olcme` | ✓ |
 | 19 | 4.2 | Şrödingerin pişiyi, interpretasiyaya görə | `pisik` | ✓ |
 | 20 | 4.3 ◆★ | Modlinin trilemması | `modlin` | ✓ |

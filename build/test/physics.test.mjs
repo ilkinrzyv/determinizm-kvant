@@ -79,16 +79,26 @@ test("3.4 Born: P(↑) = |α|², 50 % at α = β = 1/√2, frequency → |α|²"
   near(born.measure(mulberry32(9), 30, 100000) / 100000, 0.75, 0.01, "frequency");
 });
 
-test("3.8 double slit: fringe spacing 1/d, contrast 1 → 0 with a which-path detector", () => {
-  const p = { d: 4, a: 0.8, detector: false };
+test("3.8 double slit: fringes every λL/d, contrast √(1 − D²) measured from dots, bullets add P₁ + P₂", () => {
+  const p = { d: 4, a: 0.8, D: 0 };
   near(slit.intensity(0, p), 1, 1e-12, "centre");
   near(slit.intensity(1 / (2 * p.d), p), 0, 1e-12, "first dark fringe at 1/(2d)");
   assert.ok(slit.intensity(1 / p.d, p) > 0.5, "next bright fringe at 1/d");
-  assert.ok(slit.intensity(1 / (2 * p.d), { ...p, detector: true }) > 0.9, "no dark fringe with detector");
-  assert.equal(slit.contrast(p), 1); assert.equal(slit.contrast({ ...p, detector: true }), 0);
-  const rnd = mulberry32(5); let dark = 0, bright = 0;
-  for (let i = 0; i < 40000; i++) { const u = slit.sample(rnd, p); if (Math.abs(u - 0.125) < 0.01) dark++; if (Math.abs(u) < 0.01) bright++; }
-  assert.ok(dark < bright / 20, `sampled dark ${dark} vs bright ${bright}`);
+  const full = { ...p, D: 1 };
+  assert.ok(slit.intensity(1 / (2 * p.d), full) > 0.9 * slit.intensity(0, full), "no dark fringe with full which-path information");
+  near(slit.fringeUm(4), 12.5, 1e-12, "λL/d = 12,5 µm at d = 4 µm");
+  near(slit.visibility(0), 1, 1e-12, "V(0)"); near(slit.visibility(0.6), 0.8, 1e-12, "V(0,6)"); near(slit.visibility(1), 0, 1e-12, "V(1)");
+  for (const D of [0, 0.6, 1]) {
+    const rnd = mulberry32(5), us = new Float64Array(40000);
+    let left = 0;
+    for (let i = 0; i < us.length; i++) { const [u, side] = slit.sample(rnd, { ...p, D }); us[i] = u; left += side === 0; }
+    near(slit.measureV(us, us.length, p), slit.visibility(D), 0.03, `measured contrast at D = ${D}`);
+    near(left / us.length, 0.5, 0.01, "detector reading is left half the time");
+  }
+  const rnd = mulberry32(7), c = slit.bulletGeom(p).c; let mid = 0, hump = 0;
+  for (let i = 0; i < 20000; i++) { const [u] = slit.sample(rnd, p, "g"); if (Math.abs(u) < 0.02) mid++; if (Math.abs(Math.abs(u) - c) < 0.02) hump++; }
+  assert.ok(mid < hump / 10, `bullets: a hump behind each slit (${hump}), none between (${mid})`);
+  near(slit.bullets(0.1, p), slit.bullets(0.1, p, 0) + slit.bullets(0.1, p, 1), 1e-12, "P₁₂ = P₁ + P₂");
 });
 
 test("1.4 chaos: deterministic, energy conserved, 10⁻⁶ grows past 0,1 rad within 20 s", () => {

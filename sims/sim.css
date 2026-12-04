@@ -43,8 +43,8 @@ figure.sim{margin:2.2rem 0;padding:1.2rem;background:var(--paper-2);border-radiu
 .sim .legend li.d::before{border-top-style:dashed} .sim .legend li.ld::before{border-top:1.5px dashed var(--laplas)} .sim .legend li.bd::before{border-top:2px dotted var(--born)}
 .sim .legend li:is(.b,.dl,.k)::before{width:.5rem;height:.5rem;border:0;border-radius:50%;background:var(--born);top:.4em;left:.28rem}
 .sim .legend li.dl::before{background:var(--laplas)} .sim .legend li.k::before{background:var(--ink)}
-.sim .legend li:is(.r,.ol)::before{width:.62rem;height:.62rem;box-sizing:border-box;border:1.5px solid var(--ink-3);border-radius:50%;top:.36em;left:.22rem}
-.sim .legend li.ol::before{border-color:var(--laplas)}
+.sim .legend li:is(.r,.ol,.br)::before{width:.62rem;height:.62rem;box-sizing:border-box;border:1.5px solid var(--ink-3);border-radius:50%;top:.36em;left:.22rem}
+.sim .legend li.ol::before{border-color:var(--laplas)} .sim .legend li.br::before{border-color:var(--born)}
 .sim .legend li:is(.L,.B)::before{height:.6rem;top:.36em;box-sizing:border-box;border:1px solid var(--laplas);background:var(--laplas-soft);border-radius:2px}
 .sim .legend li.B::before{border-color:var(--born);background:var(--born-soft)}
 .sim .result{margin-top:.9rem;padding-left:.85rem;border-left:2px solid var(--ink)}
