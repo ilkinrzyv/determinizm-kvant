@@ -47,19 +47,19 @@ export default function mount(el) {
         "stroke-width": kept ? 2.5 : 1.2, "stroke-dasharray": pick === "K" ? "4 5" : "" }));
     };
     edge("A", "B"); edge("B", "C"); edge("A", "C");
-    svg.append(s("text", { x: 300, y: 262, "text-anchor": "middle", fill: t.ink2, "font-family": t.display, "font-size": 17, "font-style": "italic" },
+    svg.append(s("text", { x: 300, y: 262, "text-anchor": "middle", fill: t.ink2, "font-family": t.display, "font-size": 21, "font-style": "italic" },
       pick && pick !== "K" ? "qalan iki iddia saxlanır" : "üçü birlikdə doğru ola bilməz"));
     for (const k of ["A", "B", "C"]) {
       const [x, y] = P[k], off = pick === k, ex = EXITS[k];
       const g = s("g", { tabindex: 0, role: "button", "aria-pressed": String(off), "aria-label": `${CLAIMS[k][0]} iddiasından imtina et`, style: "cursor:pointer" });
       g.addEventListener("click", () => set(pick === k ? null : k));
       g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set(pick === k ? null : k); } });
-      g.append(s("circle", { cx: x, cy: y, r: 30, fill: off ? t.paper : t.paper2, stroke: off ? t.born : t.ink, "stroke-width": off ? 2 : 1.2 }));
-      g.append(s("text", { x, y: y + 7, "text-anchor": "middle", fill: off ? t.born : t.ink, "font-family": t.display, "font-size": 22 }, k));
+      g.append(s("circle", { cx: x, cy: y, r: 34, fill: off ? t.paper : t.paper2, stroke: off ? t.born : t.ink, "stroke-width": off ? 2 : 1.2 }));
+      g.append(s("text", { x, y: y + 7, "text-anchor": "middle", fill: off ? t.born : t.ink, "font-family": t.display, "font-size": 28 }, k));
       if (off) g.append(s("path", { d: `M${x - 20} ${y - 20}L${x + 20} ${y + 20}`, stroke: t.born, "stroke-width": 2 }));
       const ly = k === "A" ? y - 44 : y + 50, ty = k === "A" ? ly - 20 : ly + 18;
-      g.append(s("text", { x, y: ly, "text-anchor": "middle", fill: t.ink, "font-family": t.mono, "font-size": 13, "letter-spacing": "1" }, CLAIMS[k][0].toLocaleUpperCase("az")));
-      if (pick === k) g.append(s("text", { x, y: ty, "text-anchor": "middle", fill: ex.tone === "b" ? t.born : t.laplas, "font-family": t.mono, "font-size": 11 }, "→ " + ex.theory));
+      g.append(s("text", { x, y: ly, "text-anchor": "middle", fill: t.ink, "font-family": t.mono, "font-size": 18, "letter-spacing": "1" }, CLAIMS[k][0].toLocaleUpperCase("az")));
+      if (pick === k) g.append(s("text", { x: k === "B" ? x - 40 : k === "C" ? x + 40 : x, y: ty, "text-anchor": k === "B" ? "start" : k === "C" ? "end" : "middle", fill: ex.tone === "b" ? t.born : t.laplas, "font-family": t.mono, "font-size": 16 }, "→ " + ex.theory));
       svg.append(g);
     }
     card.replaceChildren();

@@ -34,6 +34,14 @@ import * as eks from "../../sims/eksperimentler.js";
 import * as eve from "../../sims/everett.js";
 import * as grw from "../../sims/grw.js";
 import * as retro from "../../sims/retro.js";
+import * as cedvel from "../../sims/cedvel.js";
+import * as ekv from "../../sims/ekvivalentlik.js";
+import * as irade from "../../sims/irade.js";
+import * as zaman from "../../sims/zaman.js";
+import * as demon from "../../sims/demon-taleyi.js";
+import * as uc from "../../sims/uc-seviyye.js";
+import * as arq from "../../sims/arqument.js";
+import { readdirSync, readFileSync } from "node:fs";
 
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`);
 
@@ -339,4 +347,52 @@ test("6.7 retrocausality: A–B spacelike; the zigzag stays within light cones",
     assert.ok(retro.links("retro", E).every(([a, b]) => retro.kind(a, b) === "timelike"));
     assert.ok(retro.links("nonlok", E).every(([a, b]) => retro.kind(a, b) === "spacelike"));
   }
+});
+
+test("6.8 table filter: deterministic 3, local 5, both = Everett and superdeterminism", () => {
+  const names = (f) => cedvel.filter({ det: "all", loc: "all", col: "all", ...f }).map((r) => r[0]);
+  assert.deepEqual(names({ det: "beli" }), ["De Broyl–Bom", "Everett", "Superdeterminizm"]);
+  assert.equal(names({ loc: "lokal" }).length, 5);
+  assert.deepEqual(names({ det: "beli", loc: "lokal" }), ["Everett", "Superdeterminizm"]);
+  assert.equal(names({}).length, 8);
+});
+
+test("6.9 equivalence: Copenhagen sampler and Bohm endpoints reproduce the same |ψ(y,T)|²", () => {
+  const rho = ekv.RHO, tot = rho.reduce((a, b) => a + b, 0), pred = rho.reduce((s, r, i) => s + (r * Math.abs(ekv.GRID[i])) / tot, 0);
+  const rnd = mulberry32(12), kop = Array.from({ length: 20000 }, () => ekv.bornHit(rnd));
+  near(kop.reduce((s, y) => s + Math.abs(y), 0) / kop.length, pred, 0.02 * pred, "Copenhagen ⟨|y|⟩");
+  const bohm = Array.from({ length: 300 }, () => ekv.bohmHit(rnd, 300).at(-1));
+  near(bohm.reduce((s, y) => s + Math.abs(y), 0) / bohm.length, pred, 0.08 * pred, "Bohm ⟨|y|⟩");
+});
+
+test("7.2 free will: rows sit where their own answers put them; Tegmark gap ≥ 10 orders", () => {
+  for (const r of irade.ROWS) {
+    const [row, col] = irade.cellOf(r);
+    assert.equal(row, r[1] === "Bəli" ? 0 : 1);
+    if (row === 1) assert.equal(irade.COLS[col], r[2]);
+  }
+  assert.equal(irade.gapOrders, 10);
+});
+
+test("7.3 time: growing block adds one event at a time; branching gives 2ᵏ futures", () => {
+  let p = [0]; const rnd = mulberry32(1); for (let k = 0; k < 5; k++) p = zaman.grow(p, rnd);
+  assert.equal(p.length, 6); assert.equal(zaman.futures(5), 32);
+  assert.deepEqual(zaman.blockWorld(), zaman.blockWorld());
+});
+
+test("7.6 demon: six world pictures; GRW alone leaves only probabilities", () => {
+  assert.equal(demon.ROWS.length, 6);
+  assert.deepEqual(demon.ROWS.filter((r) => r[3] === "dots").map((r) => r[0]), ["GRW / CSL"]);
+  assert.deepEqual(demon.ROWS.filter((r) => r[3] === "outside").map((r) => r[0]), ["De Broyl–Bom"]);
+});
+
+test("8 three levels and argument map: prices match 5.5; every cited section exists", () => {
+  assert.deepEqual(uc.LEVELS.map((l) => l.status), ["möhkəm nəticə", "açıq sual", "determinizmin qiyməti"]);
+  assert.deepEqual(uc.PRICES.length, dord.PATHS.length);
+  assert.equal(arq.CLAIMS.length, 7); assert.equal(arq.PARTS.length, 3);
+  for (const c of arq.CLAIMS) assert.ok(c[1].length > 20 && c[2].length > 20);
+  const dir = new URL("../../book/", import.meta.url), heads = new Set();
+  for (const f of readdirSync(dir).filter((n) => n.endsWith(".md"))) for (const m of readFileSync(new URL(f, dir), "utf8").matchAll(/^## (?:Addım )?(?:Əlavə )?([0-9A-C]\.[0-9]+)\./gm)) heads.add(m[1]);
+  const cited = [arq.THESIS, ...arq.PARTS.flat(), ...arq.CLAIMS.flat(), ...uc.LEVELS.flatMap((l) => l.refs)].flatMap(arq.refsOf);
+  for (const r of cited) assert.ok(heads.has(r), "missing section " + r);
 });

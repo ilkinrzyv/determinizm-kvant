@@ -38,15 +38,15 @@ Texnika: Canvas 2D, SVG, KaTeX. Xarici qrafik kitabxanası yoxdur; 3D (Blox sfer
 | 30 | 6.3 | Everett budaqlanması | `everett` | ✓ |
 | 31 | 6.4 | GRW: 1 vs 10²³ hissəcik | `grw` | ✓ |
 | 33 | 6.7 | Retrokauzallıq: işıq konusu | `retro` | ✓ |
-| 34 | 6.8 | Müqayisəli cədvəl, süzgəc | `cedvel` | |
+| 34 | 6.8 | Müqayisəli cədvəl, süzgəc | `cedvel` | ✓ |
 | 35 | 6.8 ◆ | İnterpretasiyalar xəritəsi (determinizm × lokallıq) | `xerite` | ✓ |
-| 36 | 6.9 | Empirik ekvivalentlik: eyni histoqram, üç izah | `ekvivalentlik` | |
-| 37 | 7.2 | İradə azadlığı xəritəsi | `irade` | |
-| 38 | 7.3 | Zamanın üç modeli | `zaman` | |
-| 39 | 7.6 | Laplas demonunun taleyi | `demon-taleyi` | |
-| 40 | 8 | Üç səviyyəli nəticə | `uc-seviyye` | |
-| 41 | 8 | Arqument xəritəsi | `arqument` | |
+| 36 | 6.9 | Empirik ekvivalentlik: eyni histoqram, üç izah | `ekvivalentlik` | ✓ |
+| 37 | 7.2 | İradə azadlığı xəritəsi | `irade` | ✓ |
+| 38 | 7.3 | Zamanın üç modeli | `zaman` | ✓ |
+| 39 | 7.6 | Laplas demonunun taleyi | `demon-taleyi` | ✓ |
+| 40 | 8 | Üç səviyyəli nəticə | `uc-seviyye` | ✓ |
+| 41 | 8 | Arqument xəritəsi | `arqument` | ✓ |
 | 42 | 8 ★ | Mövqe seçici (A / B) | `movqe` | ✓ |
-| 43–44 | Əlavə | Lüğət, ədəbiyyat (interfeys, alət deyil) | app | |
+| 43–44 | Əlavə | Lüğət, ədəbiyyat (interfeys, alət deyil): kənar qeydlər + `edebiyyat.html` | app | ✓ |
 
 (28 siqnalsızlıq və 32 superdeterminizm — `chsh`-in rejimləridir.)

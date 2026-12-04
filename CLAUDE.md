@@ -14,6 +14,7 @@ pip install -r build/requirements.txt ; cd build && npm ci && cd ..
 python build/build_site.py    # book/ → docs/ (whole site + sw.js); must end with "errors 0"
 cd build && npm test          # physics checks for every tool (build/test/physics.test.mjs)
 python build/icons.py         # only to redraw the app icons (build/icons/)
+python build/gen_arqument.py  # only after editing step 8's thesis/claims: copies them into sims/arqument.js
 python -m http.server 8765    # from the repo root (launch config "site"): /docs/, /sims/, /design/konsept.html
 ```
 

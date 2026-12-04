@@ -14,7 +14,8 @@ paths: ["sims/**"]
 - Randomness through a small seeded PRNG (mulberry32) so tests are reproducible; a "yenidən" button reseeds.
 - Every tool must reproduce the numbers its section states; note the check in a comment at the top.
 - Build with `sims/lib/core.js` (`mulberry32`, `fmt`/`fmtInt`, `theme`, `fit`, `h`, `lifecycle`, `rk4`) and
-  `sims/lib/ui.js` (`frame`, `button`, `segmented`, `slider`, `stat`); do not re-implement them. No DOM access at
+  `sims/lib/ui.js` (`frame`, `button`, `segmented`, `slider`, `stat`); also `lib/quad.js` (2×2 maps) and `lib/proj3d.js`
+  (3D camera, `stroke3d`, drag to turn); do not re-implement them. No DOM access at
   import time: export the model (pure functions) so `build/test/physics.test.mjs` can import it in Node.
 - Add a test for the section's numbers, register the tool in `sims/index.html` (`SIMS`), mark it ✓ in
   `design/aletler.md`; check it in the gallery (light, dark, 375 px wide: no horizontal scroll).

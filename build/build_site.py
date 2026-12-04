@@ -232,7 +232,7 @@ def link_citations(soup, art, page, bib, used):
         cands = [e for e in bib if e["year"] == year or f"{year}-c" in e["text"]]
         best, score, plausible = None, (-1, -1), 0
         for e in cands:
-            k = norm(re.sub(r"^(von|van|de|d'|al-)\s*", "", e["surname"], flags=re.I))
+            k = norm(re.sub(r"^(?:(?:von|van|de)\s+|d'|al-)", "", e["surname"], flags=re.I))  # not the "De" of Deutsch
             authors, full = norm(re.split(r"\(\d{4}", e["text"])[0]), norm(e["text"])
             pre = max(5 if len(norm(n)) > 3 and norm(n) in authors else 4 if len(n) > 4 and norm(n) in full else len(_common(norm(n), k)) for n in names)
             s = (1 if sec and (sec in e["secs"] or sec.split(".")[0] + "-" in " ".join(e["secs"])) else 0, pre)

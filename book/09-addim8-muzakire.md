@@ -6,6 +6,9 @@ Kvant fizikasının determinizm problemi üçün nəticələri bir cavabla deyil
 2.  **Ontoloji səviyyə — açıq sual.** Dünyanın fundamental qanunlarının deterministik olub-olmaması interpretasiyadan asılıdır. Empirik cəhətdən ekvivalent deterministik (Bom, Everett) və indeterministik (Kopenhagen, GRW) nəzəriyyələr mövcuddur. Bornun 1926-cı il qeydi bu gün də qüvvədədir: bu sual yalnız fiziki arqumentlərlə həll olunmur.
 3.  **Metafizik səviyyə — determinizmin qiyməti.** "Sadə" determinizm — lokal, tək dünyalı və ölçmə müstəqilliyini qəbul edən — eksperimental olaraq istisna olunub. Determinizmi saxlamaq istəyən hər kəs qeyri-lokallığı, çoxlu dünyaları, superdeterminizmi və ya retrokauzallığı qəbul etməlidir. Kvant fizikasının fəlsəfəyə ən dəqiq töhfəsi məhz budur: o, determinizmi təkzib etmir, amma onun mümkün formalarının sərhədlərini riyazi dəqiqliklə müəyyənləşdirir.
 
+```sim uc-seviyye
+```
+
 ## Mərkəzi tezis: determinizmin qiyməti
 
 Dissertasiyanın bütün hissələrini birləşdirə bilən mərkəzi tezis belədir: kvant fizikası determinizm sualını "bəli və ya xeyr" sualından "hansı qiymətə?" sualına çevirir. Bu tezis aşağıdakı A və B mövqelərindən hər ikisi ilə uyğundur, buna görə mövqe seçimini işin son mərhələsinə saxlamağa imkan verir.
@@ -59,6 +62,9 @@ Güclü dissertasiya öz iddialarına qarşı ən güclü etirazları özü qald
 7.  **Mərkəzi tezisə etiraz: "qiymət" metaforası qeyri-müəyyəndir.**
     - *Etiraz:* qiymətlərin ortaq ölçüsü yoxdur: qeyri-lokallığı çoxlu dünyalarla necə müqayisə etmək olar? Ortaq ölçü yoxdursa, "qiymət" sadəcə ritorikadır.
     - *Cavab:* tezisin struktur komponenti qiymətlərin ortaq ölçüsünü deyil, onların dəqiq siyahısını iddia edir və bu siyahı riyazi teoremlərə əsaslanır (Bell, Carrett, Koxen–Spekker). Bəzi qiymətlər hətta kəmiyyətcə ölçülür: Holl (2010) superdeterministik model üçün ölçmə müstəqilliyindən cəmi 14% imtinanın kifayət etdiyini göstərmişdir (C.6). Qiymətlərin müqayisəsi isə normativ məsələdir və A ilə B mövqeləri məhz burada ayrılır.
+
+```sim arqument
+```
 
 ## Dissertasiyada müdafiə oluna biləcək iki mövqe
 

@@ -91,6 +91,9 @@ $$\frac{d\mathbf{Q}_{k}}{dt}\; = \; \frac{\hslash}{m_{k}}\, Im\left( \frac{\nabl
 | Superdeterminizm | Ölçmə müstəqilliyindən | Yoxdur | Bəli (ən güclü forma) | Lokal | Epistemik | "Konspirasiya" ittihamı |
 | Retrokauzal | Keçmişdən gələcəyə yönəlmiş səbəbiyyətdən | Müxtəlif | Müxtəlif | Lokal (zamanda geriyə) | Müxtəlif | Tam nəzəriyyə yoxdur |
 
+```sim cedvel
+```
+
 :::: figure
 ![İnterpretasiyalar xəritəsi · determinizm × lokallıq](img/fig-interpretasiya-xeritesi.png)
 
@@ -106,6 +109,9 @@ figure: 4
 ## 6.9. Empirik ekvivalentlik: fizika determinizm sualını həll edə bilərmi?
 
 Adi laboratoriya şəraitində Kopenhagen, Bom və Everett interpretasiyaları eyni proqnozları verir. Bu, nəzəriyyənin məlumatlarla tam müəyyən olunmaması (Düem–Kuayn tezisi; ing. *underdetermination*) probleminin kvant fizikasında ən parlaq nümunəsidir: biri deterministik, digəri indeterministik olan empirik ekvivalent nəzəriyyələr mövcuddur.
+
+```sim ekvivalentlik
+```
 
 Lakin sual tam qapalı deyil:
 

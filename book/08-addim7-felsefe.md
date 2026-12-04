@@ -31,12 +31,18 @@ Kvant indeterminizmi iradə azadlığını avtomatik təmin etmir: o, determiniz
 
 Nəticə: kvant fizikası iradə azadlığı problemini həll etmir. O, yalnız "fizika determinizmi sübut edib, deməli, azadlıq yoxdur" arqumentini zəiflədir, "təsadüf azadlıq deyil" problemi isə qüvvədə qalır.
 
+```sim irade
+```
+
 ## 7.3. Zaman və açıq gələcək
 
 - **Blok kainat.** Xüsusi nisbilik nəzəriyyəsində eyni zamanlılığın nisbiliyi keçmiş, indi və gələcəyin eyni dərəcədə real olduğu mənzərəni dəstəkləyir (Putnam 1967). Bu mənzərə determinizmlə təbii şəkildə uyğunlaşır.
 - **Kollaps və açıq gələcək.** Obyektiv kollaps nəzəriyyələri gələcəyin hələ müəyyən olmadığı mənzərəni, məsələn, "böyüyən blok" modelini dəstəkləyə bilər. Lakin kollapsın nisbilik nəzəriyyəsi ilə uyğunlaşdırılması özü problemlidir.
 - **Everett və budaqlanan gələcək.** Everett interpretasiyasında gələcək açıq deyil, budaqlanmış ağacdır: bütün imkanlar reallaşır. "Açıq gələcək" intuisiyası burada subyektiv perspektivə çevrilir.
 - **Aristotelin dəniz döyüşü.** Aristotel gələcək təsadüfi hadisələr haqqında mülahizələrin indi nə doğru, nə də yalan olduğunu düşünürdü. Fundamental indeterminizm bu mövqeyə fiziki əsas verə bilər. Lakin məntiqi determinizm fiziki determinizmdən müstəqildir: indeterministik dünyada da "sabah dəniz döyüşü olacaq" mülahizəsinin indi həqiqət dəyəri ola bilər, sadəcə bu dəyər sonradan nə baş verəcəyindən asılıdır.
+
+```sim zaman
+```
 
 ## 7.4. Ehtimalın ontologiyası
 
@@ -73,3 +79,7 @@ Laplas demonu kvant fizikasında tamamilə ölmür, lakin "işsiz" qalır: hətt
 | Everett | Universal dalğa funksiyası | Bütün budaqları bəli; "mən hansı budaqda olacağam?" sualını yox |
 | GRW / CSL | Hal və qanunlar | Yalnız ehtimalları |
 | Superdeterminizm | Kainatın başlanğıc şərtləri | Bəli, eksperimentatorların seçimləri də daxil olmaqla |
+
+
+```sim demon-taleyi
+```
