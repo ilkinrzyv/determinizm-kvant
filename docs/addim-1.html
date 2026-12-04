@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anlayışların dəqiqləşdirilməsi — Determinizm və indeterminizm</title>
+<meta name="description" content="1-ci addım. Anlayışların dəqiqləşdirilməsi">
+<meta name="theme-color" content="#F3EEE4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="design/tokens.css">
+<link rel="stylesheet" href="libs/katex-0.16.22/katex.min.css">
+<link rel="stylesheet" href="sims/sim.css">
+<link rel="stylesheet" href="app.css">
+<script>try{const t=localStorage.getItem("dikv-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="addim-1">
+<header class="topbar">
+  <a class="brand" href="./">Determinizm <span>/</span> indeterminizm</a>
+  <div class="tools">
+    <button type="button" id="toc-btn" aria-controls="toc" aria-expanded="false">Mündəricat</button>
+    <button type="button" id="theme-btn" aria-label="Rəng rejimi">Gecə</button>
+  </div>
+  <div class="progress" aria-hidden="true"><i></i></div>
+</header>
+<main>
+  <div class="opener has-num"><div class="numeral" aria-hidden="true">1</div><div><div class="k">1-ci addım</div><h1>Anlayışların dəqiqləşdirilməsi</h1></div></div>
+  <article class="prose">
+<aside class="side term" id="n-t2b8d9c"><span class="k">Termin</span><b>Determinizm</b> · <i>Determinism</i><br/>Keçmiş vəziyyət və qanunlar gələcəyi birmənalı müəyyən edir</aside><aside class="side term" id="n-t8c6df8"><span class="k">Termin</span><b>Proqnozlaşdırıla bilənlik</b> · <i>Predictability</i><br/>Gələcəyin hesablana bilməsi (epistemik anlayış)</aside><p><a class="term" href="#n-t2b8d9c">Determinizm</a> sualına cavab verməzdən əvvəl onun dəqiq nə demək olduğunu müəyyənləşdirmək lazımdır. Ədəbiyyatdakı qarışıqlığın böyük hissəsi determinizmin <a class="term" href="#n-t8c6df8">proqnozlaşdırıla bilənliklə</a> və səbəbiyyətlə eyniləşdirilməsindən yaranır.</p>
+<h2 data-num="1.1" id="s-1-1"><span class="n">1.1</span>Klassik formul: Laplas demonu</h2>
+<p>Pyer-Simon Laplas (Pierre-Simon Laplace) determinizmi 1814-cü ildə “Ehtimallar haqqında fəlsəfi esse” əsərində obrazlı formada ifadə etmişdir:</p>
+<blockquote>
+<p>Təbiəti hərəkətə gətirən bütün qüvvələri və onu təşkil edən varlıqların qarşılıqlı vəziyyətini müəyyən bir anda bilən, üstəlik bu məlumatları təhlil etməyə qadir olan zəka üçün heç nə qeyri-müəyyən olmazdı: gələcək də, keçmiş kimi, onun gözləri önündə olardı. (Laplace 1814, sərbəst tərcümə)</p>
+</blockquote>
+<aside class="side term" id="n-t6d8f8e"><span class="k">Termin</span><b>Laplas demonu</b> · <i>Laplace's demon</i><br/>Bütün vəziyyəti və qanunları bilərək gələcəyi hesablayan ideal zəka</aside><p>Sonralar bu təsəvvür “<a class="term" href="#n-t6d8f8e">Laplas demonu</a>” adlandırıldı. Laplasın formulunda iki fərqli iddia birləşir:</p>
+<ul>
+<li><strong>Ontoloji iddia:</strong> dünyanın indiki vəziyyəti və təbiət qanunları gələcəyi birmənalı müəyyən edir.</li>
+<li><strong>Epistemoloji iddia:</strong> kifayət qədər güclü zəka gələcəyi hesablaya bilər.</li>
+</ul>
+<p>Müasir fəlsəfədə bu iki iddia ayrılır, çünki biri doğru, digəri yanlış ola bilər (bax: <a class="xref" href="addim-1.html#s-1-4">1.4</a>).</p>
+<h2 data-num="1.2" id="s-1-2"><span class="n">1.2</span>Müasir formal tərif</h2>
+<aside class="side ref" id="n-ref-101"><span class="k">Ədəbiyyat</span>Montague, R. (1974). Deterministic theories. In R. H. Thomason (Ed.), <i>Formal Philosophy: Selected Papers of Richard Montague</i>. New Haven: Yale University Press. <a href="edebiyyat.html#ref-101">→</a></aside><aside class="side ref" id="n-ref-91"><span class="k">Ədəbiyyat</span>Earman, J. (1986). <i>A Primer on Determinism</i>. Dordrecht: D. Reidel. <a href="edebiyyat.html#ref-91">→</a></aside><p>Riçard Montequ <a class="cite" href="#n-ref-101">(Richard Montague, 1974)</a> və Con Erman <a class="cite" href="#n-ref-91">(John Earman, 1986)</a> xəttində determinizm konkret bir dünyanın deyil, qanunlar sisteminin xassəsi kimi tərif olunur. Təbiət qanunları L-ə tabe olan bütün mümkün dünyalar çoxluğunu M<sub>L</sub> ilə işarə edək.</p>
+<p><strong>Tərif.</strong> L qanunları o zaman deterministik adlanır ki, M<sub>L</sub>-ə daxil olan istənilən iki dünya hər hansı bir anda eyni vəziyyətdə olduqda bütün digər anlarda da eyni vəziyyətdə olsun:</p>
+<div class="eq"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∀</mi><mtext> </mtext><mi>W</mi><mo separator="true">,</mo><msup><mi>W</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup><mo>∈</mo><msub><mi mathvariant="script">M</mi><mi>L</mi></msub><mo>:</mo><mspace width="1em"></mspace><mspace width="1em"></mspace><mi>W</mi><mrow><mo fence="true">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo fence="true">)</mo></mrow><mo>=</mo><msup><mi>W</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup><mrow><mo fence="true">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo fence="true">)</mo></mrow><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mi>W</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>W</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="1em"></mspace><mrow><mtext>b</mtext><mover accent="true"><mtext>u</mtext><mo>¨</mo></mover><mtext>t</mtext><mover accent="true"><mtext>u</mtext><mo>¨</mo></mover><mtext>n </mtext></mrow><mi>t</mi><mrow><mtext> </mtext><mover accent="true"><mtext>u</mtext><mo>¨</mo></mover><mover accent="true"><mtext>c</mtext><mo>¸</mo></mover><mover accent="true"><mtext>u</mtext><mo>¨</mo></mover><mtext>n</mtext></mrow></mrow><annotation encoding="application/x-tex">\forall\, W,W' \in \mathcal{M}_{L}:\quad\quad W\left( t_{0} \right) = W'\left( t_{0} \right)\; \Longrightarrow \; W(t) = W'(t)\quad\text{bütün }t\text{ üçün}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.9963em;vertical-align:-0.1944em;"></span><span class="mord">∀</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathcal">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">L</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0519em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟹</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0519em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">b</span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord">u</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">¨</span></span></span></span></span></span></span><span class="mord">t</span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord">u</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">¨</span></span></span></span></span></span></span><span class="mord">n </span></span><span class="mord mathnormal">t</span><span class="mord text"><span class="mord"> </span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord">u</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">¨</span></span></span></span></span></span></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.4306em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord">c</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">¸</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1701em;"><span></span></span></span></span></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord">u</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">¨</span></span></span></span></span></span></span><span class="mord">n</span></span></span></span></span></span></div>
+<p>Bu tərifin üç üstünlüyü var:</p>
+<ol type="1">
+<li>Bilik, hesablama və müşahidəçi kimi epistemik anlayışlardan azaddır.</li>
+<li>Mübahisəli “səbəb” anlayışına müraciət etmir.</li>
+<li>Konkret fiziki nəzəriyyənin deterministik olub-olmadığını riyazi yoxlamağa imkan verir: sual tənliklərin həllinin yeganəliyi sualına çevrilir.</li>
+</ol>
+<aside class="side term" id="n-t76fd32"><span class="k">Termin</span><b>İndeterminizm</b> · <i>Indeterminism</i><br/>Eyni vəziyyətdən eyni qanunlar altında fərqli gələcəklər mümkündür</aside><p><strong><a class="term" href="#n-t76fd32">İndeterminizm</a></strong> bu şərtin pozulmasıdır: eyni başlanğıc vəziyyətindən eyni qanunlar altında fərqli gələcəklər mümkündür. Belə halda qanunlar adətən mümkün gələcəklərə ehtimal təyin edir; bu cür qanunlar stoxastik qanunlar adlanır. Erman həmçinin irəli (gələcəyə yönəlmiş) və geri (keçmişə yönəlmiş) determinizmi fərqləndirir: məsələn, kvant kollapsı irəli istiqamətdə indeterministikdir.</p>
+<h2 data-num="1.3" id="s-1-3"><span class="n">1.3</span>Determinizmin növləri</h2>
+<p>Bu məqalənin mövzusu fiziki (nomoloji) determinizmdir. Digər növlər ondan məntiqi cəhətdən müstəqildir:</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 17%"/>
+<col style="width: 32%"/>
+<col style="width: 32%"/>
+<col style="width: 17%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Növ</th>
+<th>Əsas iddia</th>
+<th>Klassik nümunə</th>
+<th>Bu məqalədə</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fiziki (kauzal, nomoloji)</td>
+<td>Keçmiş vəziyyət və təbiət qanunları gələcəyi birmənalı müəyyən edir</td>
+<td>Laplas, Nyuton mexanikası</td>
+<td>Əsas mövzu</td>
+</tr>
+<tr>
+<td>Məntiqi (fatalizm)</td>
+<td>Gələcək haqqında hər mülahizə artıq indi doğru və ya yalandır</td>
+<td>Aristotelin “sabahkı dəniz döyüşü” (Şərh haqqında, 9-cu fəsil)</td>
+<td><a class="xref" href="addim-7.html#s-7-3">7.3</a></td>
+</tr>
+<tr>
+<td>Teoloji</td>
+<td>İlahi əvvəlcədən bilmə və ya iradə gələcəyi təsbit edir</td>
+<td>Avqustin; İslam kəlamında cəbriyyə–qədəriyyə mübahisəsi</td>
+<td>Toxunulmur</td>
+</tr>
+<tr>
+<td>Bioloji və psixoloji</td>
+<td>Davranış genlər, mühit və ya psixi səbəblərlə müəyyən olunur</td>
+<td>Davranışçılıq, sosiobiologiya</td>
+<td><a class="xref" href="addim-7.html#s-7-2">7.2</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-num="1.4" id="s-1-4"><span class="n">1.4</span>Ən vacib fərq: determinizm proqnozlaşdırıla bilənlik deyil</h2>
+<p>Determinizm dünyanın necə olduğu (ontologiya), proqnozlaşdırıla bilənlik isə bizim nə bilə biləcəyimiz (epistemologiya) haqqındadır; bu iki xassə bir-birindən müstəqildir.</p>
+<aside class="side ref" id="n-ref-98"><span class="k">Ədəbiyyat</span>Lorenz, E. N. (1963). Deterministic nonperiodic flow. <i>Journal of the Atmospheric Sciences</i>, 20, 130–141. <a href="edebiyyat.html#ref-98">→</a></aside><p>Birinci istiqamət: deterministik, lakin proqnozlaşdırıla bilməyən sistemlər mövcuddur. Edvard Lorenz <a class="cite" href="#n-ref-98">(Edward Lorenz, 1963)</a> atmosfer konveksiyasının sadə deterministik modelində başlanğıc şərtlərə həssas asılılığı kəş etdi. Başlanğıc məlumatdakı ən kiçik xəta zamanla eksponensial artdığı üçün tənliklər tam deterministik olsa da, uzunmüddətli proqnoz praktik olaraq mümkün deyil; bu, deterministik xaos adlanır.</p>
+<figure class="sim-slot" data-opts="{}" data-sim="xaos">
+</figure>
+<p>İkinci istiqamət: indeterministik, lakin statistik baxımdan dəqiq proqnozlaşdırılan sistemlər də mövcuddur. Tək radioaktiv atomun nə vaxt parçalanacağını heç bir nəzəriyyə demir, amma milyardlarla atomdan ibarət nümunənin yarımparçalanma dövrü yüksək dəqiqliklə proqnozlaşdırılır.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 22%"/>
+<col style="width: 22%"/>
+<col style="width: 31%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Sistem</th>
+<th>Qanunların xarakteri</th>
+<th>Proqnoz</th>
+<th>Proqnozlaşdırılmazlığın mənbəyi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planetlərin hərəkəti (qısa müddətdə)</td>
+<td>Deterministik</td>
+<td>Mümkündür</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Lorenz atmosferi (deterministik xaos)</td>
+<td>Deterministik</td>
+<td>Uzunmüddətli proqnoz mümkün deyil</td>
+<td>Başlanğıc şərtlərə həssaslıq (epistemik)</td>
+</tr>
+<tr>
+<td>Bom mexanikasında hissəcik (bax: <a class="xref" href="addim-6.html#s-6-2">6.2</a>)</td>
+<td>Deterministik</td>
+<td>Prinsipcə mümkün deyil</td>
+<td>Başlanğıc mövqenin prinsipial bilinməzliyi</td>
+</tr>
+<tr>
+<td>Radioaktiv nümunə (çoxlu atom)</td>
+<td>Standart oxunuşda indeterministik</td>
+<td>Statistik olaraq dəqiqdir</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tək atomun parçalanma anı</td>
+<td>Standart oxunuşda indeterministik</td>
+<td>Mümkün deyil</td>
+<td>Ontik təsadüf (interpretasiyadan asılı)</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><img alt="Determinizm × proqnozlaşdırıla bilənlik · 2×2" loading="lazy" src="img/fig-determinizm-proqnoz.png"/><figcaption>Şəkil 1. Proqnozlaşdırıla bilənlik qanunların deterministik olub-olmamasından asılı deyil: dörd kombinasiyanın hər biri real nümunələrdə mövcuddur.</figcaption></figure>
+<p>Deməli, “hadisəni proqnozlaşdıra bilmirik” faktından “hadisə determinə olunmayıb” nəticəsi məntiqi olaraq çıxmır. Kvant fizikası haqqında mübahisələrin böyük hissəsi bu qanunsuz keçiddən yaranır.</p>
+<h2 data-num="1.5" id="s-1-5"><span class="n">1.5</span>Determinizm və səbəbiyyət</h2>
+<p>Səbəbiyyət determinizmdən daha geniş anlayışdır: indeterministik dünyada da səbəblər ola bilər. Ehtimal səbəbiyyətində səbəb nəticənin ehtimalını artırır, onu zəruri etmir. Məsələn, radioaktiv mənbəyin yaxınlaşdırılması Geyger sayğacının tıqqıltı ehtimalını artırır, lakin hər tıqqıltının anını müəyyən etmir.</p>
+<p>Fəlsəfi ənənədə səbəbiyyətin iki əsas modeli var:</p>
+<aside class="side ref" id="n-ref-4"><span class="k">Ədəbiyyat</span>Hume, D. (1748). <i>An Enquiry Concerning Human Understanding</i>. London. <a href="edebiyyat.html#ref-4">→</a></aside><aside class="side ref" id="n-ref-95"><span class="k">Ədəbiyyat</span>Hermann, G. (1935). Die naturphilosophischen Grundlagen der Quantenmechanik. <i>Abhandlungen der Fries'schen Schule</i>, 6, 75–152. <a href="edebiyyat.html#ref-95">→</a></aside><ul>
+<li><strong>Devid Hyum <a class="cite" href="#n-ref-4">(David Hume, 1748)</a>:</strong> səbəbiyyət zəruri əlaqə deyil, hadisələrin müntəzəm ardıcıllığıdır. Bu baxış ehtimal qanunlarına asanlıqla uyğunlaşır.</li>
+<li><strong>İmmanuel Kant (Immanuel Kant, 1781/1787):</strong> səbəbiyyət təcrübəni mümkün edən apriori kateqoriyadır (“İkinci analogiya”). Kvant fizikası neo-kantçılar üçün ciddi problem yaratdı. Qrete Herman <a class="cite" href="#n-ref-95">(Grete Hermann, 1935)</a> kvant mexanikasının səbəbiyyəti ləğv etmədiyini, onu retrospektiv formada saxladığını müdafiə etdi: ölçmədən sonra nəticənin səbəbini izləmək mümkündür, amma əvvəlcədən proqnoz vermək mümkün deyil.</li>
+</ul>
+<aside class="side ref" id="n-ref-21"><span class="k">Ədəbiyyat</span>Born, M. (1926). Zur Quantenmechanik der Stoßvorgänge. <i>Zeitschrift für Physik</i>, 37, 863–867. <a href="edebiyyat.html#ref-21">→</a></aside><p>Maks Born <a class="cite" href="#n-ref-21">(Max Born, 1926)</a> bu ikiliyi dəqiq ifadə etmişdi: hissəciklərin hərəkəti ehtimal qanunlarına tabedir, ehtimalın özü isə səbəbiyyət qanununa uyğun yayılır. Bu fikir 3-cü addımda formalizm səviyyəsində görünəcək.</p>
+<h2 data-num="1.6" id="s-1-6"><span class="n">1.6</span>Ehtimalın interpretasiyaları</h2>
+<p>Kvant ehtimallarının təbiəti determinizm sualının açarıdır: ehtimal biliyimizin məhdudluğunu, yoxsa dünyanın özündəki təsadüfü ifadə edir?</p>
+<aside class="side ref" id="n-ref-104"><span class="k">Ədəbiyyat</span>Popper, K. R. (1959). The propensity interpretation of probability. <i>The British Journal for the Philosophy of Science</i>, 10, 25–42. <a href="edebiyyat.html#ref-104">→</a></aside><aside class="side ref" id="n-ref-97"><span class="k">Ədəbiyyat</span>Lewis, D. (1980). A subjectivist's guide to objective chance. In R. C. Jeffrey (Ed.), <i>Studies in Inductive Logic and Probability</i>, Vol. II (pp. 263–293). Berkeley: University of California Press. <a href="edebiyyat.html#ref-97">→</a></aside><aside class="side term" id="n-tadc058"><span class="k">Termin</span><b>Meyl (propensivlik)</b> · <i>Propensity</i><br/>Popper: ehtimal fiziki şəraitin obyektiv dispozisiyası kimi</aside><div class="table-wrap"><table>
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 31%"/>
+<col style="width: 24%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr>
+<th>İnterpretasiya</th>
+<th>Ehtimal nədir?</th>
+<th>Determinizmlə münasibəti</th>
+<th>Əsas müəlliflər</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Epistemik (klassik)</td>
+<td>Məlumatsızlığımızın ölçüsü</td>
+<td>Deterministik dünya ilə tam uyğundur</td>
+<td>P.-S. Laplace</td>
+</tr>
+<tr>
+<td>Tezlik</td>
+<td>Uzun seriyalarda nisbi tezliyin limiti</td>
+<td>Neytraldır</td>
+<td>R. von Mises, H. Reichenbach</td>
+</tr>
+<tr>
+<td><a class="term" href="#n-tadc058">Meyl (propensivlik)</a></td>
+<td>Fiziki şəraitin obyektiv dispozisiyası</td>
+<td>Ontik indeterminizmi dəstəkləyir</td>
+<td>K. <a class="cite" href="#n-ref-104">Popper (1959)</a></td>
+</tr>
+<tr>
+<td>Subyektiv (Bayes)</td>
+<td>Rasional agentin inam dərəcəsi</td>
+<td>Neytraldır; QBism-in əsasıdır</td>
+<td>F. Ramsey, B. de Finetti</td>
+</tr>
+<tr>
+<td>Obyektiv şans</td>
+<td>İnamı məhdudlaşdıran fiziki kəmiyyət (“Əsas prinsip”)</td>
+<td>İndeterministik qanunlarla uyğundur</td>
+<td>D. <a class="cite" href="#n-ref-97">Lewis (1980)</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Laplasçı mənzərədə ehtimal yalnız epistemikdir. Ontik ehtimal, yəni dünyanın özünə məxsus təsadüf ideyası ilk dəfə kvant fizikası ilə ciddi elmi əsas qazandı.</p>
+</article>
+  <nav class="pager"><a class="prev" href="giris.html"><span class="k">← Giriş</span>Giriş</a><a class="next" href="addim-2.html"><span class="k">2-ci addım →</span>Tarixi fon: antik zərurətdən kvant inqilabına</a></nav>
+</main>
+<aside id="toc" class="toc" hidden><div class="k">Mündəricat</div><ol class="toc-list"><li class="ch"><a href="annotasiya.html"><span class="k">Annotasiya · Abstract</span>Annotasiya</a><ol><li><a href="annotasiya.html#abstract"><span class="n"></span>Abstract</a></li></ol></li><li class="ch"><a href="giris.html"><span class="k">Giriş</span>Giriş</a><ol><li><a href="giris.html#problemin-aktuallığı"><span class="n"></span>Problemin aktuallığı</a></li><li><a href="giris.html#tədqiqatın-məqsədi-və-vəzifələri"><span class="n"></span>Tədqiqatın məqsədi və vəzifələri</a></li><li><a href="giris.html#metodologiya"><span class="n"></span>Metodologiya</a></li><li><a href="giris.html#əsas-tezis"><span class="n"></span>Əsas tezis</a></li><li><a href="giris.html#məqalənin-quruluşu-səkkiz-addım"><span class="n"></span>Məqalənin quruluşu: səkkiz addım</a></li></ol></li><li class="ch"><a href="addim-1.html" aria-current="page"><span class="k">1-ci addım</span>Anlayışların dəqiqləşdirilməsi</a><ol><li><a href="addim-1.html#s-1-1"><span class="n">1.1</span>Klassik formul: Laplas demonu</a></li><li><a href="addim-1.html#s-1-2"><span class="n">1.2</span>Müasir formal tərif</a></li><li><a href="addim-1.html#s-1-3"><span class="n">1.3</span>Determinizmin növləri</a></li><li><a href="addim-1.html#s-1-4"><span class="n">1.4</span>Ən vacib fərq: determinizm proqnozlaşdırıla bilənlik deyil</a></li><li><a href="addim-1.html#s-1-5"><span class="n">1.5</span>Determinizm və səbəbiyyət</a></li><li><a href="addim-1.html#s-1-6"><span class="n">1.6</span>Ehtimalın interpretasiyaları</a></li></ol></li><li class="ch"><a href="addim-2.html"><span class="k">2-ci addım</span>Tarixi fon: antik zərurətdən kvant inqilabına</a><ol><li><a href="addim-2.html#s-2-1"><span class="n">2.1</span>Antik dövr: zərurət və “meyl”</a></li><li><a href="addim-2.html#s-2-2"><span class="n">2.2</span>Yeni dövr: mexaniki dünya mənzərəsi</a></li><li><a href="addim-2.html#s-2-3"><span class="n">2.3</span>Klassik fizikanın özündə determinizmin çatları</a></li><li><a href="addim-2.html#s-2-4"><span class="n">2.4</span>Kvant inqilabı (1900–1935)</a></li></ol></li><li class="ch"><a href="addim-3.html"><span class="k">3-cü addım</span>Kvant mexanikasının formal strukturu: deterministik nüvə və ehtimali qabıq</a><ol><li><a href="addim-3.html#s-3-1"><span class="n">3.1</span>Kvant halı</a></li><li><a href="addim-3.html#s-3-2"><span class="n">3.2</span>Superpozisiya</a></li><li><a href="addim-3.html#s-3-3"><span class="n">3.3</span>Şrödinger tənliyi: deterministik təkamül</a></li><li><a href="addim-3.html#s-3-4"><span class="n">3.4</span>Ölçmə və Born qaydası: ehtimal</a></li><li><a href="addim-3.html#s-3-5"><span class="n">3.5</span>Kollaps (reduksiya) postulatı</a></li><li><a href="addim-3.html#s-3-6"><span class="n">3.6</span>Aralıq nəticə: ikili nəzəriyyə</a></li><li><a href="addim-3.html#s-3-7"><span class="n">3.7</span>Qeyri-müəyyənlik prinsipi: tez-tez yanlış başa düşülən nəticə</a></li><li><a href="addim-3.html#s-3-8"><span class="n">3.8</span>İndeterminizmin “üzü”: tək elektron interferensiyası</a></li></ol></li><li class="ch"><a href="addim-4.html"><span class="k">4-cü addım</span>Ölçmə problemi: determinizm mübahisəsinin mərkəzi</a><ol><li><a href="addim-4.html#s-4-1"><span class="n">4.1</span>Problemin addım-addım qurulması</a></li><li><a href="addim-4.html#s-4-2"><span class="n">4.2</span>Şrödingerin pişiyi (1935)</a></li><li><a href="addim-4.html#s-4-3"><span class="n">4.3</span>Modlinin trilemması</a></li><li><a href="addim-4.html#s-4-4"><span class="n">4.4</span>Dekogerensiya: nəyi həll edir, nəyi həll etmir</a></li></ol></li><li class="ch"><a href="addim-5.html"><span class="k">5-ci addım</span>EPR, Bell teoremi və eksperimentlər: determinizmin qiyməti</a><ol><li><a href="addim-5.html#s-5-1"><span class="n">5.1</span>EPR arqumenti (1935)</a></li><li><a href="addim-5.html#s-5-2"><span class="n">5.2</span>Borun cavabı, fon Neymanın “sübutu” və Bomun nəzəriyyəsi</a></li><li><a href="addim-5.html#s-5-3"><span class="n">5.3</span>Bell teoremi (1964): addım-addım</a></li><li><a href="addim-5.html#s-5-4"><span class="n">5.4</span>Eksperimentlər (1972–2022)</a></li><li><a href="addim-5.html#s-5-5"><span class="n">5.5</span>Bell teoremi nəyi sübut edir və nəyi etmir</a></li><li><a href="addim-5.html#s-5-6"><span class="n">5.6</span>Koxen–Spekker teoremi və kontekstuallıq</a></li><li><a href="addim-5.html#s-5-7"><span class="n">5.7</span>Operasional proqnozlaşdırılmazlıq: interpretasiyadan asılı olmayan nəticə</a></li></ol></li><li class="ch"><a href="addim-6.html"><span class="k">6-cı addım</span>İnterpretasiyalar və determinizm: müqayisəli təhlil</a><ol><li><a href="addim-6.html#s-6-1"><span class="n">6.1</span>Kopenhagen interpretasiyası</a></li><li><a href="addim-6.html#s-6-2"><span class="n">6.2</span>De Broyl–Bom (pilot-dalğa) nəzəriyyəsi</a></li><li><a href="addim-6.html#s-6-3"><span class="n">6.3</span>Everett (çoxdünyalı) interpretasiyası</a></li><li><a href="addim-6.html#s-6-4"><span class="n">6.4</span>Obyektiv (spontan) kollaps nəzəriyyələri: GRW, CSL, Diosi–Penrouz</a></li><li><a href="addim-6.html#s-6-5"><span class="n">6.5</span>Müşahidəçi-mərkəzli yanaşmalar: QBism və relyasion kvant mexanikası</a></li><li><a href="addim-6.html#s-6-6"><span class="n">6.6</span>Superdeterminizm</a></li><li><a href="addim-6.html#s-6-7"><span class="n">6.7</span>Retrokauzal yanaşmalar</a></li><li><a href="addim-6.html#s-6-8"><span class="n">6.8</span>Müqayisəli cədvəl</a></li><li><a href="addim-6.html#s-6-9"><span class="n">6.9</span>Empirik ekvivalentlik: fizika determinizm sualını həll edə bilərmi?</a></li></ol></li><li class="ch"><a href="addim-7.html"><span class="k">7-ci addım</span>Fəlsəfi nəticələr</a><ol><li><a href="addim-7.html#s-7-1"><span class="n">7.1</span>Səbəbiyyət ölmür, transformasiya olunur</a></li><li><a href="addim-7.html#s-7-2"><span class="n">7.2</span>İradə azadlığı problemi</a></li><li><a href="addim-7.html#s-7-3"><span class="n">7.3</span>Zaman və açıq gələcək</a></li><li><a href="addim-7.html#s-7-4"><span class="n">7.4</span>Ehtimalın ontologiyası</a></li><li><a href="addim-7.html#s-7-5"><span class="n">7.5</span>Elmi realizm və instrumentalizm</a></li><li><a href="addim-7.html#s-7-6"><span class="n">7.6</span>Laplas demonunun taleyi</a></li></ol></li><li class="ch"><a href="addim-8.html"><span class="k">8-ci addım</span>Müzakirə: üç səviyyəli nəticə</a><ol><li><a href="addim-8.html#mərkəzi-tezis-determinizmin-qiyməti"><span class="n"></span>Mərkəzi tezis: determinizmin qiyməti</a></li><li><a href="addim-8.html#əsas-iddialara-etirazlar-və-cavablar"><span class="n"></span>Əsas iddialara etirazlar və cavablar</a></li><li><a href="addim-8.html#dissertasiyada-müdafiə-oluna-biləcək-iki-mövqe"><span class="n"></span>Dissertasiyada müdafiə oluna biləcək iki mövqe</a></li><li><a href="addim-8.html#mövqe-a-və-mövqe-b-genişləndirilmiş-müdafiə"><span class="n"></span>Mövqe A və Mövqe B: genişləndirilmiş müdafiə</a></li><li><a href="addim-8.html#mövqeni-seçmək-üçün-meyarlar"><span class="n"></span>Mövqeni seçmək üçün meyarlar</a></li><li><a href="addim-8.html#gələcək-tədqiqat-istiqamətləri"><span class="n"></span>Gələcək tədqiqat istiqamətləri</a></li></ol></li><li class="ch"><a href="netice.html"><span class="k">Nəticə</span>Nəticə</a><ol></ol></li><li class="ch"><a href="elaveler.html"><span class="k">Əlavələr A və B</span>Əlavələr</a><ol><li><a href="elaveler.html#s-A"><span class="n">A</span>Terminlər lüğəti (Azərbaycan — İngilis)</a></li><li><a href="elaveler.html#s-B"><span class="n">B</span>Dissertasiya üçün mümkün tədqiqat sualları</a></li></ol></li><li class="ch"><a href="elave-c.html"><span class="k">Əlavə C</span>Əlavə C. Tədqiqat suallarının ətraflı təhlili</a><ol><li><a href="elave-c.html#s-C-1"><span class="n">C.1</span>Bornun tezisi: empirik ekvivalentlik determinizm sualını prinsipcə qərarsız edirmi?</a></li><li><a href="elave-c.html#s-C-2"><span class="n">C.2</span>Bell teoremi determinizm haqqındadır, yoxsa lokallıq haqqında?</a></li><li><a href="elave-c.html#s-C-3"><span class="n">C.3</span>Everett interpretasiyasında determinizm və şəxsi gələcəyin qeyri-müəyyənliyi</a></li><li><a href="elave-c.html#s-C-4"><span class="n">C.4</span>Epikürün clinamen ideyasından kvant indeterminizminə: təsadüf etirazının tarixi davamlılığı</a></li><li><a href="elave-c.html#s-C-5"><span class="n">C.5</span>Qrete Hermanın retrospektiv səbəbiyyət konsepsiyası neo-kantçı səbəbiyyəti xilas edirmi?</a></li><li><a href="elave-c.html#s-C-6"><span class="n">C.6</span>Superdeterminizm elmi metodla uyğundurmu? “Azad seçim” fərziyyəsinin epistemoloji statusu</a></li><li><a href="elave-c.html#s-C-7"><span class="n">C.7</span>İslam fəlsəfəsində cəbriyyə–qədəriyyə mübahisəsi və müasir determinizm problemi: konseptual parallellər və sərhədlər</a></li></ol></li><li class="ch"><a href="edebiyyat.html"><span class="k">Ədəbiyyat</span>Ədəbiyyat siyahısı</a><ol><li><a href="edebiyyat.html#klassik-fəlsəfi-mətnlər"><span class="n"></span>Klassik fəlsəfi mətnlər</a></li><li><a href="edebiyyat.html#fizikanın-ilkin-mənbələri"><span class="n"></span>Fizikanın ilkin mənbələri</a></li><li><a href="edebiyyat.html#interpretasiyalar-kollaps-və-dekogerensiya"><span class="n"></span>İnterpretasiyalar, kollaps və dekogerensiya</a></li><li><a href="edebiyyat.html#eksperimental-işlər-və-sorğular"><span class="n"></span>Eksperimental işlər və sorğular</a></li><li><a href="edebiyyat.html#fəlsəfi-tədqiqatlar"><span class="n"></span>Fəlsəfi tədqiqatlar</a></li><li><a href="edebiyyat.html#əlavə-c-üçün-əlavə-ədəbiyyat"><span class="n"></span>Əlavə C üçün əlavə ədəbiyyat</a></li></ol></li></ol></aside>
+<footer class="foot"><span>İlkin Rzayev · magistr dissertasiyası</span><a href="sims/">Alətlər qalereyası</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

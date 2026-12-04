@@ -1,0 +1,96 @@
+// Reading site behaviour: theme, table of contents, progress, resume, tools (lazy), offline updates.
+const doc = document.documentElement;
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
+};
+
+/* ---- theme ---- */
+const themeBtn = document.getElementById("theme-btn");
+const isDark = () => (doc.dataset.theme ? doc.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+const syncTheme = () => { themeBtn.textContent = isDark() ? "Gündüz" : "Gecə"; };
+themeBtn.addEventListener("click", () => {
+  doc.dataset.theme = isDark() ? "light" : "dark";
+  try { localStorage.setItem("dikv-theme", doc.dataset.theme); } catch { /* ignore */ }
+  syncTheme();
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncTheme);
+syncTheme();
+
+/* ---- table of contents drawer ---- */
+const toc = document.getElementById("toc"), tocBtn = document.getElementById("toc-btn");
+const setToc = (open) => {
+  toc.hidden = !open; tocBtn.setAttribute("aria-expanded", String(open));
+  const cur = open && toc.querySelector('[aria-current="page"]');
+  if (cur) toc.scrollTop = cur.closest(".ch").offsetTop - 40;
+};
+tocBtn.addEventListener("click", () => setToc(toc.hidden));
+toc.addEventListener("click", (e) => { if (e.target.closest("a")) setToc(false); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !toc.hidden) setToc(false); });
+document.addEventListener("click", (e) => { if (!toc.hidden && !toc.contains(e.target) && e.target !== tocBtn) setToc(false); });
+
+/* ---- reading progress + resume ---- */
+const page = document.body.dataset.page;
+const bar = document.querySelector(".progress i");
+let saveT = 0;
+function onScroll() {
+  const max = doc.scrollHeight - innerHeight;
+  const f = max > 0 ? Math.min(1, scrollY / max) : 0;
+  if (bar) bar.style.transform = `scaleX(${f})`;
+  if (page !== "index") {
+    clearTimeout(saveT);
+    saveT = setTimeout(() => store.set("dikv-last", { page, title: document.querySelector("h1")?.textContent, y: Math.round(scrollY), f }), 400);
+  }
+}
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+if (page === "index") {
+  const last = store.get("dikv-last"), a = document.getElementById("resume");
+  if (last && a && last.page) {
+    a.hidden = false;
+    a.href = `${last.page}.html#y${last.y}`;
+    a.textContent = `Davam et: ${last.title} (${Math.round(last.f * 100)}%)`;
+  }
+} else if (/^#y\d+$/.test(location.hash)) {
+  const y = +location.hash.slice(2);
+  history.replaceState(null, "", location.pathname);
+  addEventListener("load", () => scrollTo(0, y), { once: true });
+}
+
+/* ---- tools: mount when near the viewport ---- */
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    io.unobserve(e.target);
+    const el = e.target, name = el.dataset.sim;
+    let opts = {};
+    try { opts = JSON.parse(el.dataset.opts || "{}"); } catch { /* ignore */ }
+    import(`./sims/${name}.js`)
+      .then((m) => m.default(el, opts))
+      .catch((err) => { el.textContent = `Alət yüklənmədi: ${name}`; console.error(err); });
+  }
+}, { rootMargin: "600px 0px" });
+document.querySelectorAll("figure.sim-slot").forEach((el) => io.observe(el));
+
+/* ---- offline: service worker + update notice ---- */
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").then((reg) => {
+    const offer = (w) => {
+      if (!navigator.serviceWorker.controller) return; // first install: nothing to replace
+      const n = document.createElement("div");
+      n.className = "update";
+      n.innerHTML = '<span>Yeni versiya hazırdır.</span><button type="button">Yenilə</button>';
+      n.querySelector("button").onclick = () => { w.postMessage("skip-waiting"); };
+      document.body.append(n);
+    };
+    if (reg.waiting) offer(reg.waiting);
+    reg.addEventListener("updatefound", () => {
+      const w = reg.installing;
+      w?.addEventListener("statechange", () => { if (w.state === "installed") offer(w); });
+    });
+  }).catch(() => { /* offline support is optional */ });
+  // reload only when an update replaces a worker, not when the first one takes control (clients.claim)
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+}

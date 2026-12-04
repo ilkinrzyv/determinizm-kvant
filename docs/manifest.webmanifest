@@ -1,0 +1,29 @@
+{
+ "name": "Determinizm və indeterminizm",
+ "short_name": "Determinizm",
+ "lang": "az",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F3EEE4",
+ "theme_color": "#25368A",
+ "description": "Kvant fizikası işığında determinizm və indeterminizm — interaktiv magistr dissertasiyası",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

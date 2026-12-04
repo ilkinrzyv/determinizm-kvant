@@ -1,0 +1,534 @@
+"""Build the reading site: book/*.md -> docs/ (GitHub Pages, offline PWA).
+
+    python build/build_site.py        # prints a summary; "errors 0" = pass
+
+Pandoc turns each book file into HTML; KaTeX pre-renders the math (build/katex_render.mjs); this script adds
+section ids, cross-references ("bax: 6.2"), citation and glossary sidenotes, figures, tool slots, the page
+template, the table of contents, and the service worker. Page look: build/app.css; behaviour: build/app.js.
+"""
+import hashlib
+import html
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import pypandoc
+from bs4 import BeautifulSoup, NavigableString, Tag
+
+sys.stdout.reconfigure(encoding="utf-8")
+ROOT = Path(__file__).resolve().parent.parent
+BOOK, DOCS, BUILD = ROOT / "book", ROOT / "docs", ROOT / "build"
+SITE = "Determinizm və indeterminizm"
+KATEX = "libs/katex-0.16.22"
+ERR = []
+
+# book file -> (slug, kicker, numeral); title comes from the file's # heading
+PAGES = {
+    "00-annotasiya": ("annotasiya", "Annotasiya · Abstract", None),
+    "01-giris": ("giris", "Giriş", None),
+    **{f"0{n + 1}-addim{n}": (f"addim-{n}", f"{n}-{'ci' if n in (1, 2, 5, 7, 8) else 'cü' if n in (3, 4) else 'cı'} addım", str(n)) for n in range(1, 9)},
+    "10-netice": ("netice", "Nəticə", None),
+    "11-elaveler": ("elaveler", "Əlavələr A və B", "A"),
+    "12-elave-c": ("elave-c", "Əlavə C", "C"),
+    "13-edebiyyat": ("edebiyyat", "Ədəbiyyat", None),
+}
+
+AZ_UP = {"i": "İ", "ı": "I"}
+NORM = str.maketrans("şçğıöüəŞÇĞIÖÜƏİx", "scgiouescgioueih")
+
+
+def norm(s):  # rough Latin key for matching transliterated names: Şrödinger ~ schrodinger, Erman ~ earman
+    s = s.translate(NORM).lower()
+    s = re.sub(r"^uo", "v", s)
+    return s.replace("sch", "s").replace("ea", "e").replace("w", "v").replace("y", "i")
+
+
+def tag(soup, name, attrs=None, text=None):
+    t = soup.new_tag(name, attrs=attrs or {})
+    if text is not None:
+        t.string = text
+    return t
+
+
+# ---------------------------------------------------------------- sources
+def page_files():
+    out = []
+    for p in sorted(BOOK.glob("[0-9][0-9]-*.md")):
+        key = next((k for k in PAGES if p.stem.startswith(k)), None)
+        if key is None:
+            ERR.append(f"no page entry for {p.name}")
+            continue
+        out.append((p, *PAGES[key]))
+    return out
+
+
+SIM_RE = re.compile(r"^```sim ([\w-]+)\n(.*?)^```$", re.M | re.S)
+
+
+def preprocess(md):
+    def slot(m):
+        opts = dict(re.findall(r"^(\w+):\s*(.+)$", m.group(2), re.M))
+        return f'\n<figure class="sim-slot" data-sim="{m.group(1)}" data-opts="{html.escape(json.dumps(opts, ensure_ascii=False))}"></figure>\n'
+    return SIM_RE.sub(slot, md)
+
+
+def bibliography():
+    entries, group = [], ""
+    for line in (BOOK / "13-edebiyyat.md").read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            group = line[3:]
+        if not line.startswith("- "):
+            continue
+        text = line[2:].replace("\\[", "[").replace("\\]", "]")
+        body, _, where = text.partition("→ Mətndə:")
+        y = re.search(r"\((\d{4})", body)
+        entries.append({
+            "id": f"ref-{len(entries) + 1}", "text": body.strip(), "group": group,
+            "surname": re.split(r"[,.(]", body)[0].strip(), "year": y.group(1) if y else None,
+            "secs": [s.strip().split(" ")[0] for s in where.split(",") if s.strip()],
+        })
+    return entries
+
+
+def glossary():
+    md = (BOOK / "11-elaveler.md").read_text(encoding="utf-8")
+    part = md.split("## Əlavə A", 1)[1].split("\n## ", 1)[0]
+    rows = [[c.strip() for c in r.strip().strip("|").split("|")] for r in part.splitlines() if r.startswith("|")]
+    return [r for r in rows[2:] if len(r) >= 3 and r[0]]
+
+
+def md_inline(s):  # *italic* -> <i>, escape the rest
+    s = html.escape(s, quote=False)
+    return re.sub(r"\*([^*]+)\*", r"<i>\1</i>", s)
+
+
+# ---------------------------------------------------------------- per page
+SEC_RE = re.compile(r"^(?:Addım\s+)?((?:\d|C)\.\d{1,2})\.?\s+(.*)$")
+
+
+def parse_page(path, slug):
+    md = preprocess(path.read_text(encoding="utf-8"))
+    out = pypandoc.convert_text(md, "html5", format="markdown", extra_args=["--katex", "--wrap=none"])
+    soup = BeautifulSoup(f"<article class='prose'>{out}</article>", "html.parser")
+    art = soup.article
+    h1 = art.find("h1")
+    title = h1.get_text(" ", strip=True)
+    h1.decompose()
+    sections = []
+    for h in art.find_all(["h2", "h3"]):
+        text = h.get_text(" ", strip=True)
+        m = SEC_RE.match(text)
+        ma = re.match(r"^Əlavə ([A-C])\.\s*(.*)$", text)
+        if m:
+            num, rest = m.group(1), m.group(2)
+        elif ma:
+            num, rest = ma.group(1), ma.group(2)
+        else:
+            num, rest = None, text
+        hid = "s-" + num.replace(".", "-") if num else h.get("id") or "s-" + str(len(sections))
+        h.clear()
+        h["id"] = hid
+        if num:
+            h["data-num"] = num
+            h.append(tag(soup, "span", {"class": "n"}, num))
+        h.append(rest)
+        sections.append({"num": num, "id": hid, "title": rest, "level": int(h.name[1])})
+    return soup, title, sections
+
+
+def fix_figures(soup):
+    for div in soup.select("div.figure"):
+        img = div.find("img")
+        cap = div.find("div", class_="caption")
+        fig = tag(soup, "figure", {"class": "fig"})
+        if img:
+            img["loading"] = "lazy"
+            fig.append(img.extract())
+        if cap:
+            fc = tag(soup, "figcaption")
+            for c in list(cap.get_text(" ", strip=True).split("\n")):
+                fc.append(c)
+            fig.append(fc)
+        div.replace_with(fig)
+    # a tool that takes the place of figure N keeps the figure's caption
+    for slot in soup.select("figure.sim-slot"):
+        opts = json.loads(slot["data-opts"])
+        if "figure" in opts:
+            fig = next((f for f in soup.select("figure.fig") if f.figcaption and f.figcaption.get_text().startswith(f"Şəkil {opts['figure']}.")), None)
+            if fig is None:
+                ERR.append(f"figure {opts['figure']} not found for sim {slot['data-sim']}")
+                continue
+            cap = tag(soup, "p", {"class": "figcap"})
+            cap.append(fig.figcaption.get_text(" ", strip=True))
+            slot.insert_after(cap)
+            fig.decompose()
+    for t in soup.find_all("table"):
+        wrap = tag(soup, "div", {"class": "table-wrap"})
+        t.wrap(wrap)
+
+
+SKIP = {"a", "code", "pre", "h1", "h2", "h3", "h4", "script", "style", "aside", "figcaption"}
+
+
+def text_nodes(root):
+    for s in list(root.find_all(string=True)):
+        if not isinstance(s, NavigableString) or not s.strip():
+            continue
+        bad = False
+        for p in s.parents:
+            if p is root:
+                break
+            if p.name in SKIP or (p.get("class") and ({"math", "katex", "sim-slot", "katex-display"} & set(p["class"]))):
+                bad = True
+                break
+        if not bad:
+            yield s
+
+
+def split_apply(node, regex, fn):
+    text, pieces, pos = str(node), [], 0
+    for m in regex.finditer(text):
+        r = fn(m)
+        if r is None:
+            continue
+        pieces += [text[pos:m.start()], r]
+        pos = m.end()
+    if not pieces:
+        return
+    pieces.append(text[pos:])
+    node.replace_with(*[p for p in pieces if p != ""])
+
+
+def block_of(node, art):
+    b = node
+    while b.parent is not None and b.parent is not art:
+        b = b.parent
+    return b
+
+
+def section_of(node):
+    h = node.find_previous(["h2", "h3"])
+    while h is not None and not h.get("data-num"):
+        h = h.find_previous(["h2", "h3"])
+    return h["data-num"] if h is not None else None
+
+
+CAP = "A-ZÇŞĞÖÜƏİ"
+CITE_RE = re.compile(
+    rf"\((?P<latin>[{CAP}][^(),]*?(?:,\s*[{CAP}][^(),]*?)*),\s*(?P<y1>1[4-9]\d\d|20\d\d)[a-z]?\)"
+    rf"|(?P<name>[{CAP}][\w’'-]+)(?:\s+(?:və|&)\s+[{CAP}][\w’'-]+|\s+və\s+(?:b\.|həmkarları))?\s+\((?P<y2>1[4-9]\d\d|20\d\d)[a-z]?\)")
+XREF_RE = re.compile(r"(?<![\w,.])((?:[1-8]|C)\.\d{1,2})(?![\d,]|\.\d)")
+
+
+def link_citations(soup, art, page, bib, used):
+    def resolve(m, sec):
+        year = m.group("y1") or m.group("y2")
+        names = [m.group("name")] if m.group("name") else [w for n in m.group("latin").split(",") for w in n.split() if len(w) > 2 and w[0].isupper()]
+        # an entry may also name the year inside its note, e.g. Bell (1987): "Bell-in 1976-cı il ... məqaləsi"
+        cands = [e for e in bib if e["year"] == year or f"{year}-c" in e["text"]]
+        best, score, plausible = None, (-1, -1), 0
+        for e in cands:
+            k = norm(re.sub(r"^(von|van|de|d'|al-)\s*", "", e["surname"], flags=re.I))
+            authors, full = norm(re.split(r"\(\d{4}", e["text"])[0]), norm(e["text"])
+            pre = max(5 if len(norm(n)) > 3 and norm(n) in authors else 4 if len(n) > 4 and norm(n) in full else len(_common(norm(n), k)) for n in names)
+            s = (1 if sec and (sec in e["secs"] or sec.split(".")[0] + "-" in " ".join(e["secs"])) else 0, pre)
+            plausible += pre >= 1
+            if pre >= 1 and s > score:
+                best, score = e, s
+        if best and (score[0] == 1 or score[1] >= 3 or plausible == 1):
+            return best
+        return None
+
+    for node in list(text_nodes(art)):
+        sec = section_of(node)
+
+        def fn(m, node=node, sec=sec):
+            e = resolve(m, sec)
+            if not e:
+                page["unlinked"].append(m.group(0))
+                return None
+            first = e["id"] not in used
+            a = tag(soup, "a", {"class": "cite", "href": f"#n-{e['id']}" if first else f"edebiyyat.html#{e['id']}"}, m.group(0))
+            if first:
+                used.add(e["id"])
+                note = BeautifulSoup(f'<aside class="side ref" id="n-{e["id"]}"><span class="k">Ədəbiyyat</span>{md_inline(e["text"])} '
+                                     f'<a href="edebiyyat.html#{e["id"]}">→</a></aside>', "html.parser").aside
+                block_of(node, art).insert_before(note)
+            return a
+        split_apply(node, CITE_RE, fn)
+
+
+def _common(a, b):
+    i = 0
+    while i < min(len(a), len(b)) and a[i] == b[i]:
+        i += 1
+    return a[:i]
+
+
+def link_xrefs(soup, art, secmap):
+    for node in list(text_nodes(art)):
+        def fn(m):
+            t = secmap.get(m.group(1))
+            if not t:
+                return None
+            return tag(soup, "a", {"class": "xref", "href": f"{t[0]}.html#{t[1]}"}, m.group(1))
+        split_apply(node, XREF_RE, fn)
+
+
+def term_regex(terms):
+    alts = []
+    for az, *_ in terms:
+        stem = re.sub(r"(sı|si|su|sü)$", "", az) if " " in az or az.endswith(("sı", "si")) else az
+        first = stem[0]
+        lo = first.lower() if first not in "İI" else {"İ": "i", "I": "ı"}[first]
+        up = AZ_UP.get(lo, lo.upper())
+        alts.append((len(stem), f"[{re.escape(up)}{re.escape(lo)}]{re.escape(stem[1:])}", az))
+    alts.sort(reverse=True)
+    rx = re.compile("(?<![\\w-])(?:" + "|".join(f"(?P<t{i}>{p}[\\w]*)" for i, (_, p, _) in enumerate(alts)) + ")")
+    return rx, [a for _, _, a in alts]
+
+
+def link_terms(soup, art, terms, rx, order):
+    info = {t[0]: t for t in terms}
+    used = set()
+    for node in list(text_nodes(art)):
+        def fn(m):
+            az = order[int(m.lastgroup[1:])]
+            if az in used:
+                return None
+            used.add(az)
+            _, en, expl = info[az][:3]
+            nid = "n-t" + hashlib.md5(az.encode()).hexdigest()[:6]
+            a = tag(soup, "a", {"class": "term", "href": f"#{nid}"}, m.group(0))
+            note = BeautifulSoup(f'<aside class="side term" id="{nid}"><span class="k">Termin</span><b>{html.escape(az)}</b> · '
+                                 f'<i>{html.escape(en)}</i><br>{md_inline(expl)}</aside>', "html.parser").aside
+            block_of(node, art).insert_before(note)
+            return a
+        split_apply(node, rx, fn)
+
+
+# ---------------------------------------------------------------- math
+def render_math(pages):
+    spans, items = [], []
+    for p in pages:
+        for s in p["soup"].select("span.math"):
+            tex = s.get_text()
+            tex = re.sub(r"^\\[(\[]|\\[)\]]$", "", tex.strip()).strip()
+            spans.append(s)
+            items.append({"tex": tex, "display": "display" in s["class"]})
+    with tempfile.TemporaryDirectory() as d:
+        src, dst = Path(d) / "in.json", Path(d) / "out.json"
+        src.write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
+        r = subprocess.run(["node", str(BUILD / "katex_render.mjs"), str(src), str(dst)], cwd=BUILD, capture_output=True, text=True, encoding="utf-8")
+        print(r.stdout.strip())
+        if r.returncode or "errors 0" not in r.stdout:
+            ERR.append("katex: " + (r.stderr.strip() or r.stdout.strip())[:400])
+        out = json.loads(dst.read_text(encoding="utf-8"))
+    for s, h in zip(spans, out):
+        frag = BeautifulSoup(h, "html.parser")
+        if "display" in s["class"]:
+            div = BeautifulSoup('<div class="eq"></div>', "html.parser").div
+            div.append(frag)
+            block = s.parent if s.parent.name == "p" and s.parent.get_text(strip=True) == s.get_text(strip=True) else None
+            (block or s).replace_with(div)
+        else:
+            s.replace_with(frag)
+
+
+# ---------------------------------------------------------------- templates
+def head(title, desc=""):
+    return f"""<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta name="theme-color" content="#F3EEE4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="design/tokens.css">
+<link rel="stylesheet" href="{KATEX}/katex.min.css">
+<link rel="stylesheet" href="sims/sim.css">
+<link rel="stylesheet" href="app.css">
+<script>try{{const t=localStorage.getItem("dikv-theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+</head>"""
+
+
+def topbar():
+    return """<header class="topbar">
+  <a class="brand" href="./">Determinizm <span>/</span> indeterminizm</a>
+  <div class="tools">
+    <button type="button" id="toc-btn" aria-controls="toc" aria-expanded="false">Mündəricat</button>
+    <button type="button" id="theme-btn" aria-label="Rəng rejimi">Gecə</button>
+  </div>
+  <div class="progress" aria-hidden="true"><i></i></div>
+</header>"""
+
+
+def toc_html(pages, current=None):
+    items = []
+    for p in pages:
+        secs = "".join(f'<li><a href="{p["slug"]}.html#{s["id"]}"><span class="n">{s["num"] or ""}</span>{html.escape(s["title"])}</a></li>'
+                       for s in p["sections"] if s["level"] == 2)
+        cur = ' aria-current="page"' if p["slug"] == current else ""
+        items.append(f'<li class="ch"><a href="{p["slug"]}.html"{cur}><span class="k">{html.escape(p["kicker"])}</span>'
+                     f'{html.escape(p["short"])}</a><ol>{secs}</ol></li>')
+    return f'<ol class="toc-list">{"".join(items)}</ol>'
+
+
+def chapter_page(p, prev, nxt, toc):
+    num = f'<div class="numeral" aria-hidden="true">{p["numeral"]}</div>' if p["numeral"] else ""
+    nav = '<nav class="pager">' + (
+        f'<a class="prev" href="{prev["slug"]}.html"><span class="k">← {html.escape(prev["kicker"])}</span>{html.escape(prev["short"])}</a>' if prev else "<span></span>") + (
+        f'<a class="next" href="{nxt["slug"]}.html"><span class="k">{html.escape(nxt["kicker"])} →</span>{html.escape(nxt["short"])}</a>' if nxt else "<span></span>") + "</nav>"
+    return f"""{head(p["short"] + " — " + SITE, p["title"])}
+<body data-page="{p["slug"]}">
+{topbar()}
+<main>
+  <div class="opener{' has-num' if num else ''}">{num}<div><div class="k">{html.escape(p["kicker"])}</div><h1>{html.escape(p["short"])}</h1></div></div>
+  {p["soup"].article.decode()}
+  {nav}
+</main>
+<aside id="toc" class="toc" hidden><div class="k">Mündəricat</div>{toc}</aside>
+<footer class="foot"><span>İlkin Rzayev · magistr dissertasiyası</span><a href="sims/">Alətlər qalereyası</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
+"""
+
+
+def index_page(pages, toc):
+    steps = [p for p in pages if p["slug"].startswith("addim-")]
+    links = json.dumps({"links": [f"{p['slug']}.html" for p in steps]}, ensure_ascii=False)  # short labels live in marsrut.js
+    return f"""{head(SITE + " — kvant fizikası işığında", "Magistr dissertasiyasının interaktiv versiyası: addım-addım fəlsəfi təhlil, canlı alətlər.")}
+<body data-page="index" class="home">
+{topbar()}
+<main>
+  <section class="cover">
+    <div class="k">Magistr dissertasiyası · Fəlsəfə · 2026</div>
+    <h1><span class="l">Determinizm</span> və <em>indeterminizm</em></h1>
+    <p class="sub">kvant fizikası işığında — addım-addım fəlsəfi təhlil</p>
+    <figure class="sim-slot bare" data-sim="lovhe" data-opts="{{}}"></figure>
+    <div class="byline"><span>İlkin Rzayev</span><a class="resume" id="resume" hidden href="#"></a><a class="start" href="annotasiya.html">Oxumağa başla →</a></div>
+  </section>
+  <section class="home-steps">
+    <div class="k">Marşrut</div>
+    <h2>Səkkiz addım</h2>
+    <figure class="sim-slot bare" data-sim="marsrut" data-opts="{html.escape(links)}"></figure>
+  </section>
+  <section class="home-toc">
+    <div class="k">Mündəricat</div>
+    <h2>Bütün mətn</h2>
+    {toc}
+  </section>
+</main>
+<aside id="toc" class="toc" hidden><div class="k">Mündəricat</div>{toc}</aside>
+<footer class="foot"><span>İlkin Rzayev · magistr dissertasiyası</span><a href="sims/">Alətlər qalereyası</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------- assets, PWA
+def copy_assets():
+    if DOCS.exists():
+        shutil.rmtree(DOCS)
+    DOCS.mkdir()
+    shutil.copytree(ROOT / "design", DOCS / "design", ignore=shutil.ignore_patterns("*.md"))
+    shutil.copytree(ROOT / "sims", DOCS / "sims")
+    shutil.copytree(ROOT / "fonts", DOCS / "fonts")
+    shutil.copytree(ROOT / KATEX, DOCS / KATEX)
+    shutil.copytree(BOOK / "img", DOCS / "img")
+    shutil.copytree(BUILD / "icons", DOCS / "icons")
+    for f in ("app.css", "app.js"):
+        shutil.copyfile(BUILD / f, DOCS / f)
+    (DOCS / ".nojekyll").write_text("")
+
+
+def write_pwa():
+    files = sorted(p for p in DOCS.rglob("*") if p.is_file() and p.name not in ("sw.js", ".nojekyll"))
+    h = hashlib.sha256()
+    for f in files:
+        h.update(f.relative_to(DOCS).as_posix().encode())
+        h.update(f.read_bytes())
+    version = h.hexdigest()[:10]
+    assets = ["./"] + ["./" + f.relative_to(DOCS).as_posix() for f in files]
+    sw = (BUILD / "sw.template.js").read_text(encoding="utf-8").replace("__VERSION__", version).replace("__ASSETS__", json.dumps(assets, ensure_ascii=False))
+    (DOCS / "sw.js").write_text(sw, encoding="utf-8", newline="\n")
+    manifest = {
+        "name": SITE, "short_name": "Determinizm", "lang": "az", "start_url": "./", "scope": "./",
+        "display": "standalone", "background_color": "#F3EEE4", "theme_color": "#25368A",
+        "description": "Kvant fizikası işığında determinizm və indeterminizm — interaktiv magistr dissertasiyası",
+        "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+                  {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+    }
+    (DOCS / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    return version, len(assets), sum(f.stat().st_size for f in files)
+
+
+# ---------------------------------------------------------------- main
+def main():
+    bib, terms = bibliography(), glossary()
+    rx, order = term_regex(terms)
+    pages = []
+    for path, slug, kicker, numeral in page_files():
+        soup, title, sections = parse_page(path, slug)
+        short = re.sub(r"^\d+-(?:ci|cü|cı|cu) addım\.\s*", "", title)
+        pages.append({"slug": slug, "kicker": kicker, "numeral": numeral, "title": title, "short": short,
+                      "soup": soup, "sections": sections, "unlinked": []})
+    secmap = {}
+    for p in pages:
+        if p["numeral"] and p["numeral"].isdigit():
+            secmap[p["numeral"]] = (p["slug"], "")
+        for s in p["sections"]:
+            if s["num"]:
+                secmap[s["num"]] = (p["slug"], s["id"])
+    render_math(pages)
+    for p in pages:
+        soup, art = p["soup"], p["soup"].article
+        fix_figures(soup)
+        if p["slug"] != "edebiyyat":
+            link_citations(soup, art, p, bib, set())
+        if p["slug"] not in ("elaveler", "edebiyyat"):
+            link_terms(soup, art, terms, rx, order)
+        link_xrefs(soup, art, secmap)
+        if p["slug"] == "edebiyyat":
+            lis = [li for li in art.select("ul > li")]
+            if len(lis) != len(bib):
+                ERR.append(f"bibliography: {len(lis)} items in HTML, {len(bib)} parsed")
+            for li, e in zip(lis, bib):
+                li["id"] = e["id"]
+    toc = toc_html(pages)
+    copy_assets()
+    for i, p in enumerate(pages):
+        prev, nxt = (pages[i - 1] if i else None), (pages[i + 1] if i + 1 < len(pages) else None)
+        (DOCS / f"{p['slug']}.html").write_text(chapter_page(p, prev, nxt, toc_html(pages, p["slug"])), encoding="utf-8", newline="\n")
+    (DOCS / "index.html").write_text(index_page(pages, toc), encoding="utf-8", newline="\n")
+    version, n, size = write_pwa()
+
+    cites = sum(len(p["soup"].select("a.cite")) for p in pages)
+    terms_n = sum(len(p["soup"].select("a.term")) for p in pages)
+    xrefs = sum(len(p["soup"].select("a.xref")) for p in pages)
+    sims = sum(len(p["soup"].select("figure.sim-slot")) for p in pages)
+    unlinked = sorted({u for p in pages for u in p["unlinked"]})
+    print(f"pages {len(pages) + 1}, sections {len(secmap)}, citations {cites}, terms {terms_n}, cross-refs {xrefs}, tools {sims}")
+    if unlinked:
+        print(f"unlinked citations ({len(unlinked)}): " + "; ".join(unlinked))
+    print(f"docs/: {n} files, {size / 1e6:.1f} MB, version {version}")
+    for e in ERR:
+        print("ERROR", e)
+    print(f"errors {len(ERR)}")
+    sys.exit(1 if ERR else 0)
+
+
+if __name__ == "__main__":
+    main()

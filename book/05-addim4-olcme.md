@@ -38,6 +38,10 @@ Bu üç iddia birlikdə doğru ola bilməz. Hər ardıcıl interpretasiya onlard
 :::
 ::::
 
+```sim modlin
+figure: 2
+```
+
 - **A-dan imtina:** dalğa funksiyasına əlavə dəyişənlər — məsələn, hissəciklərin dəqiq mövqeləri — qəbul olunur. Nəticə de Broyl–Bom nəzəriyyəsidir və o, deterministikdir.
 - **B-dən imtina:** Şrödinger tənliyinə real, təsadüfi kollaps mexanizmi əlavə olunur. Nəticə GRW və CSL nəzəriyyələridir və onlar indeterministikdir.
 - **C-dən imtina:** bütün nəticələr reallaşır, dünya budaqlanır. Nəticə Everett interpretasiyasıdır və o, qlobal səviyyədə deterministikdir.

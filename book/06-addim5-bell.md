@@ -54,6 +54,9 @@ $$S_{QM}\; = \; \left| - \frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2} - \frac{\sqrt{2
 
 Bu qiymət kvant mexanikasında mümkün olan maksimumdur (Tsirelson həddi, 1980). **Nəticə:** kvant mexanikasının proqnozları heç bir lokal gizli parametr nəzəriyyəsi ilə təkrarlana bilməz.
 
+```sim chsh
+```
+
 **Mühüm qeyd.** Bərabərsizlik yalnız deterministik deyil, stoxastik lokal modellər üçün də doğrudur. Bell (1976) onu "lokal səbəbiyyət" şərtindən determinizmsiz çıxarmış, Artur Fayn (Arthur Fine, 1982) isə hər iki formanın ekvivalent olduğunu göstərmişdir. Deməli, teoremin hədəfi determinizm deyil, lokallıqdır.
 
 ## 5.4. Eksperimentlər (1972–2022)
@@ -100,6 +103,9 @@ Bell özü də teoremi lokallığa qarşı arqument kimi qiymətləndirirdi və 
 Saymon Koxen (Simon Kochen) və Ernst Spekker (Ernst Specker, 1967) göstərdilər ki, üç və daha çox ölçülü Hilbert fəzasında bütün kəmiyyətlərə ölçmə kontekstindən asılı olmayan dəqiq qiymətlər təyin etmək mümkün deyil. Bu nəticənin riyazi əsasını Endrü Qlison (Andrew Gleason, 1957) teoremi qoymuşdu; Bell (1966) də müstəqil olaraq oxşar nəticəyə gəlmişdi.
 
 Deməli, istənilən deterministik gizli parametr nəzəriyyəsi kontekstual olmalıdır: ölçmənin nəticəsi təkcə sistemdən deyil, hansı digər kəmiyyətlərin birlikdə ölçüldüyündən də asılıdır. Bom nəzəriyyəsi məhz belədir. Teorem determinizmi təkzib etmir, lakin "kəmiyyətlər ölçmədən əvvəl müəyyən qiymətlərə malikdir və ölçmə onları sadəcə aşkar edir" şəklindəki klassik mənzərəni istisna edir.
+
+```sim peres-mermin
+```
 
 Pyusi, Barret və Rudolf (Pusey, Barrett, Rudolph, 2012) müəyyən fərziyyələr altında daha bir məhdudiyyət əlavə etdilər: kvant halı sadəcə məlumat vəziyyəti ola bilməz, real fiziki vəziyyətə uyğun gəlməlidir. Bu nəticə ehtimalları sırf məlumatsızlıq kimi oxuyan bəzi deterministik modelləri də məhdudlaşdırır.
 

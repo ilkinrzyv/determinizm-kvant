@@ -48,6 +48,9 @@ Determinizm dünyanın necə olduğu (ontologiya), proqnozlaşdırıla bilənlik
 
 Birinci istiqamət: deterministik, lakin proqnozlaşdırıla bilməyən sistemlər mövcuddur. Edvard Lorenz (Edward Lorenz, 1963) atmosfer konveksiyasının sadə deterministik modelində başlanğıc şərtlərə həssas asılılığı kəş etdi. Başlanğıc məlumatdakı ən kiçik xəta zamanla eksponensial artdığı üçün tənliklər tam deterministik olsa da, uzunmüddətli proqnoz praktik olaraq mümkün deyil; bu, deterministik xaos adlanır.
 
+```sim xaos
+```
+
 İkinci istiqamət: indeterministik, lakin statistik baxımdan dəqiq proqnozlaşdırılan sistemlər də mövcuddur. Tək radioaktiv atomun nə vaxt parçalanacağını heç bir nəzəriyyə demir, amma milyardlarla atomdan ibarət nümunənin yarımparçalanma dövrü yüksək dəqiqliklə proqnozlaşdırılır.
 
 | Sistem | Qanunların xarakteri | Proqnoz | Proqnozlaşdırılmazlığın mənbəyi |

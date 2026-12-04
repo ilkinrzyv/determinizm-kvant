@@ -36,6 +36,9 @@ $$P( \uparrow ) = \left| \left\langle \uparrow \middle| \psi \right\rangle \righ
 
 Məsələn, α = β = 1/√2 olduqda hər nəticənin ehtimalı 50%-dir. Eyni şəkildə hazırlanmış min elektronun təxminən yarısı ↑, yarısı ↓ verəcək. Lakin konkret elektronun hansı nəticəni verəcəyini nəzəriyyə müəyyən etmir və standart formalizmdə bundan artıq məlumat yoxdur.
 
+```sim born
+```
+
 Maraqlıdır ki, Born (1926) bu qaydanı məqaləsinin korrekturası zamanı əlavə etdiyi qeyddə dəqiqləşdirmişdi: əsas mətndə ehtimal amplitudanın özünə, qeyddə isə onun kvadratına mütənasib götürülürdü.
 
 ## Addım 3.5. Kollaps (reduksiya) postulatı
@@ -73,5 +76,8 @@ Vacib nəticə: qeyri-müəyyənlik prinsipi özlüyündə determinizmi təkzib 
 ## 3.8. İndeterminizmin "üzü": tək elektron interferensiyası
 
 Akira Tonomura və həmkarları (1989) elektronları ikiqat yarıq qurğusundan bir-bir buraxırdılar. Hər elektron ekranda təsadüfi görünən bir nöqtəyə düşür; minlərlə elektrondan sonra isə interferensiya zolaqları yaranır.
+
+```sim iki-yariq
+```
 
 Bu təcrübə kvant indeterminizminin klassik nümunəsidir: fərdi hadisə səviyyəsində təsadüf, kollektiv səviyyədə dəqiq statistik qanunauyğunluq. Lakin bu təcrübə də interpretasiyaya açıqdır: Bom nəzəriyyəsində hər elektronun düşəcəyi yer onun bilinməyən başlanğıc mövqeyi ilə tam müəyyən olunur.

@@ -23,6 +23,9 @@ $$\frac{d\mathbf{Q}_{k}}{dt}\; = \; \frac{\hslash}{m_{k}}\, Im\left( \frac{\nabl
 - **Qiymət:** açıq qeyri-lokallıq — bir hissəciyin sürəti istənilən qədər uzaq digər hissəciklərin ani mövqelərindən asılıdır. Bu, üstün zaman qatının (ing. *preferred foliation*) tələb olunmasına və nisbilik nəzəriyyəsinin ruhu ilə gərginliyə gətirir, baxmayaraq ki, siqnal göndərməyə imkan vermir. Kvant sahə nəzəriyyəsinə genişləndirilməsi də əlavə çətinliklər yaradır.
 - **Status:** Nature sorğusunda 7%.
 
+```sim bom
+```
+
 ## 6.3. Everett (çoxdünyalı) interpretasiyası
 
 - **Tarix:** Hyu Everett III (Hugh Everett III, 1957); Brays DeVitt (Bryce DeWitt, 1970) "çoxlu dünyalar" adını populyarlaşdırdı. Müasir versiyanın əsas müdafiəçiləri Devid Doyç (David Deutsch) və Devid Uollesdir (David Wallace, 2012).

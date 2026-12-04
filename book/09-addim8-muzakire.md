@@ -121,6 +121,9 @@ Seçim fəlsəfi intuisiyanızdan və işin praktik şəraitindən asılıdır; 
 3.  Müdafiədə nəyə üstünlük verirsiniz: təhlükəsiz və dəqiq işə (A), yoxsa daha orijinal və mübahisəli işə (B)?
 4.  Hansı ədəbiyyatla daha çox işləməyə hazırsınız: elm fəlsəfəsi və nəzəriyyələrin məlumatlarla tam müəyyən olunmaması problemi (A), yoxsa Bell teoremi və interpretasiyaların texniki detalları (B)?
 
+```sim movqe
+```
+
 Mövqe seçildikdən sonra 8-ci addım və Nəticə həmin mövqeyə uyğun olaraq yenidən qurula bilər; mərkəzi tezis isə hər iki halda dəyişmir.
 
 ## Gələcək tədqiqat istiqamətləri
