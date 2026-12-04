@@ -6,7 +6,8 @@
       "Read(/libs/**)",
       "Read(/fonts/**)",
       "Read(/build/node_modules/**)",
-      "Read(/dist/**)"
+      "Read(/dist/**)",
+      "Read(/video/node_modules/**)"
     ]
   }
 }

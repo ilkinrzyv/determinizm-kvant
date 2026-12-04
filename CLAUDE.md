@@ -16,6 +16,7 @@ cd build && npm test          # physics checks for every tool (build/test/physic
 python build/icons.py         # only to redraw the app icons (build/icons/)
 python build/gen_arqument.py  # only after editing step 8's thesis/claims: copies them into sims/arqument.js
 python -m http.server 8765    # from the repo root (launch config "site"): /docs/, /sims/, /design/konsept.html
+cd video && npm ci && npm run dev   # Remotion Studio on :3123 (launch config "video"); npm run still / render / lint
 ```
 
 `build_site.py` also prints counts (citations, terms, cross-refs, tools) and every citation it could not link;
@@ -36,6 +37,10 @@ you press "Yenilə" or unregister it (DevTools → Application, or `navigator.se
 - `build/`: `build_site.py`, `katex_render.mjs` (math pre-rendered at build time), `app.css` / `app.js` (site look
   and behaviour), `sw.template.js`, `icons.py`, `split_docx.py`, `vendor.mjs`, tests.
 - `docs/`: built output (committed for Pages). `libs/`, `fonts/`: vendored by `npm run vendor`.
+- `video/`: Remotion project (React + TS, own `package.json`), videos/stills in the book's look; not part of the
+  site build. Compositions registered in `src/Root.tsx`; `src/fonts.ts` imports the woff2 files from `../fonts`
+  (that is why `remotion.config.ts` overrides `assetModuleFilename`). Output goes to `video/out/` (git-ignored).
+  Remotion's own guidance: the `remotion:*` skills (markup, interactivity, render).
 
 Details load by themselves when a matching file is opened (`.claude/rules/`): `content.md` (book format, math,
 figures, references), `sims.md` (tool contract), `design.md` (look and tokens), `app.md` (site build).
@@ -44,7 +49,7 @@ figures, references), `sims.md` (tool contract), `design.md` (look and tokens), 
 
 - Read one `book/` file (or one `##` section of it) at a time; `12-elave-c.md` and `13-edebiyyat.md` are 35/25 KB:
   Grep them. Find a section with `grep -n '^#' book/*.md`.
-- `docs/`, `libs/`, `fonts/`, `build/node_modules/` are denied in `.claude/settings.json` and skipped by `.ignore`:
+- `docs/`, `libs/`, `fonts/`, `build/node_modules/`, `video/node_modules/` are denied in `.claude/settings.json` and skipped by `.ignore`:
   check the built site in the browser or through `build_site.py`'s summary, not by reading `docs/`.
 - Keep every JS file small (one tool per file, under ~300 lines); no single giant `app.js`.
 - Do searches yourself; no subagents unless the owner asks.
