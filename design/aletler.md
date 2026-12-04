@@ -14,11 +14,11 @@ Texnika: Canvas 2D, SVG, KaTeX. Xarici qrafik kitabxanası yoxdur; 3D (Blox sfer
 | 5 | 1.4 ◆ | Determinizm × proqnoz 2×2, xanalarda mini-animasiya | `matris-2x2` | ✓ |
 | 6 | 1.4 ★ | Xaos: iki ikiqat rəqqas, Δ₀ = 10⁻⁶, log-fərq qrafiki | `xaos` | ✓ |
 | 7 | 1.4 | Radioaktiv nümunə: tək atom təsadüfi, N(t) dəqiq | `parcalanma` | ✓ |
-| 8 | 1.6 | Tezliyin ½-ə yaxınlaşması | `tezlik` | |
-| 9 | 2 | Zaman şkalası (antik → 1935) | `tarix` | |
+| 8 | 1.6 | Tezliyin ½-ə yaxınlaşması | `tezlik` | ✓ |
+| 9 | 2 | Zaman şkalası (antik → 1935) | `tarix` | ✓ |
 | 10 | 2.3 | Nortonun günbəzi, r = (t−T)⁴/144 | `norton` | ✓ |
-| 11 | 2.3 | Lorenz attraktoru (3D proyeksiya) | `lorenz` | |
-| 12 | 3 | Stern–Gerlax sxemi | `stern-gerlax` | |
+| 11 | 2.3 | Lorenz attraktoru (3D proyeksiya) | `lorenz` | ✓ |
+| 12 | 3 | Stern–Gerlax sxemi | `stern-gerlax` | ✓ |
 | 13 | 3.4 ★ | Born qaydası: vektor, |α|²/|β|² kvadratları, histoqram | `born` | ✓ |
 | 14 | 3.3 | Blox sferası: deterministik fırlanma + "ölç" | `blox` | ✓ |
 | 15 | 3.6 | İkili nəzəriyyə: U və R zaman oxunda | `ikili` | |

@@ -2,6 +2,9 @@
 
 Kvant mexanikası eyni zamanda həm deterministik, həm də indeterministik nəzəriyyədir: halın təkamülü tam deterministikdir, ölçmə nəticələri isə yalnız ehtimalla verilir. Bu addımda formalizm sadə bir nümunə — elektronun spininin ölçülməsi (Stern–Gerlax tipli təcrübə) — üzərində izah olunur. Ölçmənin nəticəsi yalnız iki qiymət ala bilər: "yuxarı" (↑) və ya "aşağı" (↓).
 
+```sim stern-gerlax
+```
+
 ## Addım 3.1. Kvant halı
 
 Sistemin vəziyyəti Hilbert fəzasında vektorla — kvant halı və ya dalğa funksiyası ilə — təsvir olunur. Klassik fizikada vəziyyət hissəciklərin mövqe və impulslarıdır. Kvant fizikasında isə vəziyyət mümkün ölçmə nəticələrinin ehtimallarını kodlaşdıran riyazi obyektdir.

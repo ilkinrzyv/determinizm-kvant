@@ -22,6 +22,10 @@ import * as korr from "../../sims/korrelyasiya.js";
 import * as dek from "../../sims/dekogerensiya.js";
 import * as laplas from "../../sims/laplas.js";
 import * as dun from "../../sims/dunyalar.js";
+import * as tez from "../../sims/tezlik.js";
+import * as tarix from "../../sims/tarix.js";
+import * as lor from "../../sims/lorenz.js";
+import * as sg from "../../sims/stern-gerlax.js";
 
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`);
 
@@ -231,4 +235,35 @@ test("1.2 worlds: same state at t₀ → same everywhere (deterministic), branch
   const d = [0, 1, 2].map(() => dun.world("det", j0, 0.6, 0.9, rnd)), s = [0, 1].map(() => dun.world("sto", j0, 0.6, 0.9, rnd));
   assert.equal(dun.maxGap(d[0], d[1]), 0); assert.equal(dun.maxGap(d[0], d[2]), 0);
   assert.equal(s[0][j0], s[1][j0]); assert.ok(dun.maxGap(s[0], s[1]) > 0);
+});
+
+test("1.6 frequency: running frequency → ½ within a few σ = 1/(2√n)", () => {
+  const f = tez.series(mulberry32(7), 100000);
+  near(f[99999], 0.5, 0.01, "after 10⁵");
+  for (const n of [100, 1000, 10000, 100000]) assert.ok(Math.abs(f[n - 1] - 0.5) < 4 * tez.sigma(n), `n = ${n}: ${f[n - 1]}`);
+  assert.equal(tez.TABLE.length, 5);
+});
+
+test("2 timeline: dated items in order within each era, ends in 1935", () => {
+  for (let e = 0; e < tarix.ERAS.length; e++) {
+    const ys = tarix.ITEMS.filter((it) => it[0] === e && it[2] != null).map((it) => it[2]);
+    assert.deepEqual(ys, [...ys].sort((a, b) => a - b), tarix.ERAS[e]);
+  }
+  assert.equal(tarix.ITEMS.at(-1)[2], 1935);
+});
+
+test("2.3 Lorenz: deterministic, largest Lyapunov exponent ≈ 0,9", () => {
+  assert.deepEqual(lor.run([1, 1, 1], 3), lor.run([1, 1, 1], 3));
+  const l = lor.lyapunov([1, 1, 1], 200);
+  assert.ok(l > 0.75 && l < 1.05, "λ = " + l);
+});
+
+test("3 Stern–Gerlach: cos²(θ/2); z → z repeats; z → x → z gives ½", () => {
+  near(sg.probs("z", 60)[0], 0.75, 1e-12, "θ = 60°");
+  assert.deepEqual(sg.probs("zz", 60).slice(1), [1]);
+  assert.deepEqual(sg.probs("zxz", 60).slice(1), [0.5, 0.5]);
+  const run = (mode, n = 100000) => { const rnd = mulberry32(3), c = { up: 0, down: 0, blocked: 0 }; for (let i = 0; i < n; i++) { const [k, s] = sg.particle(rnd, sg.probs(mode, 60)); if (k < sg.MODES[mode].length) c.blocked++; else s > 0 ? c.up++ : c.down++; } return c; };
+  const a = run("z"); near(a.up / (a.up + a.down), 0.75, 0.01, "one magnet");
+  const b = run("zz"); assert.equal(b.down, 0);
+  const c = run("zxz"); near(c.up / (c.up + c.down), 0.5, 0.01, "z → x → z"); near((c.up + c.down) / 100000, 0.75 * 0.5, 0.01, "survivors");
 });

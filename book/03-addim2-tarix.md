@@ -2,6 +2,9 @@
 
 Determinizm və indeterminizm mübahisəsi antik atomistlərdən başlayır; kvant fizikası onu metafizikadan laboratoriyaya keçirdi. Bu addım göstərir ki, klassik fizika da tam deterministik deyildi və kvant fizikasının yeniliyi ehtimalın fundamental səviyyəyə daxil olmasıdır.
 
+```sim tarix
+```
+
 ## 2.1. Antik dövr: zərurət və "meyl"
 
 - **Levkipp və Demokrit (e.ə. V əsr):** hər şey atomların zəruri hərəkəti ilə baş verir. Levkippə aid fraqmentə görə, heç nə təsadüfən olmur, hər şey bir əsasa görə və zərurətlə baş verir.
@@ -38,6 +41,9 @@ Burada T ixtiyaridir; r(t) = 0 da həll olduğu üçün eyni başlanğıc şərt
 **Toqquşmasız sinqulyarlıqlar.** Erman (1986) sonsuzluqdan heç bir səbəb olmadan peyda olan cisimləri "kosmik işğalçılar" adlandırmışdı. Zhihong Xia (1992) belə ssenarinin Nyuton qravitasiyasında riyazi cəhətdən mümkün olduğunu sübut etdi: beş cisimdən biri sonlu zamanda sonsuz uzaqlığa qaça bilər, zaman geriyə çevrildikdə isə sonsuzluqdan "səbəbsiz" gəlir.
 
 **Deterministik xaos.** Anri Puankare (Henri Poincaré) 1890-cı ildə üç cisim problemində, Lorenz isə 1963-cü ildə atmosfer modelində göstərdi ki, determinizm saxlanılsa da, proqnoz itə bilər.
+
+```sim lorenz
+```
 
 **Statistik mexanika.** Lüdviq Bolsman (Ludwig Boltzmann) və Ceyms Maksvellin (James Clerk Maxwell) qaz nəzəriyyəsində ehtimal fundamental deyildi. Mikroskopik səviyyə deterministik qəbul edilir, ehtimal isə milyardlarla molekulun vəziyyətini bilməməyimizi ifadə edirdi.
 

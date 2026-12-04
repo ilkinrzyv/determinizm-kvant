@@ -108,3 +108,7 @@ Kvant ehtimallarının təbiəti determinizm sualının açarıdır: ehtimal bil
 | Obyektiv şans | İnamı məhdudlaşdıran fiziki kəmiyyət ("Əsas prinsip") | İndeterministik qanunlarla uyğundur | D. Lewis (1980) |
 
 Laplasçı mənzərədə ehtimal yalnız epistemikdir. Ontik ehtimal, yəni dünyanın özünə məxsus təsadüf ideyası ilk dəfə kvant fizikası ilə ciddi elmi əsas qazandı.
+
+
+```sim tezlik
+```
