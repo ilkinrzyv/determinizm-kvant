@@ -26,6 +26,10 @@ import * as tez from "../../sims/tezlik.js";
 import * as tarix from "../../sims/tarix.js";
 import * as lor from "../../sims/lorenz.js";
 import * as sg from "../../sims/stern-gerlax.js";
+import * as ikili from "../../sims/ikili.js";
+import * as olcme from "../../sims/olcme.js";
+import * as pisik from "../../sims/pisik.js";
+import * as epr from "../../sims/epr.js";
 
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`);
 
@@ -266,4 +270,35 @@ test("3 Stern–Gerlach: cos²(θ/2); z → z repeats; z → x → z gives ½", 
   const a = run("z"); near(a.up / (a.up + a.down), 0.75, 0.01, "one magnet");
   const b = run("zz"); assert.equal(b.down, 0);
   const c = run("zxz"); near(c.up / (c.up + c.down), 0.5, 0.01, "z → x → z"); near((c.up + c.down) / 100000, 0.75 * 0.5, 0.01, "survivors");
+});
+
+test("3.6 dual theory: U gives cos²(φ/2), R jumps and repeats, frequency → cos²(φ/2)", () => {
+  near(ikili.pUp(Math.PI / 3), 0.75, 1e-12, "φ = 60°");
+  const rnd = mulberry32(8); let up = 0;
+  for (let i = 0; i < 100000; i++) { const m = ikili.measureAt(rnd, Math.PI / 3); if (m.up) up++; const again = ikili.measureAt(rnd, m.phi); assert.equal(again.up, m.up); }
+  near(up / 100000, 0.75, 0.01, "Born");
+  assert.equal(ikili.TABLE.length, 5);
+});
+
+test("4.1 measurement: linear U entangles; pointer weights |α|², |β|², none definite", () => {
+  const a = Math.sqrt(0.3), b = Math.sqrt(0.7), lin = olcme.U(olcme.prepare(a, b));
+  const sum = olcme.U(olcme.prepare(a, 0)).map((v, i) => v + olcme.U(olcme.prepare(0, b))[i]);
+  assert.deepEqual(lin, sum);
+  const P = olcme.pointer(lin);
+  near(P[0], 0, 1e-12, "G₀ empty"); near(P[1], 0.3, 1e-12, "G↑"); near(P[2], 0.7, 1e-12, "G↓");
+  near(lin.reduce((s, v) => s + v * v, 0), 1, 1e-12, "norm");
+});
+
+test("4.2 cat: p(t) = 1 − 2^(−t/T); Bohm's hidden times give the same frequency; GRW 10²³ → 10⁻⁷ s", () => {
+  near(pisik.pDead(1), 0.5, 1e-12, "one half-life");
+  const rnd = mulberry32(5); let dead = 0; for (let i = 0; i < 100000; i++) if (pisik.hiddenDecay(rnd) < 1.5) dead++;
+  near(dead / 100000, pisik.pDead(1.5), 0.01, "hidden decay times");
+  near(pisik.grwTime(1e23), 1e-7, 1e-12, "10¹⁶ s / 10²³");
+});
+
+test("5.1 EPR: x_B = x_A and p_B = −p_A exactly, Alice's own outcome spread", () => {
+  const rnd = mulberry32(2), ps = Array.from({ length: 20000 }, () => epr.pair(rnd));
+  assert.ok(ps.every((c) => c.xA === c.xB && c.pA === -c.pB));
+  const m = ps.reduce((s, c) => s + c.xA, 0) / ps.length, v = ps.reduce((s, c) => s + (c.xA - m) ** 2, 0) / ps.length;
+  near(v, 1, 0.05, "x_A spread");
 });

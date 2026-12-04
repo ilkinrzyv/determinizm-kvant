@@ -14,11 +14,17 @@ $$\left( \alpha\,\left| \uparrow \right\rangle + \beta\,\left| \downarrow \right
 5.  Nəticədə cihazın özü "↑ göstərir" və "↓ göstərir" hallarının superpozisiyasına düşür. Lakin biz həmişə yalnız bir müəyyən nəticə görürük.
 6.  Deməli, ya Şrödinger tənliyi ölçmə zamanı pozulur, ya dalğa funksiyası reallığın tam təsviri deyil, ya da hər iki nəticə həqiqətən reallaşır.
 
+```sim olcme
+```
+
 ## 4.2. Şrödingerin pişiyi (1935)
 
 Ervin Şrödinger (Erwin Schrödinger) bu problemi qəsdən absurd misalla göstərdi. Qapalı qutudakı pişiyin taleyi radioaktiv atomun parçalanmasına bağlanır: atom parçalansa, mexanizm zəhəri buraxır. Şrödinger tənliyinə görə bir saatdan sonra sistem "diri pişik" və "ölü pişik" hallarının superpozisiyasıdır.
 
 Şrödingerin məqsədi pişiyin həqiqətən "yarıdiri" olduğunu iddia etmək deyildi. O, mikroskopik qeyri-müəyyənliyin makroskopik qeyri-müəyyənliyə çevrildiyini və standart formalizmin bu keçidi necə həll etdiyinin aydın olmadığını göstərmək istəyirdi.
+
+```sim pisik
+```
 
 ## 4.3. Modlinin trilemması
 

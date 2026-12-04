@@ -63,6 +63,9 @@ Maraqlıdır ki, Born (1926) bu qaydanı məqaləsinin korrekturası zamanı əl
 
 "Kvant mexanikası deterministikdirmi?" sualı bu formada natamamdır. Düzgün sual belədir: determinizm nəyə aid edilir? Halın təkamülünə aid edilsə, cavab "bəli"dir; ölçmə nəticələrinə aid edilsə, standart formalizmdə cavab "xeyr"dir.
 
+```sim ikili
+```
+
 Sonrakı bütün mübahisə bu iki prosesin münasibəti ətrafında gedir. Kollaps real fiziki prosesdirmi, yoxsa sadəcə biliyimizin yenilənməsidir? Əgər real prosesdirsə, nə vaxt və niyə baş verir? Bu suallar 4-cü addımda ölçmə problemi kimi qarşımıza çıxacaq.
 
 ## 3.7. Qeyri-müəyyənlik prinsipi: tez-tez yanlış başa düşülən nəticə

@@ -21,14 +21,14 @@ Texnika: Canvas 2D, SVG, KaTeX. Xarici qrafik kitabxanası yoxdur; 3D (Blox sfer
 | 12 | 3 | Stern–Gerlax sxemi | `stern-gerlax` | ✓ |
 | 13 | 3.4 ★ | Born qaydası: vektor, |α|²/|β|² kvadratları, histoqram | `born` | ✓ |
 | 14 | 3.3 | Blox sferası: deterministik fırlanma + "ölç" | `blox` | ✓ |
-| 15 | 3.6 | İkili nəzəriyyə: U və R zaman oxunda | `ikili` | |
+| 15 | 3.6 | İkili nəzəriyyə: U və R zaman oxunda | `ikili` | ✓ |
 | 16 | 3.7 | Dalğa paketi, Δx·Δp ≥ ħ/2 | `qeyri-mueyyenlik` | ✓ |
 | 17 | 3.8 ★ | İki yarıq: parametrlər, "hansı yol" detektoru | `iki-yariq` | ✓ |
-| 18 | 4.1 | Ölçmə problemi addım-addım (dolaşıq göstərici) | `olcme` | |
-| 19 | 4.2 | Şrödingerin pişiyi, interpretasiyaya görə | `pisik` | |
+| 18 | 4.1 | Ölçmə problemi addım-addım (dolaşıq göstərici) | `olcme` | ✓ |
+| 19 | 4.2 | Şrödingerin pişiyi, interpretasiyaya görə | `pisik` | ✓ |
 | 20 | 4.3 ◆★ | Modlinin trilemması | `modlin` | ✓ |
 | 21 | 4.4 | Dekogerensiya: sıxlıq matrisi | `dekogerensiya` | ✓ |
-| 22 | 5.1 | EPR ssenarisi | `epr` | |
+| 22 | 5.1 | EPR ssenarisi | `epr` | ✓ |
 | 23 | 5.3 ★★ | CHSH oyunu: lokal strategiya ≤ 2, kvant 2√2 (+ siqnalsızlıq, superdeterminizm rejimləri) | `chsh` | ✓ |
 | 24 | 5.3 | E(θ) = −cos θ və lokal model | `korrelyasiya` | ✓ |
 | 25 | 5.4 | Eksperimentlər 1972–2022 və boşluqlar | `eksperimentler` | |

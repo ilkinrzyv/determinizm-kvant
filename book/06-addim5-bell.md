@@ -12,6 +12,9 @@ Albert Eynşteyn, Boris Podolski və Natan Rozen dolaşıq iki hissəcikdən iba
 4.  Deməli, B-nin həm mövqeyi, həm də impulsu reallıq elementləridir.
 5.  Kvant mexanikası isə onlara eyni anda dəqiq qiymət vermir. **Nəticə:** kvant mexanikası natamamdır.
 
+```sim epr
+```
+
 EPR-in gizli proqramı determinizmin bərpası idi: tam nəzəriyyə ölçmə nəticələrini əvvəlcədən müəyyən edən əlavə dəyişənlərə — gizli parametrlərə — malik olmalıdır. Devid Bom (David Bohm, 1951) arqumenti sonradan spin ölçmələri dilinə keçirdi; Bell məhz bu versiyadan istifadə edəcəkdi.
 
 ## 5.2. Borun cavabı, fon Neymanın "sübutu" və Bomun nəzəriyyəsi
