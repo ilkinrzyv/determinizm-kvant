@@ -96,6 +96,10 @@ Bu, məqalənin ən vacib məqamlarından biridir: Bell bərabərsizliyinin pozu
 :::
 ::::
 
+```sim dord-yol
+figure: 3
+```
+
 Bell özü də teoremi lokallığa qarşı arqument kimi qiymətləndirirdi və ömrünün sonuna qədər Bom nəzəriyyəsinə rəğbətlə yanaşırdı.
 
 ## 5.6. Koxen–Spekker teoremi və kontekstuallıq

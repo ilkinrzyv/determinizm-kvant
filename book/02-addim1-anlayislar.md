@@ -69,6 +69,10 @@ Birinci istiqamət: deterministik, lakin proqnozlaşdırıla bilməyən sisteml�
 :::
 ::::
 
+```sim matris-2x2
+figure: 1
+```
+
 Deməli, "hadisəni proqnozlaşdıra bilmirik" faktından "hadisə determinə olunmayıb" nəticəsi məntiqi olaraq çıxmır. Kvant fizikası haqqında mübahisələrin böyük hissəsi bu qanunsuz keçiddən yaranır.
 
 ## 1.5. Determinizm və səbəbiyyət

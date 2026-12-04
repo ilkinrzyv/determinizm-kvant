@@ -90,6 +90,10 @@ $$\frac{d\mathbf{Q}_{k}}{dt}\; = \; \frac{\hslash}{m_{k}}\, Im\left( \frac{\nabl
 :::
 ::::
 
+```sim xerite
+figure: 4
+```
+
 ## 6.9. Empirik ekvivalentlik: fizika determinizm sualını həll edə bilərmi?
 
 Adi laboratoriya şəraitində Kopenhagen, Bom və Everett interpretasiyaları eyni proqnozları verir. Bu, nəzəriyyənin məlumatlarla tam müəyyən olunmaması (Düem–Kuayn tezisi; ing. *underdetermination*) probleminin kvant fizikasında ən parlaq nümunəsidir: biri deterministik, digəri indeterministik olan empirik ekvivalent nəzəriyyələr mövcuddur.

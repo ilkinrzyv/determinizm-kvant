@@ -11,7 +11,7 @@ Texnika: Canvas 2D, SVG, KaTeX. Xarici qrafik kitabxanası yoxdur; 3D (Blox sfer
 | 2 | üz | Səkkiz addım marşrutu | `marsrut` | ✓ |
 | 3 | 1.1 | Laplas demonu, "zamanı geri çevir" | `laplas` | |
 | 4 | 1.2 | W, W′ dünyaları: üst-üstə və ya budaqlanma | `dunyalar` | |
-| 5 | 1.4 ◆ | Determinizm × proqnoz 2×2, xanalarda mini-animasiya | `matris-2x2` | |
+| 5 | 1.4 ◆ | Determinizm × proqnoz 2×2, xanalarda mini-animasiya | `matris-2x2` | ✓ |
 | 6 | 1.4 ★ | Xaos: iki ikiqat rəqqas, Δ₀ = 10⁻⁶, log-fərq qrafiki | `xaos` | ✓ |
 | 7 | 1.4 | Radioaktiv nümunə: tək atom təsadüfi, N(t) dəqiq | `parcalanma` | |
 | 8 | 1.6 | Tezliyin ½-ə yaxınlaşması | `tezlik` | |
@@ -32,14 +32,14 @@ Texnika: Canvas 2D, SVG, KaTeX. Xarici qrafik kitabxanası yoxdur; 3D (Blox sfer
 | 23 | 5.3 ★★ | CHSH oyunu: lokal strategiya ≤ 2, kvant 2√2 (+ siqnalsızlıq, superdeterminizm rejimləri) | `chsh` | ✓ |
 | 24 | 5.3 | E(θ) = −cos θ və lokal model | `korrelyasiya` | |
 | 25 | 5.4 | Eksperimentlər 1972–2022 və boşluqlar | `eksperimentler` | |
-| 26 | 5.5 ◆ | Bell pozulmasından sonra dörd yol | `dord-yol` | |
+| 26 | 5.5 ◆ | Bell pozulmasından sonra dörd yol | `dord-yol` | ✓ |
 | 27 | 5.6 ★ | Peres–Mermin kvadratı (KS-in sadə forması) | `peres-mermin` | ✓ |
 | 29 | 6.2 ★ | Bom trayektoriyaları iki yarıqda | `bom` | ✓ |
 | 30 | 6.3 | Everett budaqlanması | `everett` | |
 | 31 | 6.4 | GRW: 1 vs 10²³ hissəcik | `grw` | |
 | 33 | 6.7 | Retrokauzallıq: işıq konusu | `retro` | |
 | 34 | 6.8 | Müqayisəli cədvəl, süzgəc | `cedvel` | |
-| 35 | 6.8 ◆ | İnterpretasiyalar xəritəsi (determinizm × lokallıq) | `xerite` | |
+| 35 | 6.8 ◆ | İnterpretasiyalar xəritəsi (determinizm × lokallıq) | `xerite` | ✓ |
 | 36 | 6.9 | Empirik ekvivalentlik: eyni histoqram, üç izah | `ekvivalentlik` | |
 | 37 | 7.2 | İradə azadlığı xəritəsi | `irade` | |
 | 38 | 7.3 | Zamanın üç modeli | `zaman` | |

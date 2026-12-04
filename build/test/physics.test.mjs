@@ -11,6 +11,9 @@ import * as pm from "../../sims/peres-mermin.js";
 import * as bom from "../../sims/bom.js";
 import * as modlin from "../../sims/modlin.js";
 import * as movqe from "../../sims/movqe.js";
+import * as matris from "../../sims/matris-2x2.js";
+import * as dord from "../../sims/dord-yol.js";
+import * as xerite from "../../sims/xerite.js";
 
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`);
 
@@ -99,4 +102,34 @@ test("8 position chooser: majority decides, 2:2 is open", () => {
   assert.equal(movqe.verdict(["B", "B", "A", "B"]), "B");
   assert.equal(movqe.verdict(["A", "B", "A", "B"]), "=");
   assert.equal(movqe.verdict(["A", null, "A", "A"]), null);
+});
+
+test("1.4 matrix: the five systems of the table fill all four cells (figure 1)", () => {
+  const at = Object.fromEntries(matris.SYSTEMS.map((s) => [s.label, matris.cellOf(s)]));
+  assert.deepEqual(at, {
+    "Planetlərin hərəkəti (qısa müddətdə)": 0, "Radioaktiv nümunə (milyardlarla atom)": 1,
+    "Lorenz atmosferi (deterministik xaos)": 2, "Bom mexanikasında hissəcik": 2, "Tək atomun parçalanma anı": 3,
+  });
+  assert.deepEqual([...new Set(Object.values(at))].sort(), [0, 1, 2, 3]);
+  near(matris.decayCurve(2, 2), 0.5, 1e-12, "one half-life");
+});
+
+test("5.5 four ways: all four assumptions kept → S ≤ 2, deterministic or stochastic; any one dropped → 2√2", () => {
+  assert.equal(dord.maxS(new Set(), true), 2);
+  assert.equal(dord.maxS(new Set(), false), 2);
+  assert.equal(dord.PATHS.length, 4);
+  for (const p of dord.PATHS) {
+    const d = new Set([p.key]);
+    assert.equal(dord.maxS(d).toFixed(2), "2.83");
+    assert.equal(dord.exitOf(d), p);
+  }
+  assert.deepEqual(dord.PATHS.map((p) => p.theory), ["De Broyl–Bom", "Everett", "Superdeterminizm", "Retrokauzallıq"]);
+});
+
+test("6.8 map: positions follow the table's determinism and locality columns (figure 4)", () => {
+  const at = Object.fromEntries(xerite.ROWS.map((r) => [r[0], xerite.place(r)]));
+  assert.deepEqual(at, { "Everett": 0, "Superdeterminizm": 0, "Relyasion": 1, "De Broyl–Bom": 2, "GRW / CSL": 3,
+    "Kopenhagen": -1, "QBism": -1, "Retrokauzal": -1 });
+  for (const r of xerite.ROWS.filter((r) => xerite.place(r) === 0)) assert.match(r[1], /Tək nəticə|Ölçmə müstəqilliyi/);
+  for (const r of xerite.ROWS) assert.ok(xerite.FIG[r[0]], r[0]);
 });
