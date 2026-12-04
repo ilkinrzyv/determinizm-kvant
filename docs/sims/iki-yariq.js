@@ -60,13 +60,13 @@ export default function mount(el, opts = {}) {
     steps: [
       "«Başlat» düyməsini basın: elektronlar bir-bir çıxır və hər biri ekranda bir nöqtə qoyur. Yol çəkilmir, çünki təcrübə onu ölçmür. «+1» və «+100» ilə özünüz də göndərə bilərsiniz.",
       "Histoqrama baxın: sütunlar |ψ|² xəttinə yaxınlaşır. Altdakı «10», «100», «1 000», «10 000» kadrları eyni ekranı həmin anlarda göstərir; kadra toxunsanız, say ona qədər artır.",
-      "«Yol məlumatı» sürgüsünü artırın: detektor hər elektron üçün sol və ya sağ yarığı qeyd edir. Məlumat çoxaldıqca zolaqlar solur, 100%-də tam yox olur; ölçülən kontrast proqnoza yaxınlaşır.",
+      "«Detektor D» sürgüsünü artırın: yarıqlardakı detektor işə düşür, hər elektron üçün sol və ya sağ yarığı qeyd edir və həmin yarığın çərçivəsi yanır. D (yol məlumatı) çoxaldıqca zolaqlar solur, 100%-də tam yox olur; ölçülən kontrast proqnoza yaxınlaşır.",
       "«Güllələr» və «Dalğalar» düymələrini basıb müqayisə edin: güllələr hər yarığın arxasında bir təpə yaradır, dalğa zolaqları hamar və kəsilməz gəlir, elektron isə nöqtə-nöqtə gəlir, amma zolaq yaradır.",
     ],
     legend: [
       ["l", "ψ: yarıqlardan yayılan dalğa cəbhələri və ekran üçün proqnoz |ψ|²"],
       ["b", "elektronun (güllənin) ekrana düşdüyü yer; histoqramda hər zolaqdakı say"],
-      ["br", "detektor \"sağ yarıq\" deyəndə; dolu nöqtə və tünd sütun: \"sol yarıq\""],
+      ["br", "detektor \"sağ yarıq\" qeyd edəndə; dolu nöqtə və tünd sütun: \"sol yarıq\". Detektor yarıqlardakı çərçivələrdir"],
       ["i", "güllələrin yolu və P₁ + P₂ (yalnız «Güllələr» rejimində)"],
     ],
     result: "Fərdi hadisə səviyyəsində təsadüf, kollektiv səviyyədə dəqiq statistik qanunauyğunluq: hər elektron təsadüfi yerə düşür, paylanma isə dalğa funksiyası ilə tam müəyyəndir. Yol məlumatı D artdıqca kontrast V = √(1 − D²) qaydası ilə azalır; 4.4-dəki dekoherensiyada bu məlumatı ətraf mühit alır. Təcrübə interpretasiyaya açıqdır: Bom nəzəriyyəsində hər elektronun yeri onun bilinməyən başlanğıc mövqeyi ilə müəyyəndir (6.2).",
@@ -89,7 +89,7 @@ export default function mount(el, opts = {}) {
     p.d = v; if (p.a > v / 2) { p.a = v / 2; sa.set(p.a); } refill(); });
   const sa = slider("Yarıq eni a", { min: 0.3, max: 2, step: 0.1, value: p.a, unit: " µm", format: (v) => fmt(v, 1) }, (v) => {
     p.a = Math.min(v, p.d / 2); if (p.a !== v) sa.set(p.a); refill(); });
-  const dSl = slider("Yol məlumatı", { min: 0, max: 100, step: 5, value: 0, unit: "%" }, (v) => { p.D = v / 100; refill(); });
+  const dSl = slider("Detektor D", { min: 0, max: 100, step: 5, value: 0, unit: "%" }, (v) => { p.D = v / 100; refill(); });
   const playB = button(S.play ? "Dayan" : "Başlat", () => { S.play = !S.play; syncPlay(); life.kick(); });
   const syncPlay = () => { playB.textContent = S.play ? "Dayan" : "Başlat"; };
   ui.controls.append(modeSeg.el, sd.el, sa.el, dSl.el, playB, button("+1", () => add(1)), button("+100", () => add(100)), button("Sıfırla", () => reset()));
@@ -138,10 +138,17 @@ export default function mount(el, opts = {}) {
     let x0 = G.pad;
     for (const sx of slits) { g.fillRect(x0, G.yB - 2, sx - G.sw / 2 - x0, 4); x0 = sx + G.sw / 2; }
     g.fillRect(x0, G.yB - 2, w - G.pad - x0, 4);
-    if (mode === "e" && p.D > 0) {
-      g.strokeStyle = t.born; g.globalAlpha = 0.3 + 0.7 * p.D;
-      for (const sx of slits) g.strokeRect(sx - 6, G.yB + 4, 12, 8);
-      g.globalAlpha = 1; g.fillStyle = t.born; g.fillText(`DETEKTOR · D = ${Math.round(p.D * 100)}%`, slits[1] + G.sw / 2 + 10, G.yB + 13);
+    if (mode === "e") { // which-path detector: a frame on each slit; the slit it records for the last electron lights up
+      const on = p.D > 0, last = n ? hit.side[n - 1] : -1, flash = on && S.since < 0.5 ? 1 - S.since / 0.5 : 0;
+      slits.forEach((sx, s) => {
+        const x = sx - G.sw / 2 - 6, y = G.yB - 11, fw = G.sw + 12;
+        if (on) { g.fillStyle = t.bornSoft; g.globalAlpha = p.D; g.fillRect(x, y, fw, 22); }
+        if (s === last && flash) { g.fillStyle = t.born; g.globalAlpha = 0.85 * flash; g.fillRect(x, y, fw, 22); }
+        g.globalAlpha = 1; g.strokeStyle = on ? t.born : t.ink2; g.lineWidth = 1.5;
+        g.setLineDash(on ? [] : [3, 2]); g.strokeRect(x + 0.5, y + 0.5, fw, 22); g.setLineDash([]);
+      });
+      g.lineWidth = 1; g.fillStyle = on ? t.born : t.ink2;
+      g.fillText(on ? `DETEKTOR · D = ${Math.round(p.D * 100)}%` : "DETEKTOR SÖNÜLÜ", slits[1] + G.sw / 2 + 12, G.yB - 14);
     }
     g.fillStyle = t.ink; g.beginPath(); g.arc(G.mid, G.yS, 4, 0, 7); g.fill();
     if (!wave && S.since < 0.4) { g.fillStyle = t.born; g.globalAlpha = 1 - S.since / 0.4; g.beginPath(); g.arc(G.mid, G.yS, 4 + 12 * S.since, 0, 7); g.fill(); g.globalAlpha = 1; }
