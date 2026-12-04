@@ -19,7 +19,18 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Nortonun günbəzi: bir başlanğıc, sonsuz gələcək",
     tag: "Alət 2.3",
-    caption: "Kürə zirvədə sükunətdədir. Nyuton qanunu r = 0 həllinə də, istənilən T anında başlayan r = (t−T)⁴/144 həllinə də icazə verir: qrafikdəki bütün xətlər eyni başlanğıcdan çıxır və hamısı tənliyi ödəyir. T-ni qanun seçmir.",
+    question: "Nortonun günbəzi: determinizm klassik Nyuton mexanikasında da həmişə təmin olunmur. Zirvədə sükunətdə duran kürə üçün hərəkət tənliyi (r″ = √r) həm “yerində qalır” həllinə, həm də istənilən T anında heç bir səbəb olmadan sürüşməyə başlayan həllərə icazə verir.",
+    steps: [
+      "«T» sürgüsü ilə kürənin hərəkətə başlayacağı anı, «← sola» və ya «sağa →» ilə istiqaməti seçin və «Burax» düyməsini basın.",
+      "r(t) qrafikinə baxın: solğun xətlər başqa T-lərə uyğun həllərdir, qalın xətt — sizin seçdiyiniz. Hamısı eyni başlanğıcdan (r = 0) çıxır.",
+      "«Təsadüfi T» T-ni və istiqaməti təsadüfi seçir: qanunun özü bu seçimi etmir.",
+    ],
+    legend: [
+      ["l", "r(t): kürənin zirvədən uzaqlaşması (günbəzdə — keçdiyi yol)"],
+      ["b", "T: kürənin sükunətdən çıxdığı an"],
+      ["d", "indiki an t"],
+    ],
+    result: "Rəqəmlərdə r″ həmişə √r-ə bərabərdir: bütün xətlər Nyuton qanununun həllidir və hamısı eyni başlanğıc şərtdən (r = 0, sürət 0) çıxır. Bir başlanğıcdan sonsuz sayda gələcək: səbəb tənliyin sağ tərəfinin r = 0-da Lipşits şərtini ödəməməsidir, ona görə həllin yeganəliyi təmin olunmur.",
   });
   const cvD = h("canvas", { style: "height:260px", role: "img", "aria-label": "Günbəz və kürə" });
   const cvR = h("canvas", { style: "height:260px", role: "img", "aria-label": "r(t) həlləri" });
@@ -29,7 +40,7 @@ export default function mount(el, opts = {}) {
   const go = () => { t = 0; play = true; life.kick(); };
   ui.controls.append(sT.el, dirS.el, button("Burax", go),
     button("Təsadüfi T", () => { T = Math.round(rnd() * 40) / 10; dir = rnd() < 0.5 ? -1 : 1; sT.set(T); dirS.set(dir); go(); }));
-  const R = { t: stat("t"), r: stat("r(t)", "l"), a: stat("r″", "l"), s: stat("√r", "l") };
+  const R = { t: stat("t"), r: stat("r(t)", "l", "zirvədən məsafə"), a: stat("r″", "l", "təcil"), s: stat("√r", "l", "qüvvə: hər an r″-ə bərabərdir") };
   ui.readout.append(R.t.el, R.r.el, R.a.el, R.s.el);
   const end = () => Math.min(TMAX, T + EDGE);
 

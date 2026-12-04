@@ -24,7 +24,18 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "W və W′: üst-üstə düşür, yoxsa budaqlanır?",
     tag: "Alət 1.2",
-    caption: "Bütün dünyalar t₀ anında eyni vəziyyətdədir. Deterministik qanunda onlar bütün digər anlarda da eynidir: xətlər bir-birinin üstünə düşür. Stoxastik qanunda eyni başlanğıcdan fərqli gələcəklər (və keçmişlər) çıxır; qanun yalnız onların ehtimalını verir. t₀-ı sürüşdürün: tərif hansı anın seçildiyindən asılı deyil.",
+    question: "1.2-dəki formal tərif: qanunlar o zaman deterministikdir ki, bir anda (t₀) tam eyni olan istənilən iki dünya (W və W′) bütün digər anlarda da eyni olsun. Alət bir neçə dünyanı t₀ anında eyni vəziyyətdə başladır və iki növ qanunu müqayisə edir.",
+    steps: [
+      "«Deterministik qanun» düyməsini basın: bütün dünyaların xətləri üst-üstə düşür, ona görə yalnız bir xətt görünür.",
+      "«Stoxastik qanun» düyməsini basın: dünyalar t₀-da yenə eynidir, amma ondan həm irəli, həm geri fərqli yollarla gedir.",
+      "«t₀» sürgüsü ilə ortaq anı dəyişin, «Dünya sayı» ilə dünyaları artırın; «Yenidən» təsadüfi addımları yeniləyir.",
+    ],
+    legend: [
+      ["l", "deterministik qanunda dünyanın tarixi x(t)"],
+      ["b", "stoxastik qanunda təsadüfi addımlar"],
+      ["k", "t₀ anında bütün dünyaların ortaq vəziyyəti"],
+    ],
+    result: "Deterministik qanunda ən böyük fərq tam 0-dır: bir anın vəziyyəti bütün keçmişi və gələcəyi müəyyən edir. Stoxastik qanunda t₀-da eyni olan dünyalar ondan sonra da, əvvəl də ayrılır: qanun hansı yolun gediləcəyini demir, yalnız ehtimalları verir. Hansı t₀-ı seçsəniz də, nəticə dəyişmir.",
   });
   const cv = h("canvas", { style: "height:280px", role: "img", "aria-label": "Dünyaların zaman oxu" });
   ui.body.append(cv);
@@ -32,7 +43,7 @@ export default function mount(el, opts = {}) {
   const sT = slider("t₀", { min: TMIN + 1, max: TMAX - 1, step: DT, value: 0, format: (v) => fmt(v, 2) }, (v) => { j0 = Math.round((v - TMIN) / DT); build(); });
   const sN = slider("Dünya sayı", { min: 2, max: 12, value: n }, (v) => { n = v; build(); });
   ui.controls.append(lawS.el, sT.el, sN.el, button("Yenidən", () => { seed = (Math.random() * 1e9) | 0; build(); }));
-  const R = { a: stat("W(t₀) − W′(t₀)"), m: stat("max |W(t) − W′(t)|", "l"), v: stat("Nəticə") };
+  const R = { a: stat("W(t₀) − W′(t₀)", "", "t₀-da iki dünyanın fərqi: həmişə 0"), m: stat("max |W(t) − W′(t)|", "l", "digər anlarda ən böyük fərq"), v: stat("Dünyalar") };
   ui.readout.append(R.a.el, R.m.el, R.v.el);
 
   function build() { const rnd = mulberry32(seed); ws = Array.from({ length: n }, () => world(law, j0, 0.6, 0.9, rnd)); draw(); }

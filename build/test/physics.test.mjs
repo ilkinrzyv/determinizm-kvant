@@ -396,3 +396,18 @@ test("8 three levels and argument map: prices match 5.5; every cited section exi
   const cited = [arq.THESIS, ...arq.PARTS.flat(), ...arq.CLAIMS.flat(), ...uc.LEVELS.flatMap((l) => l.refs)].flatMap(arq.refsOf);
   for (const r of cited) assert.ok(heads.has(r), "missing section " + r);
 });
+
+test("every tool explains itself: question, steps naming real controls, result", () => {
+  const dir = new URL("../../sims/", import.meta.url);
+  const tools = readdirSync(dir).filter((n) => n.endsWith(".js")).map((n) => [n, readFileSync(new URL(n, dir), "utf8")]).filter(([, s]) => s.includes("frame(el"));
+  assert.equal(tools.length, 38);
+  for (const [n, s] of tools) {
+    const a = s.indexOf("question:"), b = s.indexOf("\n", s.indexOf("result:", a));
+    assert.ok(a > 0 && b > a, n + ": no guide");
+    const guide = s.slice(a, b), rest = s.slice(0, a) + s.slice(b);
+    const steps = guide.slice(guide.indexOf("steps: ["), guide.indexOf("\n    ],")).split("\n").filter((l) => /^\s+"/.test(l));
+    assert.ok(steps.length >= 2, n + ": fewer than two steps");
+    assert.ok(!/»[a-zəıöüğşç]/i.test(guide), n + ": a suffix glued to a control name");
+    for (const [, label] of guide.matchAll(/«([^»]+)»/g)) assert.ok(rest.includes(label), `${n}: «${label}» is not a control of this tool`);
+  }
+});

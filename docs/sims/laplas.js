@@ -51,7 +51,18 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Laplas demonu: keçmiş də, gələcək də hesablanır",
     tag: "Alət 1.1",
-    caption: "Hissəciklər qutuda Nyuton qanunu ilə hərəkət edir. t = 0 anının dəqiq vəziyyətini bilən “demon” üçün gələcək də, keçmiş də eyni dərəcədə müəyyəndir: zaman sürgüsünü hər iki tərəfə çəkin və ya sürətləri çevirin. Halqalar isə biliyi bir az xətalı olan demonun proqnozudur: qanun eyni olsa da, xəta böyüyür (ontoloji iddia ilə epistemoloji iddia ayrılır, bax: 1.4).",
+    question: "Laplas demonu — təbiət qanunlarını və bir anın (t = 0) dəqiq vəziyyətini bilən ağıl — həm gələcəyi, həm keçmişi hesablaya bilər. Qutudakı hissəciklər Nyuton qanunu ilə hərəkət edir. Alət dünyanın özünün müəyyən olmasını bizim onu proqnozlaşdıra bilməyimizdən ayırır.",
+    steps: [
+      "«Başlat» düyməsini basın: hissəciklər divarlardan və ortadakı dairədən əks olunaraq hərəkət edir.",
+      "«t» sürgüsünü sola və sağa çəkin: mənfi t keçmişdir, müsbət t gələcək. Qanun hər iki istiqamətdə eyni cür hesablanır.",
+      "«Zamanı geri çevir» düyməsini basın: bütün sürətlər tərsinə dönür və hissəciklər gəldikləri yolla geri qayıdır.",
+      "Demonun dəqiqliyini seçin: «Xəta 10⁻⁹» və «10⁻⁴» — demonun bilgisində çox kiçik xəta var, «Tam bilik» — xəta yoxdur.",
+    ],
+    legend: [
+      ["dl", "hissəciyin həqiqi yeri"],
+      ["r", "biliyi bir az xətalı olan demonun proqnozu"],
+    ],
+    result: "Tam bilikdə proqnoz həqiqi hərəkətlə həmişə üst-üstə düşür, zaman geri çevriləndə isə hissəciklər başlanğıca qayıdır: keçmiş də, gələcək də müəyyəndir (ontoloji iddia). Cəmi 10⁻⁹ xəta ilə başlayan demonun halqaları isə hər toqquşmada bir az da uzaqlaşır və t = 12-yə çatmamış hissəciklərdən ayrılır: dünya deterministik qalsa da, proqnoz itir (epistemoloji iddia, bax: 1.4).",
   });
   const cv = h("canvas", { style: "height:320px;max-width:420px;margin:0 auto", role: "img", "aria-label": "Qutuda hissəciklər" });
   ui.body.append(cv);
@@ -60,7 +71,7 @@ export default function mount(el, opts = {}) {
   const revB = button("Zamanı geri çevir", () => { dir = -dir; revB.setAttribute("aria-pressed", String(dir < 0)); if (!play) playB.click(); }, false);
   const prec = segmented([[1e-9, "Xəta 10⁻⁹"], [1e-4, "10⁻⁴"], [0, "Tam bilik"]], eps, (v) => { eps = v; build(); });
   ui.controls.append(sT.el, playB, revB, prec.el, button("Yenidən", () => { seed = (Math.random() * 1e9) | 0; build(); }));
-  const R = { t: stat("Zaman t"), e: stat("Demonun xətası", "l"), s: stat("Başlanğıc xəta") };
+  const R = { t: stat("Zaman t", "", "mənfi — keçmiş, müsbət — gələcək"), e: stat("Demonun xətası", "l", "proqnozla həqiqi yer arasındakı fərq"), s: stat("Başlanğıc xəta", "", "t = 0-da demonun bilgisindəki xəta") };
   ui.readout.append(R.t.el, R.e.el, R.s.el);
 
   function build() {

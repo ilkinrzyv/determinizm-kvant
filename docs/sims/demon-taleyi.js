@@ -20,7 +20,17 @@ export default function mount(el) {
   const ui = frame(el, {
     title: "Laplas demonunun taleyi",
     tag: "Alət 7.6",
-    caption: INTRO + " Dünya mənzərəsini seçin: xətlər demonun hesablaya bildiyi, nöqtələr onun üçün təsadüf olaraq qalan hissədir.",
+    question: "Laplas demonunun taleyi (7.6): 1.1-dəki demon müxtəlif dünya mənzərələrində nəyi bilməli olardı və nəyi proqnozlaşdıra bilərdi? 7.6-dakı cədvəl altı mənzərəni müqayisə edir.",
+    steps: [
+      "Dünya mənzərəsini seçin: klassik mexanika, standart kvant mexanikası, de Broyl–Bom, Everett, GRW / CSL və ya superdeterminizm. Kartda cədvəlin sətri açılır.",
+      "Şəkildə xətlər demonun hesablaya bildiyini, nöqtələr isə onun üçün təsadüf olaraq qalanı göstərir.",
+      "«De Broyl–Bom» seçib «Demon dünyadan kənarda» ilə «Daxili müşahidəçi» arasında keçin: cavab demonun harada durmasından asılıdır.",
+    ],
+    legend: [
+      ["l", "demonun hesablaya bildiyi"],
+      ["b", "demon üçün təsadüf olaraq qalan"],
+    ],
+    result: INTRO,
   });
   const cv = h("canvas", { style: "height:220px", role: "img", "aria-label": "Demon və dünya" });
   const card = h("div", { class: "card note", "aria-live": "polite" });

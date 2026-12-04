@@ -29,7 +29,15 @@ export default function mount(el) {
   const ui = frame(el, {
     title: "Bell eksperimentləri və boşluqlar",
     tag: "Alət 5.4",
-    caption: "Hər nöqtə cədvəldəki bir mərhələdir. Seçin: kartda həmin təcrübə, aşağıda isə o ana qədər boşluqların vəziyyəti görünür. “Boşluq” nəticəni yenə də lokal modellə izah etməyə imkan verən texniki çatışmazlıqdır.",
+    question: "Bell bərabərsizliyinin eksperimental yoxlanışları (1972–2022) və “boşluqlar”. Boşluq nəticəni yenə də lokal modellə izah etməyə imkan verən texniki çatışmazlıqdır (məsələn, detektorların hissəciklərin bir hissəsini qeydə almaması). Alət 5.4-dəki cədvəli zaman oxunda göstərir.",
+    steps: [
+      "Zaman oxunda bir nöqtəyə toxunun və ya «Növbəti →» və «← Əvvəlki» ilə mərhələləri ardıcıl keçin.",
+      "Kartda həmin təcrübənin nəyi göstərdiyi açılır; aşağıda isə o ana qədər hər boşluğun vəziyyəti görünür.",
+    ],
+    legend: [
+      ["b", "təcrübə mərhələsi (doldurulmuş — artıq keçilmiş)"],
+    ],
+    result: "Boşluqlar addım-addım bağlanır: lokallıq boşluğu 1982-də qismən, 1998-də sərt Eynşteyn lokallığı ilə bağlanır, 2015-də isə lokallıq və aşkarlama boşluqları eyni təcrübədə birlikdə bağlanır. Xətt 2022-ci il Nobel mükafatı ilə bitir: Bell bərabərsizliklərinin pozulması eksperimental olaraq müəyyən edilib.",
   });
   ui.body.style.display = "block";
   const NS = "http://www.w3.org/2000/svg";

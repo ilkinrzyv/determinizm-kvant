@@ -26,7 +26,17 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Ölçmə problemi addım-addım",
     tag: "Alət 4.1",
-    caption: "Addımları bir-bir keçin. Xətlər dalğa funksiyasının tərkib hissələridir (qalınlıq ~ çəki); 5-ci addımda “Bax” düyməsi bizim gördüyümüzü verir: həmişə tək bir göstərici. Xətti tənlik isə hər iki budağı saxlayır — 6-cı addım bu ziddiyyətin üç çıxışıdır (bax: 4.3).",
+    question: "Ölçmə problemi (4.1): ölçmə cihazı da atomlardan ibarətdir, yəni o da kvant sistemidir. Əgər hər şey xətti Şrödinger tənliyi ilə dəyişirsə, elektronun superpozisiyası onu ölçən cihaza da keçir — biz isə həmişə yalnız bir nəticə görürük. Alət 4.1-in altı addımını ardıcıl göstərir.",
+    steps: [
+      "«Növbəti →» və «← Əvvəlki» ilə altı addımı bir-bir keçin; hər addımın mətni 4.1-dəndir.",
+      "«|α|²» sürgüsü ilə elektronun superpozisiyasındakı çəkini dəyişin: göstəricinin iki budağının qalınlığı ona uyğun dəyişir.",
+      "5-ci addımdan sonra «Bax» düyməsini bir neçə dəfə basın: hər dəfə göstərici ya G↑, ya G↓ olur — heç vaxt ikisi birdən.",
+    ],
+    legend: [
+      ["l", "dalğa funksiyasının tərkib hissələri (qalınlıq — çəki)"],
+      ["b", "bizim gördüyümüz göstərici"],
+    ],
+    result: "Xətti tənlik hər iki budağı saxlayır (α|↑⟩|G↑⟩ + β|↓⟩|G↓⟩), baxanda isə həmişə tək göstərici görünür: G↑ təxminən |α|², G↓ isə |β|² tezliklə. 6-cı addım bu ziddiyyətin üç çıxışıdır: ya tənlik ölçmədə pozulur, ya dalğa funksiyası tam təsvir deyil, ya da hər iki nəticə real olur (bax: 4.3).",
   });
   const cv = h("canvas", { style: "height:230px", role: "img", "aria-label": "Elektron və cihaz göstəricisi" });
   const card = h("div", { class: "card note", "aria-live": "polite" });
@@ -35,7 +45,7 @@ export default function mount(el, opts = {}) {
   const look = button("Bax", () => { const up = rnd() < p; seen[up ? 0 : 1]++; last = up; draw(); });
   const sA = slider("|α|²", { min: 0.05, max: 0.95, step: 0.05, value: p, format: (v) => fmt(v) }, (v) => { p = v; seen = [0, 0]; last = null; draw(); });
   ui.controls.append(prev, next, sA.el, look);
-  const R = { s: stat("Addım"), g: stat("Göstərici: G↑ / G↓ çəkisi", "l"), o: stat("Gördüklərimiz: G↑ / G↓", "b") };
+  const R = { s: stat("Addım"), g: stat("Göstərici: G↑ / G↓ çəkisi", "l", "tənliyə görə: hər iki budaq qalır"), o: stat("Gördüklərimiz: G↑ / G↓", "b", "hər baxışda yalnız biri") };
   ui.readout.append(R.s.el, R.g.el, R.o.el);
   function go(k) { step = Math.max(0, Math.min(5, k)); last = null; draw(); }
 

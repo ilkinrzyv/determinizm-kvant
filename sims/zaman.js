@@ -22,7 +22,17 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Zamanın üç modeli",
     tag: "Alət 7.3",
-    caption: "Üfüqi ox zamandır, şaquli xətt “indi”dir. Blok kainatda bütün hadisələr artıq var — “indi” sadəcə baxış nöqtəsidir. Böyüyən blokda gələcək boşdur və hər yeni hadisə təsadüfən əlavə olunur. Everett modelində isə gələcək bütün budaqları ilə mövcuddur.",
+    question: "Zaman və açıq gələcək (7.3): fizikanın determinizm barədə cavabı zamanın təbiəti haqqında nə deyir? Alət eyni oyuncaq dünyanı üç modeldə göstərir: hər addımda bir hadisə qeyd olunur, şaquli xətt “indi”dir.",
+    steps: [
+      "«Blok kainat» seçin və «Başlat» düyməsini basın: “indi” irəliləyir, amma gələcək hadisələr artıq oradadır və “indi”nin harada olmasından asılı deyil.",
+      "«Böyüyən blok» seçin: “indi”dən sonra heç nə yoxdur, hər yeni hadisə təsadüfən əlavə olunur.",
+      "«Budaqlanan (Everett)» seçin: “indi”dən bütün imkanlar budaqlar şəklində reallaşır. Hər modeldə Aristotelin “sabah dəniz döyüşü olacaq” mülahizəsinin statusuna baxın.",
+    ],
+    legend: [
+      ["l", "qanunla müəyyən olunmuş hadisələr; Everett budaqları"],
+      ["b", "təsadüfən əlavə olunan hadisələr"],
+    ],
+    result: "Blok kainat determinizmlə təbii şəkildə uyğunlaşır; böyüyən blok obyektiv kollaps nəzəriyyələrinin açıq gələcəyinə uyğun gəlir; Everettdə isə gələcək açıq deyil, budaqlanmış ağacdır və “açıq gələcək” intuisiyası subyektiv perspektivə çevrilir. Fundamental indeterminizm Aristotelin mövqeyinə fiziki əsas verə bilər, amma məntiqi determinizm fiziki determinizmdən müstəqildir.",
   });
   const cv = h("canvas", { style: "height:240px", role: "img", "aria-label": "Zaman modeli" });
   const card = h("div", { class: "card note", "aria-live": "polite" });
@@ -30,7 +40,7 @@ export default function mount(el, opts = {}) {
   const playB = button(play ? "Dayan" : "Başlat", () => { play = !play; playB.textContent = play ? "Dayan" : "Başlat"; life.kick(); });
   ui.controls.append(segmented([["blok", "Blok kainat"], ["boyuyen", "Böyüyən blok"], ["budaq", "Budaqlanan (Everett)"]], view, (v) => { view = v; draw(); }).el, playB,
     button("Yenidən", () => { now = 1; past = [0]; rnd = mulberry32((Math.random() * 1e9) | 0); draw(); }));
-  const R = { s: stat("“Sabah dəniz döyüşü olacaq”") };
+  const R = { s: stat("“Sabah dəniz döyüşü olacaq”", "", "bu modeldə mülahizənin statusu") };
   ui.readout.append(R.s.el);
 
   function draw() {

@@ -24,7 +24,17 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "İkili nəzəriyyə: U və R zaman oxunda",
     tag: "Alət 3.6",
-    caption: "Xətt halın Şrödinger təkamülüdür (U): davamlı və birmənalı. “Ölç” düyməsi kollapsdır (R): nəticə ehtimalla seçilir, hal sıçrayışla ↑ və ya ↓ olur və təkamül oradan yenidən başlayır. Determinizm nəyə aid edilir — hala, yoxsa nəticəyə? Cədvəl 3.5-dəkidir.",
+    question: "Fon Neymanın ikili nəzəriyyəsi (3.5–3.6): kvant halı iki cür dəyişir. U (“2-ci proses”) — ölçmələr arasında Şrödinger təkamülü: davamlı, deterministik, geri dönən. R (“1-ci proses”) — ölçmə zamanı kollaps: nəticə ehtimalla seçilir, hal sıçrayışla dəyişir.",
+    steps: [
+      "«Başlat» düyməsini basın: xətt halın U ilə təkamülüdür — P(↑) hamar dalğa kimi dəyişir.",
+      "«Ölç (R)» düyməsini basın: nəticə təsadüfən ↑ və ya ↓ çıxır, xətt həmin nöqtəyə sıçrayır və təkamül oradan yenidən başlayır. Dərhal yenə ölçsəniz, eyni nəticə alınır.",
+      "«Avtomatik ölçmə» ölçmələri müntəzəm aparır. «U: 2-ci proses» və «R: 1-ci proses» düymələri 3.5-dəki cədvəldən hər prosesin xassələrini göstərir.",
+    ],
+    legend: [
+      ["l", "U: halın deterministik təkamülü, P(↑) = cos²(φ/2)"],
+      ["b", "R: ölçmə nəticəsi (yuxarı ↑, aşağı ↓)"],
+    ],
+    result: "Ölçmələr arasında hal tam müəyyəndir və qabaqcadan hesablanır; təsadüf yalnız R anında görünür. Ona görə “kvant mexanikası deterministikdirmi?” sualı natamamdır: determinizm halın təkamülünə aid edilsə, cavab “bəli”dir, ölçmə nəticələrinə aid edilsə, standart formalizmdə “xeyr”dir (3.6).",
   });
   const cv = h("canvas", { style: "height:230px", role: "img", "aria-label": "P(↑) zamanla, ölçmə sıçrayışları ilə" });
   const card = h("div", { class: "card note" });
@@ -33,7 +43,7 @@ export default function mount(el, opts = {}) {
   const autoB = button("Avtomatik ölçmə", () => { auto = !auto; autoB.setAttribute("aria-pressed", String(auto)); nextAuto = t + 2; }, false);
   ui.controls.append(playB, button("Ölç (R)", measure), autoB, button("Yenidən", () => { rnd = mulberry32((Math.random() * 1e9) | 0); reset(); }),
     segmented([[0, "U: 2-ci proses"], [1, "R: 1-ci proses"]], which, (v) => { which = v; drawCard(); }).el);
-  const R = { p: stat("P(↑) indi", "l"), n: stat("Ölçmələr: ↑ / ↓", "b") };
+  const R = { p: stat("P(↑) indi", "l", "indi ölçsək, ↑ ehtimalı"), n: stat("Ölçmələr: ↑ / ↓", "b") };
   ui.readout.append(R.p.el, R.n.el);
   let ups = 0, downs = 0;
 

@@ -53,7 +53,17 @@ export default function mount(el) {
   const ui = frame(el, {
     title: "Arqument xəritəsi: determinizmin qiyməti",
     tag: "Alət 8",
-    caption: "Yuxarıda mərkəzi tezis və onun üç komponenti, aşağıda yeddi əsas iddia. İddiaya toxunun: ona qarşı ən güclü etiraz (nöqtəli) və cavab (xətli) açılır.",
+    question: "Arqument xəritəsi: dissertasiyanın mərkəzi tezisi — “determinizmin qiyməti” — onun üç komponenti və yeddi əsas iddia. Hər iddia üçün ona qarşı ən güclü etiraz və cavab göstərilir; bütün mətn 8-ci addımdandır.",
+    steps: [
+      "Yuxarıda mərkəzi tezisi və onun üç komponentini oxuyun.",
+      "İddialardan birinə toxunun: ona qarşı ən güclü etiraz və cavab açılır; mötərizədəki nömrələr iddianın əsaslandığı bölmələrdir.",
+      "«Yalnız etirazlar» və ya «Yalnız cavablar» ilə bütün iddiaları bir növ mətn üzrə müqayisə edin; «Hamısı» hər ikisini qaytarır.",
+    ],
+    legend: [
+      ["bd", "etiraz"],
+      ["l", "cavab"],
+    ],
+    result: "Kvant fizikası determinizmi nə təsdiq, nə də təkzib edir; o, determinizmin hər mümkün formasına dəqiq müəyyən olunmuş nəzəri qiymət təyin edir. Yeddi iddianın hər biri bu tezisi bir tərəfdən dəstəkləyir və ən güclü etiraza cavab verir.",
   });
   ui.body.style.display = "block";
   const top = h("div"), list = h("ol", { style: "list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.5rem" });

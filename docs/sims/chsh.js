@@ -64,13 +64,25 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "CHSH oyunu: lokal strategiya kvanta qalib gələ bilərmi?",
     tag: "Alət 5.3",
-    caption: "Alisa a və ya a′, Bob b və ya b′ parametrini təsadüfi seçir; hər nəticə ±1-dir. Nöqtələr — ölçülmüş S, xətlər — hədlər. Lokal cədvəlin hansını seçsəniz də |s(λ)| = 2 olur, qarışıqlar isə ancaq kiçildir.",
+    question: "CHSH oyunu Bell teoreminin sadə formasıdır. Alisa iki parametrdən birini (a və ya a′), Bob da birini (b və ya b′) təsadüfi seçir; hər ölçmənin nəticəsi +1 və ya −1-dir. Korrelyasiyalardan S kəmiyyəti hesablanır: istənilən lokal gizli parametr modelində S ≤ 2, kvant mexanikasında isə S 2√2 ≈ 2,83-ə çatır.",
+    steps: [
+      "«Lokal model» rejimində A, A′, B, B′ düymələri cütün əvvəlcədən hazırlanmış cavablarıdır: onları dəyişin. Hansı cədvəli seçsəniz də s(λ) = ±2 olur — 16 cədvəlin hamısı aşağıda göstərilib.",
+      "«+100 cüt» və ya «+1000» ilə cüt göndərin («Axın» — davamlı): ölçülmüş S 2-ni aşmır. «Hər cütə təsadüfi cədvəl» lokal qarışığı yoxlayır — S ancaq kiçilir.",
+      "«Kvant» seçin və «Optimal bucaqlar» düyməsini basın (0°, 90°, 45°, 135°): S təxminən 2,83 olur.",
+      "«Superdeterminizm» seçin: cədvəllər yenə lokaldır, amma Alisa və Bobun seçimlərindən asılı paylanır — bu halda S də 2√2-yə çatır.",
+    ],
+    legend: [
+      ["b", "ölçülmüş S (cütlər artdıqca)"],
+      ["l", "nəzəri S və kvant həddi 2√2"],
+      ["d", "lokal hədd: 2"],
+    ],
+    result: "Lokal cədvəllərin heç biri, onların heç bir qarışığı da S > 2 verə bilmir, kvant cütləri isə 2,83-ə çatır: Bell bərabərsizliyi pozulur. Bobun +1 tezliyi Alisanın seçimindən asılı deyil, yəni bu korrelyasiya ilə siqnal göndərmək olmaz (5.7). Superdeterminizm rejimi göstərir ki, ölçmə müstəqilliyi pozulsa, lokal deterministik model də 2√2-yə çata bilər.",
   });
   const panel = h("div", { class: "note" });
   const cv = h("canvas", { style: "height:280px", "aria-label": "S-in ölçmə sayına görə qiymətləndirilməsi" });
   ui.body.append(panel, cv);
 
-  const st = { S: stat("Ölçülmüş S", "b"), T: stat("Nəzəri S", "l"), N: stat("Cüt sayı"), P0: stat("Bob +1 | a"), P1: stat("Bob +1 | a′") };
+  const st = { S: stat("Ölçülmüş S", "b"), T: stat("Nəzəri S", "l"), N: stat("Cüt sayı"), P0: stat("Bob +1 | a", "", "Alisa a seçəndə Bobun +1 tezliyi"), P1: stat("Bob +1 | a′", "", "Alisa a′ seçəndə: yenə eynidir") };
   ui.readout.append(...Object.values(st).map((s) => s.el));
 
   const reset = () => { stats = emptyStats(); trace = []; refresh(); };

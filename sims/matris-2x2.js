@@ -31,7 +31,17 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Determinizm və proqnozlaşdırıla bilənlik müstəqil oxlardır",
     tag: "Alət 1.4 · Şəkil 1",
-    caption: "Hər xanada kiçik bir model işləyir: planet orbiti (qanun və proqnoz üst-üstə düşür), çoxlu atomun N(t) əyrisi, 10⁻⁶ fərqlə başlayan iki Lorenz trayektoriyası və tək atom. Xanaya toxunun: 1.4-dəki cədvəlin uyğun sətirləri açılır.",
+    question: "1.4-ün əsas fikri: determinizm (qanunların özü necədir) və proqnozlaşdırıla bilənlik (biz nəyi qabaqcadan deyə bilirik) ayrı suallardır. Sütunlar qanunun növünü, sətirlər proqnozun mümkün olub-olmadığını göstərir; 1.4-dəki cədvəlin beş sistemi dörd xanaya paylanır.",
+    steps: [
+      "Hər xanadakı kiçik modelə baxın (dayanıbsa, «Başlat»): planet orbiti, çoxlu atomun N(t) əyrisi, 10⁻⁶ fərqlə başlayan iki Lorenz trayektoriyası və tək atom.",
+      "Bir xanaya toxunun: aşağıda 1.4-dəki cədvəldən həmin xananın sistemləri açılır.",
+      "«Yenidən» atomların təsadüfi parçalanma anlarını yeniləyir.",
+    ],
+    legend: [
+      ["l", "deterministik qanun və ya onun proqnozu"],
+      ["b", "təsadüfi hadisə: atomun parçalanması"],
+    ],
+    result: "Dörd xananın hər birində real nümunə var: planetlər həm deterministikdir, həm proqnozlaşdırılır; Lorenz atmosferi deterministikdir, amma uzunmüddətli proqnoz mümkün deyil; çoxlu atomlu nümunə (standart oxunuşda indeterministik) statistik olaraq dəqiq proqnozlaşdırılır, tək atomun parçalanma anı isə heç proqnozlaşdırılmır. Deməli, proqnozun olub-olmamasından determinizm barədə birbaşa nəticə çıxarmaq olmaz.",
   });
   ui.body.style.display = "block";
   const q = quad({ cols: ["deterministik qanunlar", "indeterministik qanunlar"], rows: ["proqnoz mümkündür", "proqnoz mümkün deyil"],

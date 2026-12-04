@@ -22,7 +22,17 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Şrödingerin pişiyi, interpretasiyaya görə",
     tag: "Alət 4.2",
-    caption: "Qutuda pişiyin taleyi radioaktiv atoma bağlıdır. Zaman sürgüsü parçalanma ehtimalını dəyişir; “Qutunu aç” düyməsi nəticəni göstərir. Eyni riyaziyyat dörd interpretasiyada dörd fərqli hekayə danışır: harada təsadüf var, harada yalnız bilməmək?",
+    question: "Şrödingerin pişiyi (4.2): pişiyin taleyi radioaktiv atoma bağlıdır və tənliyə görə qutu açılana qədər “diri” və “ölü” hallarının superpozisiyasıdır. Eyni riyaziyyatı dörd interpretasiya fərqli oxuyur: harada həqiqi təsadüf var, harada yalnız bizim bilməməyimiz?",
+    steps: [
+      "Bir interpretasiya seçin: «Kopenhagen», «De Broyl–Bom», «Everett» və ya «GRW». Kart onun pişik barədə nə dediyini göstərir.",
+      "«t / T» sürgüsü ilə vaxtı dəyişin (T — atomun yarımparçalanma dövrü): atomun parçalanma ehtimalı p(t) artır.",
+      "«Qutunu aç» düyməsini basın, sonra «Yenidən hazırla» ilə təkrarlayın: “Açılışlar” sayğacında ölü pişiyin tezliyi p(t)-yə yaxınlaşır.",
+    ],
+    legend: [
+      ["l", "dalğa funksiyası: diri və ölü hallarının amplitudası (Everett-də budaqlar)"],
+      ["b", "radioaktiv atom"],
+    ],
+    result: "Dörd interpretasiyada da açılışların statistikası eynidir: ölü pişik p(t) tezliyi ilə tapılır. Fərq hekayədədir: Kopenhagendə nəticə açılanda təsadüfən seçilir; Bomda əvvəlcədən müəyyəndir, sadəcə bilinmir; Everettdə hər iki nəticə ayrı budaqlarda baş verir; GRW-də isə superpozisiya təxminən 10⁻⁷ saniyədə öz-özünə təsadüfi kollaps olur.",
   });
   const cv = h("canvas", { style: "height:240px", role: "img", "aria-label": "Qutu, atom və pişik" });
   const card = h("div", { class: "card note", "aria-live": "polite" });
@@ -31,7 +41,7 @@ export default function mount(el, opts = {}) {
   const openB = button("Qutunu aç", () => { open ? close() : doOpen(); });
   ui.controls.append(segmented(Object.entries(VIEWS).map(([k, v]) => [k, v[0]]), view, (v) => { view = v; tally = [0, 0]; close(); }).el, sT.el, openB,
     button("Yenidən hazırla", () => { hidden = hiddenDecay(rnd); close(); }));
-  const R = { a: stat("Amplituda: diri / ölü", "l"), p: stat("P(ölü) = p(t)", "l"), n: stat("Açılışlar: diri / ölü", "b") };
+  const R = { a: stat("Amplituda: diri / ölü", "l", "√(1 − p) və √p"), p: stat("P(ölü) = p(t)", "l", "p(t) = 1 − 2^(−t/T)"), n: stat("Açılışlar: diri / ölü", "b") };
   ui.readout.append(R.a.el, R.p.el, R.n.el);
 
   function close() { open = false; res = null; openB.textContent = "Qutunu aç"; draw(); }

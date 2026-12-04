@@ -27,7 +27,17 @@ export default function mount(el) {
   const ui = frame(el, {
     title: "İradə azadlığı xəritəsi",
     tag: "Alət 7.2",
-    caption: "Hər mövqe cədvəldəki iki suala verdiyi cavabla yerləşir. Bir mövqeyə toxunun: onun kvant fizikasına münasibəti və ona aid əsas arqumentlər açılır. Aşağıdakı şkala Teqmarkın rəqəmləridir: beyində superpozisiya neyron prosesindən ən azı 10 tərtib tez dağılır.",
+    question: "İradə azadlığı problemi (7.2): kvant indeterminizmi azadlığa yer açırmı? Hər mövqe cədvəldəki iki suala verdiyi cavabla yerləşir: determinizm doğrudurmu (sütunlar) və determinizm azadlıqla uyğundurmu (sətirlər). Aşağıdakı şkala Teqmarkın beyin üçün hesabladığı zaman miqyaslarıdır.",
+    steps: [
+      "Bir mövqeyə toxunun: kartda onun kvant fizikasına münasibəti, nümayəndələri və ona aid əsas arqumentlər açılır.",
+      "«Libertarianizm» mövqeyini seçin: Keynin modelini ona qarşı təsadüf və neyrofizioloji etirazlarla müqayisə edin.",
+      "Zaman şkalasına baxın: beyində kvant superpozisiyasının dağılması (dekogerensiya) neyron proseslərindən ən azı 10 tərtib tez baş verir.",
+    ],
+    legend: [
+      ["B", "beyində dekogerensiya: 10⁻²⁰–10⁻¹³ s"],
+      ["L", "neyron prosesləri: 10⁻³–10⁻¹ s"],
+    ],
+    result: "Kompatibilizm üçün kvant sualı əhəmiyyətsizdir, sərt determinizm kvant indeterminizmini rədd edir və ya əhəmiyyətsiz sayır, libertarianizm isə onda azadlıq üçün “boşluq” axtarır. Amma zər atmaq azadlıq deyil, Teqmarkın rəqəmlərinə görə isə beyində superpozisiyalar neyron proseslərindən on milyard dəfədən çox tez dağılır. Kvant fizikası iradə azadlığı problemini həll etmir.",
   });
   ui.body.style.display = "block";
   const grid = h("div", { style: "display:grid;grid-template-columns:3rem repeat(3,minmax(0,1fr));gap:.35rem;align-items:stretch" });

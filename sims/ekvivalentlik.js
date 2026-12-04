@@ -26,7 +26,18 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Empirik ekvivalentlik: eyni histoqram, üç izah",
     tag: "Alət 6.9",
-    caption: "İnterpretasiyanı dəyişin: hər biri öz mexanizmi ilə ekrana elektron “göndərir”, amma histoqram eyni |ψ|² əyrisinə yaxınlaşır. Adi laboratoriya şəraitində Kopenhagen, Bom və Everett eyni proqnozları verir — fərq yalnız izahdadır.",
+    question: "Empirik ekvivalentlik (6.9): adi laboratoriya şəraitində Kopenhagen, Bom və Everett eyni proqnozları verir, halbuki biri indeterministik, digəri deterministikdir. Alət iki yarıq təcrübəsini üç interpretasiyanın öz mexanizmi ilə “oynadır” və histoqramları müqayisə edir.",
+    steps: [
+      "Bir interpretasiya seçin və «Başlat» düyməsini basın: elektronlar həmin interpretasiyanın mexanizmi ilə ekrana düşür (Bomda xətlər deterministik trayektoriyalardır).",
+      "Daha tez toplamaq üçün «+200» düyməsini basın: “|ψ|²-dən fərq” sıfıra yaxınlaşır.",
+      "İnterpretasiyanı dəyişib eyni addımları təkrarlayın: hər birinin öz histoqramı var. «Sıfırla» hamısını təmizləyir.",
+    ],
+    legend: [
+      ["l", "|ψ(y,T)|²: üç interpretasiyanın ortaq proqnozu; Bom trayektoriyaları"],
+      ["B", "ekrana düşən elektronların histoqramı"],
+      ["b", "ayrı-ayrı zərbələr"],
+    ],
+    result: "Üç mexanizm — təsadüfi seçim, bilinməyən başlanğıcdan deterministik trayektoriya, budaqlanma — eyni histoqramı verir. Ona görə bu təcrübələr determinizm sualını həll edə bilmir və seçim əsasən empirik olmayan meyarlara söykənir: sadəlik, lokallıq, ölçmə probleminin ardıcıl həlli. Yalnız fərqli proqnoz verən nəzəriyyələr, məsələn, GRW tipli kollaps eksperimentlə ayrıla bilər.",
   });
   const cvP = h("canvas", { style: "height:260px", role: "img", "aria-label": "Mexanizm" });
   const cvH = h("canvas", { style: "height:260px", role: "img", "aria-label": "Ekranda histoqram" });
@@ -35,7 +46,7 @@ export default function mount(el, opts = {}) {
   const playB = button(play ? "Dayan" : "Başlat", () => { play = !play; playB.textContent = play ? "Dayan" : "Başlat"; life.kick(); });
   ui.controls.append(segmented(Object.entries(VIEWS).map(([k, v]) => [k, v[0]]), view, (v) => { view = v; trails = []; draw(); }).el, playB,
     button("+200", () => { for (let i = 0; i < 200; i++) one(false); draw(); }), button("Sıfırla", () => { hits = { kop: [], bom: [], eve: [] }; trails = []; draw(); }));
-  const R = { n: stat("Bu izahda zərbə"), d: stat("|ψ|²-dən fərq", "b"), m: stat("⟨|y|⟩: ölçmə / proqnoz", "l") };
+  const R = { n: stat("Bu izahda zərbə"), d: stat("|ψ|²-dən fərq", "b", "0 = proqnozla tam eyni"), m: stat("⟨|y|⟩: ölçmə / proqnoz", "l", "mərkəzdən orta məsafə") };
   ui.readout.append(R.n.el, R.d.el, R.m.el);
   const meanAbs = RHO.reduce((s, r, i) => s + r * Math.abs(GRID[i]), 0) / RHO.reduce((s, r) => s + r, 0);
 

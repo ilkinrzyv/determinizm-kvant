@@ -24,7 +24,18 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Deterministik, amma proqnozlaşdırılmaz",
     tag: "Alət 1.4",
-    caption: "İki eyni ikiqat rəqqas eyni qanunla hərəkət edir; başlanğıcda fərq milyonda bir radiandır. Qanun tam deterministikdir, heç bir təsadüf yoxdur — amma fərq eksponensial böyüyür və bir neçə saniyədən sonra hərəkətlər tam ayrılır. Proqnozlaşdırılmazlıq burada epistemikdir (1.4).",
+    question: "Deterministik xaos: qanun tam deterministikdir, amma başlanğıcdakı ən kiçik fərq sürətlə böyüdüyü üçün uzunmüddətli proqnoz mümkün olmur. İki eyni ikiqat rəqqasın başlanğıc bucaqları cəmi 10⁻⁶ radian (milyonda bir) fərqlənir.",
+    steps: [
+      "«Başlat» düyməsini basın: rəqqaslar əvvəlcə üst-üstə hərəkət edir, bir müddətdən sonra isə tamamilə ayrılır.",
+      "Fərq qrafikində iki rəqqasın fərqini izləyin. Şaquli ox loqarifmikdir: hər bölgü fərqin 10 000 dəfə böyüməsidir (10⁻¹² → 10⁻⁸ → 10⁻⁴ → 1).",
+      "«Fərq 10^k» sürgüsünü k = −12-yə çəkin (başlanğıc dəqiqlik milyon dəfə yaxşı) və “Proqnoz üfüqü”nün nə qədər az uzandığına baxın. «Başlanğıc bucaq» rəqqasın nə qədər yüksəkdən buraxıldığını dəyişir.",
+    ],
+    legend: [
+      ["l", "rəqqas 1; qrafikdə — iki rəqqasın bucaq fərqi"],
+      ["d", "rəqqas 2: başlanğıc bucağı 10⁻⁶ rad fərqlidir"],
+      ["i", "proqnoz üfüqü: fərqin 0,1 rad-ı keçdiyi an"],
+    ],
+    result: "Fərq eksponensial böyüyür, ona görə qrafikdə təxminən düz xətt kimi qalxır. Başlanğıc dəqiqliyi milyon dəfə artırmaq (10⁻⁶ → 10⁻¹²) proqnoz üfüqünü milyon dəfə yox, cəmi iki-üç dəfə uzadır. Burada heç bir təsadüf yoxdur: qanun deterministikdir, proqnozlaşdırılmazlıq isə bizim bilgimizin həddidir, yəni epistemikdir (1.4).",
   });
   const cvP = h("canvas", { style: "height:300px", role: "img", "aria-label": "İki ikiqat rəqqas" });
   const cvL = h("canvas", { style: "height:300px", role: "img", "aria-label": "Fərqin loqarifmik qrafiki" });
@@ -33,7 +44,7 @@ export default function mount(el, opts = {}) {
   const sExp = slider("Fərq 10^k, k =", { min: -12, max: -2, value: P.exp, format: (v) => String(v).replace("-", "−") }, (v) => { P.exp = v; reset(); });
   const playB = button(P.play ? "Dayan" : "Başlat", () => { P.play = !P.play; playB.textContent = P.play ? "Dayan" : "Başlat"; life.kick(); });
   ui.controls.append(sAng.el, sExp.el, playB, button("Yenidən", reset));
-  const r = { t: stat("Zaman, s"), d: stat("Fərq |Δθ|, rad", "l"), hz: stat("Proqnoz üfüqü (Δ > 0,1)") };
+  const r = { t: stat("Zaman, s"), d: stat("Fərq |Δθ|, rad", "l", "iki rəqqasın bucaq fərqi"), hz: stat("Proqnoz üfüqü (Δ > 0,1)", "", "bundan sonra bir rəqqasa baxıb o birini demək olmur") };
   ui.readout.append(r.t.el, r.d.el, r.hz.el);
 
   function reset() {

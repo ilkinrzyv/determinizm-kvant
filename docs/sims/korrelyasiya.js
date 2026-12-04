@@ -21,7 +21,19 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Korrelyasiya: kvant −cos θ və lokal model",
     tag: "Alət 5.3",
-    caption: "Solda: parametrlər arasındakı bucaqdan asılı korrelyasiya. Xətlər iki nəzəriyyənin proqnozudur, nöqtələr sonlu sayda cütlə “ölçülmüş” qiymətlərdir. Sağda: a = 0°, a′ = 90°, b = β, b′ = β + 90° üçün S. Lokal model heç bir β-da 2-ni aşmır; kvant proqnozu β = 45°-də 2√2 ≈ 2,83-ə çatır.",
+    question: "Bell teoreminin rəqəmləri: iki ölçmə parametri arasındakı θ bucağından asılı korrelyasiya E(θ). Kvant mexanikası E(θ) = −cos θ deyir, ən sadə lokal gizli parametr modeli isə düz xətt verir. Fərq kiçik görünür, amma S kəmiyyətində həlledicidir.",
+    steps: [
+      "«θ» sürgüsünü çəkin: iki əyri 0°, 90° və 180°-də üst-üstə düşür, aralarda isə ayrılır.",
+      "«θ-da 500 cüt ölç» düyməsini basın: seçilmiş bucaqda sonlu sayda cütlə “ölçülmüş” korrelyasiya nöqtə kimi əlavə olunur.",
+      "«β» sürgüsünü çəkin: S qrafiki a = 0°, a′ = 90°, b = β, b′ = β + 90° üçündür. Lokal model heç vaxt S ≤ 2 zolağından çıxmır, kvant proqnozu isə β = 45°-də 2,83-ə çatır.",
+    ],
+    legend: [
+      ["l", "kvant proqnozu: E = −cos θ"],
+      ["d", "lokal model"],
+      ["b", "ölçülmüş korrelyasiyalar"],
+      ["L", "lokal hədd: S ≤ 2"],
+    ],
+    result: "Lokal model ilə kvant mexanikası bir çox bucaqda yaxındır, amma S-də fərq açıq görünür: β = 45°-də 2 ilə 2√2 ≈ 2,83. Eksperimentlər (5.4) məhz bu fərqi ölçür və kvant proqnozunu təsdiqləyir.",
   });
   const cvE = h("canvas", { style: "height:260px", role: "img", "aria-label": "E(θ) qrafiki" });
   const cvS = h("canvas", { style: "height:260px", role: "img", "aria-label": "S(β) qrafiki" });
@@ -30,7 +42,7 @@ export default function mount(el, opts = {}) {
   const sB = slider("β", { min: 0, max: 180, value: beta, unit: "°" }, (v) => { beta = v; draw(); });
   ui.controls.append(sTh.el, sB.el, button("θ-da 500 cüt ölç", () => measure(500)),
     button("Sıfırla", () => { dots = []; rnd = mulberry32((Math.random() * 1e9) | 0); draw(); }));
-  const R = { q: stat("Kvant E(θ)", "l"), l: stat("Lokal E(θ)"), sq: stat("S kvant (β)", "l"), sl: stat("S lokal (β)") };
+  const R = { q: stat("Kvant E(θ)", "l"), l: stat("Lokal E(θ)"), sq: stat("S kvant (β)", "l", "β = 45°-də 2√2 ≈ 2,83"), sl: stat("S lokal (β)", "", "heç vaxt 2-dən böyük deyil") };
   ui.readout.append(R.q.el, R.l.el, R.sq.el, R.sl.el);
 
   function measure(n) {

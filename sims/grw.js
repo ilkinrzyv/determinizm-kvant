@@ -23,14 +23,23 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "GRW: bir hissəcik və 10²³ hissəcik",
     tag: "Alət 6.4",
-    caption: "Hissəcik sayını dəyişin. Xətt orta gözləmə müddətidir (10¹⁶ s / N); nöqtələr ayrı-ayrı təsadüfi kollaps anlarıdır. Tək atom üçün kollaps praktik olaraq heç vaxt baş vermir, makroskopik cihaz üçün isə saniyənin on milyonda birində — mikroskopik superpozisiya qalır, makroskopik dərhal aradan qalxır.",
+    question: "GRW nəzəriyyəsi (6.4) Şrödinger tənliyinə real, təsadüfi kollaps əlavə edir: hər hissəcik orta hesabla 10¹⁶ saniyədə (yüz milyonlarla ildə) bir dəfə öz-özünə lokallaşır. N hissəcikli cisimdə birinin kollapsı bütün superpozisiyanı aradan qaldırır, ona görə gözləmə müddəti 10¹⁶ s / N-dir.",
+    steps: [
+      "«Hissəcik sayı N» sürgüsünü 1-dən 10²³-ə qədər çəkin: orta gözləmə müddəti xətt üzrə enir.",
+      "«Kollaps gözlə» düyməsini bir neçə dəfə basın: hər kollaps anı təsadüfidir və nöqtələr orta xəttin ətrafına səpələnir. Göstərici “burada” və “orada” superpozisiyasından birinə keçir.",
+    ],
+    legend: [
+      ["l", "orta gözləmə müddəti 10¹⁶ s / N; göstəricinin dalğa funksiyası"],
+      ["b", "ayrı-ayrı təsadüfi kollaps anları"],
+    ],
+    result: "Tək atom üçün kollaps praktik olaraq heç vaxt baş vermir (təxminən 3·10⁸ ildə bir), ona görə mikroskopik superpozisiyalar qalır. ~10²³ hissəcikli cihaz üçün isə kollaps təxminən 10⁻⁷ saniyədə baş verir: makroskopik superpozisiya dərhal aradan qalxır. GRW həqiqi indeterministik nəzəriyyədir və fərqli proqnozlar verdiyi üçün eksperimentlə yoxlana bilər (6.9).",
   });
   const cvL = h("canvas", { style: "height:260px", role: "img", "aria-label": "Kollaps müddəti hissəcik sayından asılı (loqarifmik)" });
   const cvS = h("canvas", { style: "height:260px", role: "img", "aria-label": "Superpozisiya və kollaps" });
   ui.body.append(cvL, cvS);
   const sN = slider("Hissəcik sayı N", { min: 0, max: 24, value: e, format: (v) => (v ? "10" + sup(v) : "1") }, (v) => { e = v; samples = []; side = null; draw(); });
   ui.controls.append(sN.el, button("Kollaps gözlə", () => { const w = wait(rnd, 10 ** e); samples.push(w); if (samples.length > 30) samples.shift(); side = rnd() < 0.5 ? -1 : 1; draw(); }));
-  const R = { n: stat("N"), t: stat("Orta müddət", "l"), s: stat("Sonuncu kollaps", "b") };
+  const R = { n: stat("N"), t: stat("Orta müddət", "l", "10¹⁶ s / N"), s: stat("Sonuncu kollaps", "b", "təsadüfi") };
   ui.readout.append(R.n.el, R.t.el, R.s.el);
 
   function drawLog(t) {

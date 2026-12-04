@@ -20,7 +20,18 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Tək atom təsadüfi, nümunə dəqiq",
     tag: "Alət 1.4",
-    caption: "Hər atom öz anında parçalanır və o anı heç bir nəzəriyyə demir. Atomların sayı artdıqca isə ölçülən N(t) proqnoz əyrisinə (2^(−t/T)) yapışır və yarımparçalanma dövrü getdikcə dəqiq çıxır. Bir atoma toxunun: onun taleyini izləyin.",
+    question: "1.4-dəki fərq: tək radioaktiv atomun nə vaxt parçalanacağını heç bir nəzəriyyə demir, amma çoxlu atomdan ibarət nümunənin yarımparçalanma dövrü (T) yüksək dəqiqliklə proqnozlaşdırılır. Təsadüf tək hadisədədir, qanunauyğunluq isə çoxluğun statistikasındadır.",
+    steps: [
+      "«Atom sayı» sürgüsünü 1-ə qoyub «Başlat» düyməsini basın, sonra «Yenidən» ilə bir neçə dəfə təkrarlayın: tək atom gah tez, gah çox gec parçalanır.",
+      "Atom sayını 100, 1 000 və 100 000-ə qaldırın: ölçülən nöqtələr proqnoz əyrisinə getdikcə daha sıx yapışır.",
+      "Atomlardan birinə toxunun: “Seçilmiş atom” onun nə vaxt parçalandığını göstərir. Bu an üçün heç bir proqnoz yoxdur.",
+    ],
+    legend: [
+      ["b", "hələ parçalanmamış atom; qrafikdə — qalan atomların ölçülən payı"],
+      ["r", "parçalanmış atom"],
+      ["l", "qanunun proqnozu: 2^(−t/T)"],
+    ],
+    result: "Tək atom üçün ölçülən “yarımparçalanma dövrü” T-dən dəfələrlə fərqlənə bilər (± 1,44 T), 100 000 atom üçün isə fərq təxminən yarım faizdir (± 0,005 T). Tək hadisənin təsadüfiliyi ilə nümunənin dəqiq qanunauyğunluğu bir-birinə zidd deyil.",
   });
   const cvA = h("canvas", { style: "height:280px;cursor:pointer", role: "img", "aria-label": "Atomlar: toxunaraq birini seçin" });
   const cvN = h("canvas", { style: "height:280px", role: "img", "aria-label": "N(t): proqnoz və ölçmə" });
@@ -28,7 +39,7 @@ export default function mount(el, opts = {}) {
   const sN = slider("Atom sayı", { min: 0, max: 5, value: exp, format: (v) => fmtInt(10 ** v) }, (v) => { exp = v; reset(); });
   const playB = button(play ? "Dayan" : "Başlat", () => { play = !play; playB.textContent = play ? "Dayan" : "Başlat"; if (play && t >= TMAX) t = 0; life.kick(); });
   ui.controls.append(sN.el, playB, button("Yenidən", () => { seed = (Math.random() * 1e9) | 0; reset(); }));
-  const r = { t: stat("Zaman, t / T"), p: stat("Proqnoz N/N₀", "l"), m: stat("Ölçülən N/N₀", "b"), hl: stat("Ölçülən T / proqnoz", "b"), one: stat("Seçilmiş atom") };
+  const r = { t: stat("Zaman, t / T", "", "yarımparçalanma dövrü ilə"), p: stat("Proqnoz N/N₀", "l", "qalmalı olan atomların payı"), m: stat("Ölçülən N/N₀", "b", "həqiqətən qalan atomların payı"), hl: stat("Ölçülən T / proqnoz", "b", "1-ə yaxın = T dəqiq ölçülüb; ± gözlənilən xəta"), one: stat("Seçilmiş atom") };
   ui.readout.append(r.t.el, r.p.el, r.m.el, r.hl.el, r.one.el);
 
   function reset() {

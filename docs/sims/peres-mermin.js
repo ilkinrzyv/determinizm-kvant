@@ -26,7 +26,13 @@ export default function mount(el) {
   const ui = frame(el, {
     title: "Doqquz ədəd, altı şərt: kontekstsiz qiymətlər mümkündürmü?",
     tag: "Alət 5.6",
-    caption: "Hər xanaya ±1 yazın. Sətirlərdə hasil +1, sütunlarda +1, yalnız sonuncu sütunda −1 olmalıdır — kvant mexanikası bu kəmiyyətlər üçün məhz belə deyir. Altı şərtin hamısını eyni anda ödəmək mümkün deyil: qiymət ölçmənin kontekstindən asılı olmalıdır.",
+    question: "Koxen–Spekker teoremi (5.6) iki kubitdə: doqquz kəmiyyətin hər birinin qiyməti +1 və ya −1-dir. Kvant mexanikasına görə hər sətirdə üç kəmiyyətin hasili +1, sütunlarda da +1, yalnız sonuncu sütunda −1-dir. Sual: hər kəmiyyətə ölçmədən əvvəl, kontekstdən asılı olmayan bir qiymət yazmaq mümkündürmü?",
+    steps: [
+      "Xanalara toxunaraq +1 və −1 yazın və altı şərtin neçəsinin ödəndiyinə baxın.",
+      "«512 variantın hamısını yoxla» düyməsini basın: bütün mümkün yazılışlar yoxlanılır.",
+      "«Operatorları göstər» xanalardakı kvant kəmiyyətlərini, «Niyə?» qısa sübutu açır; «Sıfırla» hamısını +1 edir.",
+    ],
+    result: "512 variantın heç biri altı şərtin hamısını ödəmir — ən yaxşısı 5/6. Doqquz qiymətin hasilini sətirlər üzrə hesablasaq +1, sütunlar üzrə −1 alınır. Deməli, istənilən deterministik gizli parametr nəzəriyyəsi kontekstual olmalıdır: nəticə hansı kəmiyyətlərin birlikdə ölçüldüyündən də asılıdır. Teorem determinizmi təkzib etmir (Bom nəzəriyyəsi məhz belədir).",
   });
   const grid = h("div", { style: "display:grid;grid-template-columns:repeat(3,minmax(3.2rem,4.6rem)) auto;gap:.45rem;align-items:center;justify-content:center" });
   const score = h("p", { style: "font:500 1.05rem var(--font-mono);margin:.2rem 0 .8rem" });

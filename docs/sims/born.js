@@ -16,7 +16,18 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Born qaydası əlinizdə",
     tag: "Alət 3.4",
-    caption: "Vektoru sürüşdürün. Kvadratların sahəsi |α|² və |β|²-dir; cəmləri həmişə 1-dir (Pifaqor). Vektor nə qədər dəqiq olsa da, növbəti ölçmənin nəticəsini demir: yalnız çoxlu ölçmədə tezlik proqnoza yaxınlaşır.",
+    question: "Born qaydası (3.4): hal vektoru |ψ⟩ = α|↑⟩ + β|↓⟩ olduqda ↑ nəticəsinin ehtimalı |α|², ↓ nəticəsininki |β|²-dir. Hal vektoru tam məlum olsa da, tək ölçmənin nəticəsini demir — yalnız ehtimalları verir.",
+    steps: [
+      "«θ» sürgüsü ilə vektoru çevirin: kvadratların sahəsi |α|² və |β|²-dir, cəmləri həmişə 1 qalır (Pifaqor teoremi).",
+      "«Bir dəfə ölç» düyməsini bir neçə dəfə basın: hər dəfə ya ↑, ya ↓ çıxır, vektor isə növbəti nəticəni demir.",
+      "«100 dəfə» ilə çoxlu ölçmə toplayın: sütunlar proqnoz xəttinə yaxınlaşır. «Sıfırla» sayğacları təmizləyir.",
+    ],
+    legend: [
+      ["l", "hal vektoru |ψ⟩ və proqnoz"],
+      ["L", "|α|²: ↑ ehtimalı"],
+      ["B", "|β|²: ↓ ehtimalı; ölçmə nəticələrinin sütunları"],
+    ],
+    result: "θ = 45°-də α = β = 1/√2 və hər nəticənin ehtimalı 50%-dir. Ölçmə sayı artdıqca ↑ tezliyi |α|²-yə yaxınlaşır, amma tək nəticə hal vektorundan çıxmır: qanun yalnız ehtimalları müəyyən edir.",
   });
   const stC = h("canvas", { style: "height:300px", "aria-label": "Hal vektoru: çevirmək üçün sürüşdürün" });
   const hC = h("canvas", { style: "height:300px", "aria-label": "Ölçmə nəticələrinin histoqramı" });
@@ -24,7 +35,7 @@ export default function mount(el, opts = {}) {
   const th = slider("θ", { min: 0, max: 90, value: S.theta, unit: "°" }, (v) => setTheta(v));
   ui.controls.append(th.el, button("Bir dəfə ölç", () => add(1)), button("100 dəfə", () => add(100)),
     button("Sıfırla", () => { S.up = S.down = 0; S.rnd = mulberry32((Math.random() * 1e9) | 0); draw(); }));
-  const r = { p: stat("Proqnoz |α|²", "l"), f: stat("Tezlik ↑", "b"), n: stat("Ölçmə sayı") };
+  const r = { p: stat("Proqnoz |α|²", "l", "↑ ehtimalı"), f: stat("Tezlik ↑", "b", "↑ nəticələrinin payı"), n: stat("Ölçmə sayı") };
   ui.readout.append(r.p.el, r.f.el, r.n.el);
 
   const geom = (w, H) => { const R = Math.min((w - 70) / 2, H * 0.7); return { R, ox: R + 16, oy: H * 0.88 }; };

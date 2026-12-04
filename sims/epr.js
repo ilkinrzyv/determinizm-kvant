@@ -20,7 +20,18 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "EPR: uzaqdakı hissəciyi pozmadan proqnozlaşdırmaq",
     tag: "Alət 5.1",
-    caption: "Mənbə dolaşıq cüt buraxır. Alisa A-da mövqeyi və ya impulsu ölçür: nəticə təsadüfidir (nöqtə), amma B-nin uyğun qiyməti dərhal dəqiq məlum olur (xətt). Alisa nəyi ölçməyi B uçarkən seçə bilər — EPR buradan B-nin hər iki kəmiyyətinin “reallıq elementi” olduğu nəticəsini çıxarır.",
+    question: "EPR arqumenti (1935): Eynşteyn, Podolski və Rozen kvant mexanikasının natamam olduğunu göstərmək istəyirdilər. Dolaşıq cütdə B-nin mövqeyi A-nınkına bərabərdir, impulsu isə əks işarəlidir: A-nı ölçməklə B-ni ona toxunmadan dəqiq proqnozlaşdırmaq olur.",
+    steps: [
+      "«A-nın mövqeyini ölç» və ya «A-nın impulsunu ölç» seçin, sonra «Cüt burax və ölç» düyməsini basın.",
+      "Alisanın nəticəsi hər dəfə təsadüfidir, amma “B üçün proqnoz” dərhal dəqiq məlum olur; “Yoxlama” B ölçülsəydi proqnozun tam doğru çıxacağını göstərir.",
+      "«Növbəti →» və «← Əvvəlki» ilə arqumentin addımlarını keçin: reallıq meyarı, dolaşıqlıq, lokallıq və nəticə.",
+    ],
+    legend: [
+      ["b", "Alisanın təsadüfi nəticəsi (A)"],
+      ["l", "B üçün dəqiq proqnoz"],
+      ["ld", "dolaşıq cütün əlaqəsi"],
+    ],
+    result: "Alisa nəyi ölçəcəyini B uçarkən seçə bilər və hər iki halda B-nin qiymətini dəqiq bilir. Lokallıq doğrudursa, bu ölçmə B-yə təsir etmir; deməli, B-nin həm mövqeyi, həm impulsu “reallıq elementi”dir. Kvant mexanikası isə onlara eyni anda dəqiq qiymət vermir — EPR-in nəticəsi: nəzəriyyə natamamdır. Bu arqumentin fərziyyələrini sonra Bell teoremi sınağa çəkir (5.3).",
   });
   const cv = h("canvas", { style: "height:200px", role: "img", "aria-label": "Mənbə, A və B hissəcikləri" });
   const card = h("div", { class: "card note", "aria-live": "polite" });
@@ -28,7 +39,7 @@ export default function mount(el, opts = {}) {
   const prev = button("← Əvvəlki", () => go(step - 1)), next = button("Növbəti →", () => go(step + 1));
   ui.controls.append(segmented([["x", "A-nın mövqeyini ölç"], ["p", "A-nın impulsunu ölç"]], kind, (v) => { kind = v; cur = null; draw(); }).el,
     button("Cüt burax və ölç", () => { cur = pair(rnd); log.push([kind, cur]); if (log.length > 40) log.shift(); draw(); }), prev, next);
-  const R = { a: stat("Alisanın nəticəsi", "b"), b: stat("B üçün proqnoz", "l"), c: stat("Yoxlama (B ölçülsə)") };
+  const R = { a: stat("Alisanın nəticəsi", "b", "hər dəfə təsadüfi"), b: stat("B üçün proqnoz", "l", "x_B = x_A, p_B = −p_A"), c: stat("Yoxlama (B ölçülsə)", "", "proqnoz həmişə doğru çıxır") };
   ui.readout.append(R.a.el, R.b.el, R.c.el);
   function go(k) { step = Math.max(0, Math.min(4, k)); draw(); }
 

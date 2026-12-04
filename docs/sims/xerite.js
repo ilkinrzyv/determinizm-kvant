@@ -42,7 +42,13 @@ export default function mount(el) {
   const ui = frame(el, {
     title: "Sadə lokal determinizm istisna olunub; qalan hər variant öz qiymətini ödəyir",
     tag: "Alət 6.8 · Şəkil 4",
-    caption: "Əsas interpretasiyaların determinizm və lokallıq üzrə yeri (6.8-dəki cədvəl əsasında). Bir interpretasiyaya toxunun: cədvəldəki sətri açılır. “Bell testlərindən əvvəl” rejimində sadə lokal determinizm hələ xəritədədir.",
+    question: "Əsas interpretasiyaların xəritəsi: sütunlar determinizmi, sətirlər lokallığı göstərir; hər interpretasiyanın yeri 6.8-dəki cədvəldən götürülüb. Başlıqdakı fikir: Bell testlərindən sonra sadə lokal determinizm istisna olunub, qalan hər variant öz qiymətini ödəyir.",
+    steps: [
+      "Bir interpretasiyaya toxunun: kartda 6.8-dəki cədvəldən onun sətri açılır. Hər adın altında onun “qiyməti” yazılıb.",
+      "«Bell testlərindən əvvəl» seçin: sadə lokal determinizm (Laplas tipli) hələ xəritədədir; «Bell testlərindən sonra» onu xəritədən çıxarır.",
+      "Xəritədən kənarda qalanlara baxın: Kopenhagen, QBism və retrokauzal modellər bu iki oxda birmənalı yerləşdirilmir.",
+    ],
+    result: "Deterministik və lokal xanada yalnız Everett və superdeterminizm qalır: biri tək nəticədən, digəri ölçmə müstəqilliyindən imtina edir. Bom deterministikdir, amma qeyri-lokaldır; GRW/CSL həm indeterministik, həm qeyri-lokaldır. Determinizmi saxlamaq mümkündür, amma hər yolun öz qiyməti var.",
   });
   ui.body.style.display = "block";
   const q = quad({ cols: ["deterministik", "indeterministik"], rows: ["lokal", "qeyri-lokal"], label: "Determinizm × lokallıq" });

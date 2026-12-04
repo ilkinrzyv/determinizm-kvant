@@ -29,7 +29,19 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Blox sferası: deterministik fırlanma və ölçmə",
     tag: "Alət 3.3",
-    caption: "Ölçmə olmadıqca hal vektoru Şrödinger tənliyi ilə birmənalı fırlanır; zamanı geri çevirsəniz, eyni yolla ilkin hala qayıdır. “Ölç” düyməsi isə nəticəni təsadüfi verir (ehtimal |α|²) və hal ↑ və ya ↓ olur: bu addımı geri çevirmək olmur. Sferanı sürüşdürüb çevirin.",
+    question: "Blox sferası spinin halını (α|↑⟩ + β|↓⟩) sferanın bir nöqtəsi kimi göstərir: şimal qütbü ↑, cənub qütbü ↓. 3.3-dəki fikir: ölçmə olmadıqca hal Şrödinger tənliyi ilə tam deterministik və geri dönən şəkildə dəyişir; ölçmə isə təsadüfi nəticə verir və geri çevrilmir.",
+    steps: [
+      "«θ₀» ilə başlanğıc halı seçin və «Başlat» düyməsini basın: hal vektoru seçilmiş ox ətrafında fırlanır («H ∝ σx» — x oxu, «H ∝ σz» — z oxu).",
+      "«Zamanı geri çevir» düyməsini basın: vektor eyni yolla geri qayıdır və başlanğıca çatanda “ψ(t₀)-dan fərq” praktik olaraq sıfırdır.",
+      "«Ölç (z)» düyməsini basın: nəticə təsadüfən ↑ və ya ↓ çıxır və hal həmin qütbə sıçrayır. İndi zamanı geri çevirsəniz, vektor yalnız ölçmə anına qədər qayıdır — ölçmədən əvvəlki hal bərpa olunmur.",
+      "Sferanı sürüşdürüb çevirə bilərsiniz.",
+    ],
+    legend: [
+      ["l", "hal vektoru ψ, onun yolu və P(↑) = |α|² qrafiki"],
+      ["b", "ölçmə nəticələri"],
+      ["d", "fırlanma oxu"],
+    ],
+    result: "Ölçmələr arasında hal tam müəyyəndir: |α|² + |β|² həmişə 1 qalır, zaman geri çevriləndə ψ başlanğıca qayıdır, «H ∝ σz»-də isə P(↑) heç dəyişmir. Ölçmə bu mənzərəni pozur: nəticə yalnız |α|² ehtimalı ilə verilir və bu addımı geri çevirmək olmur. Determinizm halın təkamülünə aiddir, ölçmə nəticəsinə yox.",
   });
   const cvS = h("canvas", { style: "height:300px;cursor:grab", role: "img", "aria-label": "Blox sferası; çevirmək üçün sürüşdürün" });
   const cvP = h("canvas", { style: "height:300px", role: "img", "aria-label": "P(↑) zamanla və ölçmə nəticələri" });
@@ -39,7 +51,7 @@ export default function mount(el, opts = {}) {
   const playB = button(play ? "Dayan" : "Başlat", () => { play = !play; playB.textContent = play ? "Dayan" : "Başlat"; life.kick(); });
   const revB = button("Zamanı geri çevir", () => { dir = -dir; revB.setAttribute("aria-pressed", String(dir < 0)); if (!play) playB.click(); }, false);
   ui.controls.append(sTh.el, axS.el, playB, revB, button("Ölç (z)", measure), button("Yenidən", () => { rnd = mulberry32((Math.random() * 1e9) | 0); reset(); }));
-  const R = { t: stat("ωt"), p: stat("|α|² = P(↑)", "l"), n: stat("|α|² + |β|²", "l"), back: stat("ψ(t₀)-dan fərq", "l"), m: stat("Ölçmə: ↑ / ↓", "b") };
+  const R = { t: stat("ωt", "", "fırlanma bucağı"), p: stat("|α|² = P(↑)", "l", "↑ nəticəsinin ehtimalı"), n: stat("|α|² + |β|²", "l", "həmişə 1"), back: stat("ψ(t₀)-dan fərq", "l", "geri qayıdanda başlanğıcdan fərq"), m: stat("Ölçmə: ↑ / ↓", "b") };
   ui.readout.append(R.t.el, R.p.el, R.n.el, R.back.el, R.m.el);
 
   function reset() {

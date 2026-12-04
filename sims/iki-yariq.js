@@ -21,7 +21,17 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Tək elektron interferensiyası",
     tag: "Alət 3.8",
-    caption: "Elektronlar bir-bir gəlir və hər biri ekranda tək nöqtə qoyur: harada düşəcəyini heç nə demir. Minlərlə nöqtə isə dalğa funksiyasının dəqiq proqnozunu — zolaqları — yaradır. Hansı yarıqdan keçdiyini ölçən detektor qoşulanda zolaqlar yox olur.",
+    question: "İki yarıq təcrübəsi tək elektronla (3.8): elektronlar bir-bir göndərilir və hər biri ekranda bir nöqtə qoyur. Tək elektronun harada düşəcəyini heç nə demir, amma minlərlə nöqtə dalğa funksiyasının dəqiq proqnozunu — interferensiya zolaqlarını — yaradır.",
+    steps: [
+      "«Başlat» (və ya «+1000») düyməsini basın: nöqtələr əvvəlcə təsadüfi səpələnir, sonra zolaqlara düzülür.",
+      "«Hansı yol detektoru» düyməsini basın: hər elektronun hansı yarıqdan keçdiyi ölçülür və zolaqlar yox olur.",
+      "«Yarıqlar arası d» və «Yarıq eni a» sürgüləri zolaqların sıxlığını və zərfini dəyişir; «Xətt» və «Nöqtələr» iki qatı ayrıca göstərib-gizlədir.",
+    ],
+    legend: [
+      ["l", "|ψ(x)|²: dalğa funksiyasının proqnozu"],
+      ["b", "ayrı-ayrı elektronların düşdüyü yerlər; detektor"],
+    ],
+    result: "Fərdi hadisə səviyyəsində təsadüf, kollektiv səviyyədə dəqiq statistik qanunauyğunluq: hər elektron təsadüfi yerə düşür, paylanma isə dalğa funksiyası ilə tam müəyyəndir (kontrast 1). Hansı yol məlumatı alınan kimi kontrast 0-a düşür. Təcrübə interpretasiyaya açıqdır: Bom nəzəriyyəsində hər elektronun yeri onun bilinməyən başlanğıc mövqeyi ilə müəyyəndir (3.8).",
   });
   const cv = h("canvas", { style: "height:340px", role: "img", "aria-label": "İki yarıq: ekranda toplanan elektronlar və |ψ|² əyrisi" });
   ui.body.append(cv);
@@ -33,7 +43,7 @@ export default function mount(el, opts = {}) {
   const lB = button("Xətt", () => { S.showL = !S.showL; lB.setAttribute("aria-pressed", String(S.showL)); draw(); }, true);
   const bB = button("Nöqtələr", () => { S.showB = !S.showB; bB.setAttribute("aria-pressed", String(S.showB)); draw(); }, true);
   ui.controls.append(sd.el, sa.el, playB, detB, lB, bB, button("+1000", () => { add(1000); draw(); }), button("Sıfırla", clear));
-  const r = { n: stat("Elektron sayı", "b"), s: stat("Zolaq arası (λL/d)", "l"), c: stat("Zolaq kontrastı", "l") };
+  const r = { n: stat("Elektron sayı", "b"), s: stat("Zolaq arası (λL/d)", "l", "d böyüdükcə zolaqlar sıxlaşır"), c: stat("Zolaq kontrastı", "l", "1 = aydın zolaqlar, 0 = zolaq yoxdur") };
   ui.readout.append(r.n.el, r.s.el, r.c.el);
 
   function add(k) {

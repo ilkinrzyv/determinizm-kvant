@@ -16,7 +16,18 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Everett: bütün budaqlar, bir “mən”",
     tag: "Alət 6.3",
-    caption: "Hər ölçmədə dünya iki budağa ayrılır; universal dalğa funksiyası bütün ağacı deterministik müəyyən edir (xətlərin qalınlığı Born çəkisidir). “Mənim budağım” düyməsi isə müşahidəçinin perspektividir: ölçmədən əvvəl hansı budaqda olacağının cavabı yoxdur. Sağda: budaqları sadəcə saysaq ½ çıxır, çəkilərlə saysaq p — “30% ehtimal” nə deməkdir?",
+    question: "Everett interpretasiyası (6.3): yalnız universal dalğa funksiyası mövcuddur və o, həmişə deterministik təkamül edir. Hər ölçmədə dünya budaqlanır və bütün nəticələr baş verir. Alət iki sualı göstərir: “mən” hansı budaqdayam və “30% ehtimal” nə deməkdir?",
+    steps: [
+      "«Ölçmə sayı n» ilə budaqlanma ağacını böyüdün: n ölçmədən sonra 2ⁿ budaq var, xəttin qalınlığı budağın Born çəkisidir (↑ sola, ↓ sağa).",
+      "«P(↑) = p» ilə ↑ nəticəsinin çəkisini dəyişin (mətndəki nümunədə 30%).",
+      "«Mənim budağım» düyməsini bir neçə dəfə basın: müşahidəçinin özünü tapdığı budaq hər dəfə fərqlidir.",
+      "Histoqramı müqayisə edin: budaqları sadəcə saysaq ↑-un orta tezliyi ½ çıxır, Born çəkiləri ilə saysaq p.",
+    ],
+    legend: [
+      ["l", "budaqlar (qalınlıq — Born çəkisi)"],
+      ["b", "“mənim budağım” və onda ↑ tezliyi"],
+    ],
+    result: "Bütün ağac qabaqcadan tam müəyyəndir: Everett nəzəriyyəsi qlobal səviyyədə deterministikdir. Təsadüf yalnız müşahidəçinin perspektivində qalır — ölçmədən əvvəl hansı budaqda olacağımın cavabı yoxdur. Budaqları sadəcə saymaq ½ verir, təcrübə isə p göstərir: bütün nəticələr reallaşırsa, “30% ehtimal” nə deməkdir? Bu, Everettin ehtimal problemidir.",
   });
   const cvT = h("canvas", { style: "height:280px", role: "img", "aria-label": "Budaqlanma ağacı" });
   const cvH = h("canvas", { style: "height:280px", role: "img", "aria-label": "Budaqlarda ↑ tezliyi" });
@@ -24,7 +35,7 @@ export default function mount(el, opts = {}) {
   const sN = slider("Ölçmə sayı n", { min: 1, max: 9, value: n }, (v) => { n = v; path = []; draw(); });
   const sP = slider("P(↑) = p", { min: 0.1, max: 0.9, step: 0.05, value: p, format: (v) => fmt(v) }, (v) => { p = v; path = []; draw(); });
   ui.controls.append(sN.el, sP.el, button("Mənim budağım", () => { path = Array.from({ length: n }, () => rnd() < p); draw(); }));
-  const R = { b: stat("Budaq sayı 2ⁿ"), c: stat("Sayla: orta tezlik"), w: stat("Çəki ilə: orta tezlik", "l"), m: stat("Mənim budağımda ↑", "b") };
+  const R = { b: stat("Budaq sayı 2ⁿ"), c: stat("Sayla: orta tezlik", "", "hər budaq bərabər sayılsa"), w: stat("Çəki ilə: orta tezlik", "l", "Born çəkiləri ilə"), m: stat("Mənim budağımda ↑", "b") };
   ui.readout.append(R.b.el, R.c.el, R.w.el, R.m.el);
 
   function drawTree(t) {

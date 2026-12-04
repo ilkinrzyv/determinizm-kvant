@@ -22,7 +22,19 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Stern–Gerlax təcrübəsi: iki nəticə",
     tag: "Alət 3",
-    caption: "Spinləri z oxuna θ bucağı altında hazırlanmış hissəciklər maqnitdən keçir. Xətlər hər hissəcik üçün mümkün yollardır; nöqtələr ayrı-ayrı hissəciklərin düşdüyü yerdir: həmişə ya ↑, ya ↓, heç vaxt arada. “z → x → z” sxemində ↓ dəstələri bağlanır, son maqnit isə yenə yarı-yarıya bölür.",
+    question: "Stern–Gerlax təcrübəsi 3-cü addımın əsasındakı ən sadə kvant ölçməsidir: maqnitdən keçən hissəciyin spini ya yuxarı (↑), ya aşağı (↓) çıxır, heç vaxt arada deyil. Spinlər z oxuna θ bucağı altında hazırlanır; hansı nəticənin çıxacağını yalnız ehtimal deyir.",
+    steps: [
+      "«SG z» seçin və «Başlat» düyməsini basın: hissəciklər bir-bir maqnitdən keçir və ekranda ya ↑, ya ↓ yerinə düşür.",
+      "«θ» sürgüsünü dəyişin: θ = 0°-də hamısı ↑, 180°-də hamısı ↓, 90°-də yarı-yarıya çıxır. Tez toplamaq üçün «100 hissəcik» düyməsini basın və “Proqnoz” ilə “Tezlik”i müqayisə edin.",
+      "«z → z» seçin: ↑ dəstəsi ikinci z-maqnitindən keçəndə nəticə həmişə yenə ↑ olur.",
+      "«z → x → z» seçin: arada x-maqniti olanda son z-maqniti yenə yarı-yarıya bölür — əvvəlki ↑ nəticəsi “unudulur”.",
+    ],
+    legend: [
+      ["l", "hissəciyin mümkün yolları"],
+      ["b", "ayrı-ayrı hissəciklər və ekrandakı izləri"],
+      ["i", "↓ dəstəsini bağlayan arakəsmə"],
+    ],
+    result: "Tək hissəciyin nəticəsini heç nə demir, amma ↑ tezliyi proqnoza (cos²(θ/2) = |α|²) yaxınlaşır. Nəticə həmişə iki qiymətdən biridir, eyni oxda təkrar ölçmə eyni nəticəni verir, araya başqa oxda ölçmə girəndə isə əvvəlki nəticə itir. 3-cü addımın formalizmi — hal vektoru, Born qaydası, kollaps — məhz bu faktları təsvir edir.",
   });
   const cv = h("canvas", { style: "height:240px", role: "img", "aria-label": "Stern–Gerlax sxemi" });
   ui.body.append(cv);
@@ -30,7 +42,7 @@ export default function mount(el, opts = {}) {
   const playB = button(play ? "Dayan" : "Başlat", () => { play = !play; playB.textContent = play ? "Dayan" : "Başlat"; life.kick(); });
   ui.controls.append(segmented([["z", "SG z"], ["zz", "z → z"], ["zxz", "z → x → z"]], mode, (v) => { mode = v; clear(); }).el, sTh.el, playB,
     button("100 hissəcik", () => { for (let i = 0; i < 100; i++) land(particle(rnd, probs(mode, th))); draw(); }));
-  const R = { p: stat("Proqnoz: son ↑", "l"), f: stat("Tezlik ↑", "b"), n: stat("↑ / ↓ / bağlanan") };
+  const R = { p: stat("Proqnoz: son ↑", "l", "son maqnitdə ↑ ehtimalı"), f: stat("Tezlik ↑", "b", "ölçülən ↑ payı"), n: stat("↑ / ↓ / bağlanan", "", "bağlananlar ekrana çatmır") };
   ui.readout.append(R.p.el, R.f.el, R.n.el);
 
   function clear() { flying = []; hits = []; cnt = { up: 0, down: 0, blocked: 0 }; draw(); }

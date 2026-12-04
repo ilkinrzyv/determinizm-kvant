@@ -29,13 +29,23 @@ export default function mount(el) {
   const ui = frame(el, {
     title: "Lorenz attraktoru: iki yaxın başlanğıc",
     tag: "Alət 2.3",
-    caption: "Lorenzin atmosfer modeli üç sadə deterministik tənlikdir. İki trayektoriya başlanğıcda milyonda bir fərqlənir: bir müddət eyni yolu gedir, sonra ayrılır və attraktorun müxtəlif qanadlarına düşür. Qanun dəqiqdir, proqnoz isə itir. Şəkli sürüşdürüb çevirin.",
+    question: "Lorenzin atmosfer modeli (1963) üç sadə deterministik tənlikdir. Burada iki trayektoriya (A və B) başlanğıcda milyonda bir fərqlənir. Alət 2.3-dəki fikri göstərir: determinizm saxlanılsa da, proqnoz itə bilər.",
+    steps: [
+      "«Başlat» düyməsini basın: A və B iki qanadlı eyni fiqur (attraktor) üzərində dövr edir.",
+      "Əvvəlcə tək xətt görünür, çünki A və B üst-üstədir. Bir müddətdən sonra B ayrılır və başqa qanada keçir; “|Δ| > 1 anı” bunun nə vaxt baş verdiyini qeyd edir.",
+      "Başlanğıc fərqi «10⁻¹⁰»-a endirin: ayrılma gecikir, amma yenə baş verir. Şəkli sürüşdürüb çevirə bilərsiniz.",
+    ],
+    legend: [
+      ["l", "trayektoriya A"],
+      ["g", "trayektoriya B: başlanğıcda A-dan 10⁻⁶ fərqlidir"],
+    ],
+    result: "Başlanğıc fərqi 10 000 dəfə kiçiltmək ayrılmanı cəmi təxminən 10 zaman vahidi gecikdirir: fərq hər vahiddə təxminən 2,5 dəfə (e^0,9) böyüyür. Tənliklərdə heç bir təsadüf yoxdur; proqnozun itməsinin səbəbi başlanğıc vəziyyəti yalnız sonlu dəqiqliklə bilməyimizdir.",
   });
   const cv = h("canvas", { style: "height:340px;cursor:grab", role: "img", "aria-label": "Lorenz attraktoru; çevirmək üçün sürüşdürün" });
   ui.body.append(cv);
   const playB = button(play ? "Dayan" : "Başlat", () => { play = !play; playB.textContent = play ? "Dayan" : "Başlat"; life.kick(); });
   ui.controls.append(playB, segmented([[-6, "Δ₀ = 10⁻⁶"], [-10, "10⁻¹⁰"]], exp, (v) => { exp = v; reset(); }).el, button("Yenidən", () => reset()));
-  const R = { t: stat("Zaman t"), d: stat("Fərq |Δ|", "l"), hz: stat("|Δ| > 1 anı") };
+  const R = { t: stat("Zaman t"), d: stat("Fərq |Δ|", "l", "A ilə B arasındakı məsafə"), hz: stat("|Δ| > 1 anı", "", "proqnozun itdiyi an") };
   ui.readout.append(R.t.el, R.d.el, R.hz.el);
 
   function reset() {

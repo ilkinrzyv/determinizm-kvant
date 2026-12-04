@@ -24,14 +24,25 @@ export default function mount(el) {
   const ui = frame(el, {
     title: "Retrokauzallıq: işıq konusunda zigzaq",
     tag: "Alət 6.7",
-    caption: "Şaquli ox zamandır, üfüqi ox məkandır; xətlər işıq konuslarıdır. A və B ölçmələri arasında işıq siqnalı ola bilməz. Rejimləri müqayisə edin: qeyri-lokal xətt konusdan çıxır, retrokauzal yol isə konus daxilində qalır, amma bir hissəsi zamanda geriyə gedir.",
+    question: "Retrokauzal yanaşmalar (6.7): gələcək ölçmə parametrləri hissəciklərin keçmiş vəziyyətinə təsir edə bilər. Fəza-zaman diaqramında üç izahı müqayisə edin: şaquli ox zaman, üfüqi ox məkandır, 45°-lik xətlər işıq konuslarıdır.",
+    steps: [
+      "«Lokal, yalnız irəli» seçin: təsirlər konus daxilində və yalnız gələcəyə gedir — bu çərçivə Bell bərabərsizliyinə tabedir.",
+      "«Qeyri-lokal (de Broyl–Bom)» seçin: A ilə B arasındakı birbaşa əlaqə konusdan kənara çıxır.",
+      "«Retrokauzal» seçin: yol A-dan mənbəyə geriyə, oradan B-yə gedir; hər hissəsi konus daxilindədir, amma bir hissəsi zamanda geriyədir. «A–B məsafəsi» ölçmələrin aralığını dəyişir.",
+    ],
+    legend: [
+      ["l", "işıq konusları"],
+      ["b", "təsirin yolu (qırıq hissə — zamanda geriyə)"],
+      ["k", "hadisələr: mənbə S, ölçmələr A və B"],
+    ],
+    result: "A ilə B arasında heç bir işıq siqnalı ola bilməz. Bom nəzəriyyəsi korrelyasiyanı konusdan kənar, “ani” əlaqə ilə izah edir; retrokauzal modellər isə konus daxilində qalır, amma təsirin bir hissəsini zamanda geriyə yönəldir. Bu, Bell pozulmasından sonra determinizmi saxlamağın dördüncü yoludur (5.5).",
   });
   const cv = h("canvas", { style: "height:300px", role: "img", "aria-label": "Məkan–zaman diaqramı" });
   const card = h("div", { class: "card note", "aria-live": "polite" });
   ui.body.append(cv, card);
   ui.controls.append(segmented(Object.entries(MODES).map(([k, v]) => [k, v[0]]), mode, (v) => { mode = v; draw(); }).el,
     slider("A–B məsafəsi", { min: 0.5, max: 1.6, step: 0.05, value: d, format: (v) => v.toFixed(2).replace(".", ",") }, (v) => { d = v; draw(); }).el);
-  const R = { ab: stat("A–B intervalı"), path: stat("Əlaqə yolu", "l") };
+  const R = { ab: stat("A–B intervalı", "", "fəzavari: arada işıq siqnalı ola bilməz"), path: stat("Əlaqə yolu", "l") };
   ui.readout.append(R.ab.el, R.path.el);
 
   function draw() {

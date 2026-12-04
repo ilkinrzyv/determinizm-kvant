@@ -19,7 +19,16 @@ export default function mount(el) {
   const ui = frame(el, {
     title: "Üç səviyyəli nəticə",
     tag: "Alət 8",
-    caption: "Bir sual deyil, üç qat: üst qat möhkəmdir, orta qat açıqdır, alt qat isə determinizmin qiymət siyahısıdır. Qata toxunun.",
+    question: "8-ci addımın əsas nəticəsi: “kvant fizikası determinizmi təkzib edirmi?” sualının tək cavabı yoxdur, üç səviyyədə üç fərqli cavabı var. Alət onları qat-qat göstərir: üst qat möhkəmdir, orta qat açıqdır, alt qat isə determinizmin qiymət siyahısıdır.",
+    steps: [
+      "Bir qata toxunun: onun mətni 8-ci addımdan açılır, altında isə ona əsas verən bölmələr (bax: …) göstərilir.",
+      "Qatları yuxarıdan aşağı oxuyun: empirik → ontoloji → metafizik.",
+    ],
+    legend: [
+      ["l", "möhkəm nəticə"],
+      ["b", "açıq sual"],
+    ],
+    result: "Empirik səviyyədə cavab möhkəmdir: kvant hadisələri prinsipcə proqnozlaşdırıla bilməz. Ontoloji səviyyədə sual açıqdır: deterministik və indeterministik nəzəriyyələr empirik cəhətdən ekvivalentdir. Metafizik səviyyədə isə determinizm mümkündür, amma qiyməti var: qeyri-lokallıq, çoxlu dünyalar, superdeterminizm və ya retrokauzallıq.",
   });
   ui.body.style.display = "block";
   const stack = h("div", { style: "display:flex;flex-direction:column;gap:.45rem" });

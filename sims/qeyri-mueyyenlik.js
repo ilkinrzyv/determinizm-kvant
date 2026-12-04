@@ -49,7 +49,18 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Dalğa paketi: Δx·Δp ≥ ħ/2",
     tag: "Alət 3.7",
-    caption: "Xətlər |ψ(x)|² və |φ(p)|²-dir; nöqtələr eyni hazırlanmış sistemlərdə ayrı-ayrı ölçmələrin nəticələridir (yarısında mövqe, yarısında impuls). Paketi daraltdıqca impulsun səpələnməsi genişlənir: hasil Qauss paketində ħ/2-yə bərabərdir, başqa formalarda ondan böyükdür — heç vaxt kiçik deyil.",
+    question: "Qeyri-müəyyənlik münasibəti Δx·Δp ≥ ħ/2: dalğa paketi mövqedə nə qədər dar olsa, impulsda bir o qədər geniş olur. 3.7-dəki statistik oxunuş: Δx və Δp eyni cür hazırlanmış çoxlu sistemdə ölçmə nəticələrinin səpələnməsidir.",
+    steps: [
+      "«Paketin eni σ» sürgüsünü dəyişin: mövqe qrafiki daraldıqca impuls qrafiki genişlənir və əksinə.",
+      "Paketin formasını seçin: «Qauss» hasilin ən kiçik qiymətini (ħ/2) verir, «Qauss + faza» və «İki zirvə» daha böyük qiymət verir — heç vaxt kiçik deyil.",
+      "«1000 ölçmə» düyməsini basın: sistemlərin yarısında mövqe, yarısında impuls ölçülür. Nöqtələr ayrı-ayrı nəticələrdir; “Ölçmələrdən” onların səpələnməsinin hasilini verir.",
+    ],
+    legend: [
+      ["l", "|ψ(x)|² və |φ(p)|²: mövqe və impulsun ehtimal paylanması"],
+      ["ld", "səpələnmə: ±Δx və ±Δp"],
+      ["b", "ayrı-ayrı ölçmələrin nəticələri"],
+    ],
+    result: "Qauss paketində Δx·Δp istənilən enlikdə tam ħ/2-yə bərabərdir, başqa formalarda daha böyükdür. Ölçmə nəticələrindən hesablanan hasil də eyni qiyməti verir: münasibət eyni hazırlanmış sistemlər ansamblının statistikasıdır və bu, heç bir interpretasiyadan asılı olmayan riyazi teoremdir (3.7).",
   });
   const cvX = h("canvas", { style: "height:240px", role: "img", "aria-label": "Mövqe paylanması" });
   const cvP = h("canvas", { style: "height:240px", role: "img", "aria-label": "İmpuls paylanması" });
@@ -57,7 +68,7 @@ export default function mount(el, opts = {}) {
   const sS = slider("Paketin eni σ", { min: 0.4, max: 2.5, step: 0.05, value: s, format: (v) => fmt(v) }, (v) => { s = v; recompute(); });
   const shS = segmented([["qauss", "Qauss"], ["cirp", "Qauss + faza"], ["iki", "İki zirvə"]], shape, (v) => { shape = v; recompute(); });
   ui.controls.append(sS.el, shS.el, button("1000 ölçmə", () => add(1000)), button("Sıfırla", () => { rnd = mulberry32((Math.random() * 1e9) | 0); xs = []; ps = []; draw(); }));
-  const R = { dx: stat("Δx", "l"), dp: stat("Δp", "l"), pr: stat("Δx·Δp / ħ", "l"), smp: stat("Ölçmələrdən", "b"), n: stat("Ölçmə sayı") };
+  const R = { dx: stat("Δx", "l", "mövqenin səpələnməsi"), dp: stat("Δp", "l", "impulsun səpələnməsi"), pr: stat("Δx·Δp / ħ", "l", "heç vaxt 0,5-dən kiçik deyil"), smp: stat("Ölçmələrdən", "b", "eyni hasil, ölçmə nəticələrindən"), n: stat("Ölçmə sayı") };
   ui.readout.append(R.dx.el, R.dp.el, R.pr.el, R.smp.el, R.n.el);
 
   function recompute() { const psi = packet(shape, s); rho = density(psi); phi = momentum(psi); xs = []; ps = []; add(2000); }

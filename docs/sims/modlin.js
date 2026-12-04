@@ -28,7 +28,17 @@ export default function mount(el) {
   const ui = frame(el, {
     title: "Modlinin trilemması: hansından imtina edirsiniz?",
     tag: "Alət 4.3 · Şəkil 2",
-    caption: "Üç iddia birlikdə doğru ola bilməz. Bir küncə toxunun: o iddianı rədd edirsiniz, qalan ikisi isə saxlanır. Determinizmin taleyi məhz hansı fərziyyədən imtina edildiyindən asılıdır.",
+    question: "Modlinin trilemması (4.3): üç iddia — A (tamlıq), B (xəttilik), C (müəyyənlik) — birlikdə doğru ola bilməz, ona görə ölçmə probleminin hər həlli onlardan birini rədd edir. Alət hansı imtinanın hansı nəzəriyyəyə apardığını və o nəzəriyyənin deterministik olub-olmadığını göstərir.",
+    steps: [
+      "Üçbucağın bir küncünə toxunun: həmin iddianı rədd edirsiniz, qalan ikisi saxlanılır.",
+      "Kartda nəticə açılır: hansı nəzəriyyə alınır və o, deterministikdirmi.",
+      "«Heç birindən — “ölçmə” ilkin anlayışdır» düyməsi Kopenhagen mövqeyini göstərir; «Sıfırla» seçimi təmizləyir.",
+    ],
+    legend: [
+      ["l", "deterministik nəzəriyyə"],
+      ["b", "indeterministik nəzəriyyə"],
+    ],
+    result: "A-dan imtina de Broyl–Bom nəzəriyyəsinə (deterministik), B-dən imtina GRW və CSL-ə (indeterministik), C-dən imtina Everett interpretasiyasına (qlobal deterministik) aparır: üç çıxışdan ikisi deterministikdir. Determinizmin taleyi məhz hansı fərziyyədən imtina edildiyindən asılıdır.",
   });
   const svg = s("svg", { viewBox: "0 0 600 420", role: "img", "aria-label": "Üç iddianın üçbucağı" });
   const card = h("div", { class: "card note", "aria-live": "polite" });

@@ -15,7 +15,13 @@ export default function mount(el) {
   const ui = frame(el, {
     title: "Müqayisəli cədvəl: süzgəclə",
     tag: "Alət 6.8",
-    caption: "Süzgəcləri birləşdirin: məsələn, “deterministik” və “lokal” seçildikdə yalnız iki interpretasiya qalır və hər biri öz qiymətini ödəyir — Everett tək nəticədən, superdeterminizm ölçmə müstəqilliyindən imtina edir. Kartlardakı mətn 6.8-dəki cədvəldəndir.",
+    question: "6.8-dəki müqayisəli cədvəl süzgəclə: hər interpretasiyanın determinizmə, lokallığa və kollapsa münasibəti. Süzgəcləri birləşdirərək hansı interpretasiyaların hansı xassələri birlikdə saxladığını görmək olar.",
+    steps: [
+      "«Determinizm» sətrində «Bəli» seçin: yalnız fundamental deterministik interpretasiyalar qalır.",
+      "«Lokallıq» sətrində «Lokal» seçin: iki interpretasiya qalır — Everett və superdeterminizm.",
+      "Başqa birləşmələri sınayın; «Hamısı» süzgəci ləğv edir. Kartlardakı mətn 6.8-dəki cədvəldəndir.",
+    ],
+    result: "Həm deterministik, həm lokal olan yalnız iki interpretasiya var və hər biri öz qiymətini ödəyir: Everett tək nəticədən, superdeterminizm ölçmə müstəqilliyindən imtina edir. Bu, Bell teoreminin (5.5) cədvəldəki əksidir.",
   });
   ui.body.style.display = "block";
   const list = h("div", { style: "display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.7rem" });

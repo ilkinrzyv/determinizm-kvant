@@ -25,7 +25,17 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Dekogerensiya: interferensiya mühitə yayılır",
     tag: "Alət 4.4",
-    caption: "Hər toqquşmada mühit “hansı budaq?” barədə bir az məlumat alır və sıxlıq matrisinin diaqonaldan kənar elementləri kiçilir: interferensiya zolaqları itir, cihaz lokal olaraq klassik qarışıq kimi görünür. Diaqonal isə dəyişmir: sistem + mühit hələ də superpozisiyadadır və “hansı nəticə?” sualı açıq qalır.",
+    question: "Dekogerensiya (4.4): cihaz ətraf mühitlə — hava molekulları, fotonlar — toqquşduqca mühit “hansı budaq?” barədə məlumat alır və interferensiya itir. Alət dekogerensiyanın nəyi izah etdiyini (niyə makroskopik superpozisiya görmürük) və nəyi izah etmədiyini (niyə konkret bir nəticə reallaşır) göstərir.",
+    steps: [
+      "«Mühiti aç» düyməsini basın və ya «Toqquşmalar k» sürgüsünü çəkin: interferensiya zolaqları itir, ρ matrisinin diaqonaldan kənar elementləri sıfıra enir.",
+      "Diaqonala baxın: |α|² və |β|² heç dəyişmir. «|α|²» sürgüsü onları, «Hər toqquşma φ» isə bir toqquşmanın nə qədər məlumat apardığını dəyişir.",
+      "«Ölç» düyməsini basın: nəticə yenə |α|² ehtimalı ilə təsadüfi çıxır — dekogerensiya hansı nəticənin çıxacağını seçmir.",
+    ],
+    legend: [
+      ["l", "dalğa funksiyasının proqnozu və koherentlik |ρ₀₁|"],
+      ["b", "ekrandakı ayrı-ayrı zərbələr; ρ-nun diaqonalı (ehtimallar)"],
+    ],
+    result: "Faza əlaqələri mühitə yayılır, interferensiya görünmür və cihaz lokal olaraq klassik ehtimal qarışığı kimi görünür (Tr ρ² azalır). Amma sistem + mühit bütövlükdə hələ də superpozisiyadadır (təmizlik 1): dekogerensiya Şrödinger tənliyinin nəticəsidir, yəni özü deterministikdir və “hansı nəticə?” sualına cavab vermir.",
   });
   const cvF = h("canvas", { style: "height:250px", role: "img", "aria-label": "Ekranda interferensiya zolaqları" });
   const cvM = h("canvas", { style: "height:250px", role: "img", "aria-label": "Sıxlıq matrisi" });
@@ -37,7 +47,7 @@ export default function mount(el, opts = {}) {
   ui.controls.append(sK.el, sP.el, sF.el, playB,
     button("Ölç", () => { out[rnd() < p ? 0 : 1]++; draw(); }),
     button("Yenidən", () => { k = 0; sK.set(0); out = [0, 0]; rnd = mulberry32((Math.random() * 1e9) | 0); newHits(); draw(); }));
-  const R = { o: stat("|ρ₀₁| = görünmə V/2", "l"), pl: stat("Tr ρ² (sistem)", "l"), pg: stat("Sistem + mühit", "l"), m: stat("Ölçmə: 0 / 1", "b") };
+  const R = { o: stat("|ρ₀₁| = görünmə V/2", "l", "interferensiyanın ölçüsü"), pl: stat("Tr ρ² (sistem)", "l", "1 = təmiz hal; azalır = qarışıq"), pg: stat("Sistem + mühit", "l", "bütövün təmizliyi: həmişə 1"), m: stat("Ölçmə: 0 / 1", "b") };
   ui.readout.append(R.o.el, R.pl.el, R.pg.el, R.m.el);
 
   function drawFringes(t, r) {

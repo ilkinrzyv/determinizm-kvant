@@ -30,7 +30,13 @@ export default function mount(el) {
   const ui = frame(el, {
     title: "Mövqe seçici: dissertasiyanın sonluğu",
     tag: "Alət 8",
-    caption: "Dörd sual 8-ci addımdakı meyarlardan götürülüb. Seçim hansı olsa da, mərkəzi tezis — determinizmin qiyməti — dəyişmir; yalnız 8-ci addım və Nəticə həmin mövqeyə uyğun qurulur.",
+    question: "Mövqe seçici (8-ci addım): dissertasiyada iki mövqe müdafiə oluna bilər — A (ehtiyatlı agnostisizm) və B (qiymətləndirici indeterminizm). 8-ci addımdakı dörd meyar sualı hansının sizə uyğun olduğunu müəyyən etməyə kömək edir.",
+    steps: [
+      "Dörd sualın hər birinə A və ya B cavabını seçin (təkrar toxunsanız, seçim ləğv olunur).",
+      "Dörd cavabdan sonra nəticə görünür: çoxluq təşkil edən mövqe, 2:2 bərabərlikdə isə hər iki mövqe açıq qalır. Müqayisə cədvəli iki mövqeni yan-yana göstərir.",
+      "«Sıfırla» cavabları təmizləyir.",
+    ],
+    result: "Seçim hansı olsa da, mərkəzi tezis — determinizmin qiyməti — dəyişmir; yalnız 8-ci addım və Nəticə həmin mövqeyə uyğun qurulur.",
   });
   const qs = h("div", { class: "note" }), side = h("div", {});
   const gauge = document.createElementNS("http://www.w3.org/2000/svg", "svg");

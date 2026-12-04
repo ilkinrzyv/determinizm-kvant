@@ -36,7 +36,18 @@ export default function mount(el) {
   const ui = frame(el, {
     title: "Antik zərurətdən kvant inqilabına",
     tag: "Alət 2",
-    caption: "Xətt üzərindəki hər nöqtə bir mövqe və ya kəşfdir: göy — zərurət və determinizm tərəfi, narıncı — təsadüf və indeterminizm tərəfi. Bir sətrə toxunun: 2-ci addımın mətnindən izahı açılır. İllər yalnız mətndə verildiyi kimidir.",
+    question: "2-ci addımın xülasəsi: zərurət (determinizm) və təsadüf (indeterminizm) ideyalarının antik atomçulardan 1935-ə qədər tarixi. Yalnız mətndə verilən tarixlər göstərilir.",
+    steps: [
+      "Xətt boyunca aşağı enin: dövrlər ardıcıllıqla gəlir — antik dövr, yeni dövr, klassik fizikanın çatları, kvant inqilabı.",
+      "Bir sətrə toxunun: 2-ci addımın mətnindən qısa izah açılır; təkrar toxunsanız, bağlanır.",
+      "«Determinizm» və ya «Təsadüf» ilə yalnız bir tərəfi göstərin; «Hamısı» bütün siyahını qaytarır.",
+    ],
+    legend: [
+      ["ol", "zərurət və determinizm tərəfi"],
+      ["b", "təsadüf və indeterminizm tərəfi"],
+      ["r", "digər mövqelər"],
+    ],
+    result: "Mübahisə antik dövrdə başlayır, Nyuton mexanikası ilə determinizm zirvəyə çatır, amma klassik fizikanın özündə də çatlar tapılır (2.3). 1900–1935-in kvant inqilabı isə sonrakı bütün mübahisənin çərçivəsini müəyyən edir: Born, Eynşteyn və Heyzenberqin üç mövqeyi.",
   });
   ui.body.style.display = "block";
   const list = h("ol", { style: "list-style:none;margin:0;padding:0 0 0 1.4rem;position:relative" });

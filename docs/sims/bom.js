@@ -42,13 +42,24 @@ export default function mount(el, opts = {}) {
   const ui = frame(el, {
     title: "Bom trayektoriyaları: deterministik yollar, tanış zolaqlar",
     tag: "Alət 6.2",
-    caption: "Hər hissəciyin başlanğıc mövqeyi |ψ|²-yə görə təsadüfi seçilir (nöqtələr solda); sonra hərəkət tam deterministikdir — xətlər dalğa funksiyasının idarə tənliyini izləyir. Sağda: minlərlə trayektoriyanın sonu Born qaydasının verdiyi eyni zolaqları yaradır. Trayektoriyalar simmetriya oxunu heç vaxt keçmir.",
+    question: "De Broyl–Bom nəzəriyyəsi (6.2): hissəciklərin həmişə dəqiq mövqeyi var, dalğa funksiyası isə onların hərəkətini idarə edir. İki yarıqdan keçən hissəciklər burada deterministik trayektoriyalarla hərəkət edir — yalnız başlanğıc mövqe bilinmir.",
+    steps: [
+      "Trayektoriyalara baxın: hər xətt bir hissəciyin yoludur. Başlanğıc nöqtələri |ψ|²-yə görə təsadüfi seçilib, sonrası tam müəyyəndir.",
+      "Histoqrama baxın: trayektoriyaların sonu ekranda adi interferensiya zolaqlarını yaradır.",
+      "«Trayektoriya sayı» ilə xətləri artırın, «Yeni başlanğıclar» ilə başqa başlanğıc mövqelər seçin.",
+    ],
+    legend: [
+      ["l", "deterministik trayektoriyalar və |ψ|² proqnozu"],
+      ["b", "başlanğıc mövqelər və ekrana düşən hissəciklər"],
+      ["d", "simmetriya oxu"],
+    ],
+    result: "Hər trayektoriya başlanğıc mövqe ilə tam müəyyəndir, amma başlanğıc mövqelər |ψ|²-yə görə paylandığı üçün ekrandakı statistika Born qaydası ilə eynidir. Bom nəzəriyyəsində təsadüf təbiətdə yox, başlanğıc mövqeni bilməməyimizdədir. Trayektoriyalar simmetriya oxunu keçmir: ekranın yuxarı yarısına düşən hissəcik yuxarı yarıqdan keçib.",
   });
   const cv = h("canvas", { style: "height:380px", role: "img", "aria-label": "İki yarıqdan sonra Bom trayektoriyaları" });
   ui.body.append(cv);
   const sN = slider("Trayektoriya sayı", { min: 10, max: 120, step: 10, value: S.n }, (v) => { S.n = v; compute(); });
   ui.controls.append(sN.el, button("Yeni başlanğıclar", () => { S.seed = (Math.random() * 1e9) | 0; compute(); }));
-  const r = { n: stat("Trayektoriya"), e: stat("Ekrana düşən (histoqram)", "b"), x: stat("Oxu keçən", "l") };
+  const r = { n: stat("Trayektoriya"), e: stat("Ekrana düşən (histoqram)", "b"), x: stat("Oxu keçən", "l", "oxu keçən trayektoriya: həmişə 0") };
   ui.readout.append(r.n.el, r.e.el, r.x.el);
 
   function compute() {

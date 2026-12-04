@@ -29,7 +29,13 @@ export default function mount(el) {
   const ui = frame(el, {
     title: "Bell pozulmasından sonra determinizmi saxlamağın dörd yolu var",
     tag: "Alət 5.5 · Şəkil 3",
-    caption: "Bir fərziyyəyə toxunun: ondan imtina edirsiniz və həmin yolun nəzəriyyəsi açılır. Dördü birlikdə saxlanarsa, model S ≤ 2 həddində qalır, kvant proqnozu isə 2√2 ≈ 2,83-dür. Modeli stoxastik etmək bu həddi dəyişmir.",
+    question: "Bell pozulması “determinizm təkzib olundu” demək deyil (5.5). Teorem dörd fərziyyəni — lokallıq, tək nəticə, ölçmə müstəqilliyi və zamanın istiqaməti — birlikdə qəbul edən modelin S ≤ 2 həddində qaldığını sübut edir. Determinizmi saxlamaq üçün bunlardan birindən imtina etmək lazımdır, hər yolun öz qiyməti var.",
+    steps: [
+      "Dörd fərziyyədən birinə toxunun: ondan imtina edirsiniz və həmin yolun nəzəriyyəsi, determinizmə münasibəti və qiyməti açılır.",
+      "“Modelin S həddi”nə baxın: dördü saxlanılanda 2-dir, birindən imtina edən kimi 2√2 ≈ 2,83-ə qalxır.",
+      "«Stoxastik model» seçin: dörd fərziyyə saxlanılırsa, hədd yenə 2-dir — determinizmdən imtina tək başına heç nə dəyişmir. «Sıfırla» seçimləri təmizləyir.",
+    ],
+    result: "Lokallıqdan imtina de Broyl–Bom nəzəriyyəsinə, tək nəticədən imtina Everettə, ölçmə müstəqilliyindən imtina superdeterminizmə, zamanın istiqamətindən imtina retrokauzal modellərə aparır, və dördü də determinizmi saxlaya bilir. Stoxastik lokal modellər isə bərabərsizliyə yenə tabedir. Bell teoremi determinizmi yox, fərziyyələrin bu birləşməsini təkzib edir.",
   });
   ui.body.style.display = "block";
   const top = h("div", { class: "card", style: "text-align:center;max-width:26rem;margin:0 auto" },
@@ -54,7 +60,7 @@ export default function mount(el) {
   ui.body.append(top, gauge, h("div", { style: "container-type:inline-size;margin-top:1rem" }, grid), note);
   const mode = segmented([[true, "Deterministik model"], [false, "Stoxastik model"]], det, (v) => { det = v; draw(); });
   ui.controls.append(mode.el, button("Sıfırla", () => { dropped.clear(); draw(); }));
-  const r = { k: stat("Saxlanılan fərziyyələr"), s: stat("Modelin S həddi", "l"), q: stat("Kvant proqnozu", "b") };
+  const r = { k: stat("Saxlanılan fərziyyələr"), s: stat("Modelin S həddi", "l", "dörd fərziyyə saxlanılanda: 2"), q: stat("Kvant proqnozu", "b", "eksperimentlərin ölçdüyü") };
   ui.readout.append(r.k.el, r.s.el, r.q.el);
 
   const NS = "http://www.w3.org/2000/svg";
