@@ -17,5 +17,12 @@ paths: ["sims/**"]
   `sims/lib/ui.js` (`frame`, `button`, `segmented`, `slider`, `stat`); also `lib/quad.js` (2×2 maps) and `lib/proj3d.js`
   (3D camera, `stroke3d`, drag to turn); do not re-implement them. No DOM access at
   import time: export the model (pure functions) so `build/test/physics.test.mjs` can import it in Node.
+- `frame()` takes question / steps / legend / result (header of `lib/ui.js`); the last test enforces it. Control names in
+  steps as «Label» + "düyməsini basın", no suffix after », no "sağda/solda".
+- Phones (≤ 640 px, `sim.css` + `frame()`): steps fold, canvases are capped at 46svh (two stacked: 30svh each), the
+  controls dock to the screen bottom (≤ 36% of its height, more than one control, placed after the body). Never set
+  `touch-action:none`: a swipe on a visual must scroll the page; a drag-to-turn canvas uses `pan-y` (`dragView` does
+  it) and changes state only on a sideways drag or a tap. A filter tool with a long body puts its filters above it
+  (`cedvel.js`).
 - Add a test for the section's numbers, register the tool in `sims/index.html` (`SIMS`), mark it ✓ in
   `design/aletler.md`; check it in the gallery (light, dark, 375 px wide: no horizontal scroll).

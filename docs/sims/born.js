@@ -98,8 +98,14 @@ export default function mount(el, opts = {}) {
     const x = e.clientX - b.left - ox, y = oy - (e.clientY - b.top);
     setTheta((Math.atan2(Math.max(0, x), Math.max(0, y)) * 180) / Math.PI);
   };
-  stC.addEventListener("pointerdown", (e) => { stC.setPointerCapture(e.pointerId); drag(e); });
-  stC.addEventListener("pointermove", (e) => { if (e.buttons) drag(e); });
+  // A mouse press sets θ at once. On touch a swipe upward or downward scrolls the page (pan-y), so θ follows only a
+  // sideways drag or a tap, never the start of a scroll.
+  let down = false;
+  stC.style.touchAction = "pan-y pinch-zoom";
+  stC.addEventListener("pointerdown", (e) => { down = true; stC.setPointerCapture(e.pointerId); if (e.pointerType === "mouse") drag(e); });
+  stC.addEventListener("pointermove", (e) => { if (down && e.buttons) drag(e); });
+  stC.addEventListener("pointerup", (e) => { if (down) drag(e); down = false; });
+  stC.addEventListener("pointercancel", () => { down = false; });
   const life = lifecycle(el, draw);
   draw();
   return { destroy: () => life.stop() };

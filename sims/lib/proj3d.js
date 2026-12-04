@@ -27,9 +27,12 @@ export function stroke3d(g, pts, { color, width = 1, back = 0.3, dash = [3, 4] }
 
 export const circle3d = (f, n = 72) => Array.from({ length: n + 1 }, (_, i) => f((2 * Math.PI * i) / n));
 
-// Drag on `cv` turns the camera; calls onchange()
+// Drag on `cv` turns the camera; calls onchange(). On touch screens a swipe that starts upward or downward scrolls the
+// page (pan-y); a sideways start turns the view, and the drag may then go any way.
 export function dragView(cv, cam, onchange) {
   let last = null;
+  cv.style.touchAction = "pan-y pinch-zoom";
+  cv.addEventListener("pointercancel", () => { last = null; });
   cv.addEventListener("pointerdown", (e) => { last = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener("pointermove", (e) => {
     if (!last || !e.buttons) return;

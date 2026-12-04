@@ -4,7 +4,7 @@ figure.sim{margin:2.2rem 0;padding:1.2rem;background:var(--paper-2);border-radiu
 .sim-head b{font:500 1.05rem var(--font-display)}
 .sim-head .mono,.sim .mono{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .sim-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.2rem;align-items:center}
-.sim-body canvas,.sim-body svg{width:100%;display:block;touch-action:none}
+.sim-body canvas,.sim-body svg{width:100%;display:block}
 .sim .controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.9rem}
 .sim .controls:empty,.sim .readout:empty{display:none}
 .sim .controls label{font:500 .72rem var(--font-mono);color:var(--ink-2);letter-spacing:.05em;display:flex;align-items:center;gap:.6rem;flex:1 1 13rem}
@@ -22,7 +22,14 @@ figure.sim{margin:2.2rem 0;padding:1.2rem;background:var(--paper-2);border-radiu
 .sim .guide{margin:0 0 .9rem;display:grid;gap:.7rem 1.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));align-items:start}
 .sim .guide:empty,.sim .legend:empty,.sim .result:empty{display:none}
 .sim .q,.sim .result{margin:0;font-size:.97rem;line-height:1.45;color:var(--ink)}
-.sim .q span,.sim .how>span,.sim .result>span{display:block;font:500 .6rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:.2rem}
+.sim .q span,.sim .how summary,.sim .result>span{display:block;font:500 .6rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:.2rem}
+.sim .how summary{display:flex;align-items:center;gap:.6rem;width:max-content;max-width:100%;cursor:pointer;list-style:none;user-select:none}
+.sim .how summary::-webkit-details-marker{display:none}
+.sim .how summary:focus-visible{outline:2px solid var(--born);outline-offset:2px}
+.sim .how summary::after{content:"+";font-size:.85rem;line-height:1}
+.sim .how[open] summary::after{content:"−"}
+.sim .how summary i{font-style:normal;color:var(--ink-2)}
+.sim .how[open] summary i{display:none}
 .sim .how ol{margin:0;padding:0 0 0 1.25rem;font-size:.92rem;line-height:1.45;color:var(--ink-2)}
 .sim .how li{margin:.25rem 0;padding-left:.2rem}
 .sim .how li::marker{font:500 .72rem var(--font-mono);color:var(--ink-3)}
@@ -76,6 +83,28 @@ figure.sim{margin:2.2rem 0;padding:1.2rem;background:var(--paper-2);border-radiu
 .sim .quad .cell:nth-of-type(3){border-radius:0 0 0 10px} .sim .quad .cell:nth-of-type(4){border-radius:0 0 10px 0}
 .sim .quad .cell{overflow-wrap:break-word}
 @media (max-width:480px){.sim .quad .cell{padding:.5rem}.sim .quad h4{font-size:.86rem}.sim .quad ul{font-size:.8rem}.sim .quad li small{font-size:.72rem}}
+/* phones: the visual and its controls fit one screen. Steps fold (ui.js); canvases shrink to the screen height
+   (two stacked canvases share it); the controls dock to the screen's bottom edge (.dock, set by ui.js);
+   readouts take three to a row. Swipes on a visual scroll the page; only drag-to-turn canvases take sideways drags. */
+@media (max-width:640px){
+  figure.sim{padding:1rem .85rem}
+  .sim-head{margin-bottom:.6rem}
+  .sim .guide{gap:.55rem;margin-bottom:.7rem}
+  .sim .how summary{border:1px solid var(--rule);border-radius:999px;padding:.55rem .85rem;margin:0;background:var(--paper)}
+  .sim .how[open] ol{margin-top:.5rem}
+  .sim .legend{font-size:.8rem;gap:.2rem 1rem;margin-bottom:.7rem}
+  .sim-body{gap:.9rem}
+  .sim-body canvas{max-height:46vh;max-height:46svh}
+  .sim-body:has(> canvas ~ canvas) > canvas{max-height:30vh;max-height:30svh}
+  .sim .controls{margin:.7rem -.85rem 0;padding:.5rem .85rem;gap:.4rem;border-top:1px solid transparent}
+  .sim .controls.dock{position:sticky;bottom:0;z-index:2;background:var(--paper-2);border-top-color:var(--rule);
+    box-shadow:0 -12px 20px -16px rgba(0,0,0,.5)}
+  .sim .controls label{flex-basis:100%}
+  .sim .readout{grid-template-columns:repeat(auto-fit,minmax(5.6rem,1fr));gap:.5rem .7rem;margin-top:.5rem}
+  .sim .readout output{font-size:1rem}
+  .sim .readout small{font-size:.7rem}
+  .sim .result{margin-top:.7rem}
+}
 /* dord-yol: four paths → 1, 2 or 4 columns by the tool's own width */
 .sim .paths{display:grid;gap:.8rem;grid-template-columns:1fr}
 @container (min-width:20rem){.sim .paths{grid-template-columns:1fr 1fr}}

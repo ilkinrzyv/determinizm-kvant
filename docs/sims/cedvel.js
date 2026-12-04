@@ -31,6 +31,9 @@ export default function mount(el) {
     row("Determinizm", segmented([["all", "Hamısı"], ["beli", "Bəli"], ["yox", "Yox"], ["diger", "Digər"]], f.det, (v) => { f.det = v; draw(); })),
     row("Lokallıq", segmented([["all", "Hamısı"], ["lokal", "Lokal"], ["qeyri", "Qeyri-lokal"], ["diger", "Digər"]], f.loc, (v) => { f.loc = v; draw(); })),
     row("Kollaps", segmented([["all", "Hamısı"], ["var", "Var (hər hansı formada)"], ["yox", "Yoxdur"]], f.col, (v) => { f.col = v; draw(); })));
+  // Filters and count above the cards: on a phone the cards are a few screens long
+  ui.body.before(ui.controls, ui.readout);
+  ui.readout.style.marginBottom = ".9rem";
   const R = { n: stat("Uyğun gələn") };
   ui.readout.append(R.n.el);
 

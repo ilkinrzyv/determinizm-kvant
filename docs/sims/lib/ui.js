@@ -7,18 +7,30 @@
 //   result    what to notice and what it shows for the text's claim
 import { h } from "./core.js";
 
+// Phones (sims/sim.css uses the same width): the steps start folded, and the controls dock to the bottom of the
+// screen while the tool is in view, unless they are a single button, would cover over a third of the screen, or the
+// tool moved them above its visual.
 const rich = (s) => String(s).split(/«([^»]+)»/).map((p, i) => (i % 2 ? h("span", { class: "ctl" }, p) : p));
+const NARROW = "(max-width: 640px)";
 
 export function frame(el, { title, tag, question, steps = [], legend = [], result, caption, wide = true }) {
   el.classList.add("sim");
   if (wide) el.classList.add("wide");
+  const narrow = matchMedia(NARROW);
   const body = h("div", { class: "sim-body" });
   const controls = h("div", { class: "controls" });
   const readout = h("div", { class: "readout" });
   const cap = h("figcaption", {}, caption || "");
+  const how = steps.length ? h("details", { class: "how", open: !narrow.matches },
+    h("summary", {}, "Necə işlədilir", h("i", {}, steps.length + " addım")),
+    h("ol", {}, steps.map((s) => h("li", {}, rich(s))))) : null;
   const guide = h("div", { class: "guide" },
-    question ? h("p", { class: "q" }, h("span", {}, "Nəyi izah edir"), question) : null,
-    steps.length ? h("div", { class: "how" }, h("span", {}, "Necə işlədilir"), h("ol", {}, steps.map((s) => h("li", {}, rich(s))))) : null);
+    question ? h("p", { class: "q" }, h("span", {}, "Nəyi izah edir"), question) : null, how);
+  const dock = () => controls.classList.toggle("dock", narrow.matches && controls.querySelectorAll("button,input").length > 1
+    && controls.offsetHeight > 0 && controls.offsetHeight < innerHeight * 0.36
+    && !!(body.compareDocumentPosition(controls) & Node.DOCUMENT_POSITION_FOLLOWING));
+  new ResizeObserver(dock).observe(controls);
+  narrow.addEventListener("change", dock);
   const leg = h("ul", { class: "legend", "aria-label": "İşarələr" }, legend.map(([tone, text]) => h("li", { class: tone }, rich(text))));
   const res = h("p", { class: "result" }, result ? [h("span", {}, "Nəticə"), rich(result)] : null);
   el.replaceChildren(
