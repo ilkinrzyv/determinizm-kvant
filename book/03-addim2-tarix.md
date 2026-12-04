@@ -32,6 +32,9 @@ $$\frac{d^{2}r}{dt^{2}} = \sqrt{r},\quad\quad r(t) = \left\{ \begin{matrix}
 
 Burada T ixtiyaridir; r(t) = 0 da həll olduğu üçün eyni başlanğıc şərtdən sonsuz sayıda gələcək çıxır. Səbəb budur ki, tənliyin sağ tərəfi r = 0 nöqtəsində Lipşits şərtini ödəmir və həllin yeganəlik teoremi işləmir.
 
+```sim norton
+```
+
 **Toqquşmasız sinqulyarlıqlar.** Erman (1986) sonsuzluqdan heç bir səbəb olmadan peyda olan cisimləri "kosmik işğalçılar" adlandırmışdı. Zhihong Xia (1992) belə ssenarinin Nyuton qravitasiyasında riyazi cəhətdən mümkün olduğunu sübut etdi: beş cisimdən biri sonlu zamanda sonsuz uzaqlığa qaça bilər, zaman geriyə çevrildikdə isə sonsuzluqdan "səbəbsiz" gəlir.
 
 **Deterministik xaos.** Anri Puankare (Henri Poincaré) 1890-cı ildə üç cisim problemində, Lorenz isə 1963-cü ildə atmosfer modelində göstərdi ki, determinizm saxlanılsa da, proqnoz itə bilər.

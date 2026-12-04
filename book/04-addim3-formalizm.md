@@ -26,6 +26,9 @@ Bu tənliyin üç xassəsi determinizm üçün həlledicidir:
 - **Dönəndir:** zamanı geri çevirmək mümkündür; keçmiş hal da birmənalı bərpa olunur.
 - **Xəttidir:** superpozisiyanın təkamülü təkamüllərin superpozisiyasıdır. Bu xassə 4-cü addımdakı ölçmə probleminin mənbəyidir.
 
+```sim blox
+```
+
 Dalğa funksiyası səviyyəsində kvant mexanikası Laplas üçün ideal mənzərədir. Erman (2007) qeyd edir ki, bu səviyyədə kvant mexanikası bəzi baxımlardan klassik mexanikadan daha "səliqəli" deterministikdir: Nortonun günbəzinə bənzər yeganəlik pozuntuları burada standart şəraitdə yaranmır.
 
 ## Addım 3.4. Ölçmə və Born qaydası: ehtimal
@@ -70,6 +73,9 @@ Bu münasibətin üç oxunuşu mövcuddur:
 1.  **Pozuntu oxunuşu** (Heyzenberqin 1927-ci il "mikroskop" arqumenti): ölçmə sistemi pozur, ona görə də mövqe və impulsu eyni vaxtda dəqiq ölçmək olmur. Bu, epistemik oxunuşdur və müasir fizikada natamam sayılır.
 2.  **Statistik oxunuş:** eyni hazırlanmış sistemlər ansamblında mövqe və impulsun səpələnmələri birlikdə ixtiyari kiçik ola bilməz. Bu, riyazi teoremdir və heç bir interpretasiyadan asılı deyil.
 3.  **Ontoloji oxunuş** (Kopenhagen): hissəciyin eyni anda dəqiq mövqeyi və impulsu sadəcə mövcud deyil.
+
+```sim qeyri-mueyyenlik
+```
 
 Vacib nəticə: qeyri-müəyyənlik prinsipi özlüyündə determinizmi təkzib etmir. De Broyl–Bom nəzəriyyəsində hissəciklərin hər an dəqiq trayektoriyası var, lakin həmin nəzəriyyə qeyri-müəyyənlik münasibətlərini tam ödəyir (bax: 6.2). Heyzenberqin 1927-ci ildə səbəbiyyətin qəti olaraq etibarsız olduğu barədə nəticəsi epistemik fərziyyədən ontoloji nəticəyə keçid idi və bu keçid məntiqi cəhətdən zəruri deyil.
 

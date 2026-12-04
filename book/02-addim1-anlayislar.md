@@ -53,6 +53,9 @@ Birinci istiqamət: deterministik, lakin proqnozlaşdırıla bilməyən sisteml�
 
 İkinci istiqamət: indeterministik, lakin statistik baxımdan dəqiq proqnozlaşdırılan sistemlər də mövcuddur. Tək radioaktiv atomun nə vaxt parçalanacağını heç bir nəzəriyyə demir, amma milyardlarla atomdan ibarət nümunənin yarımparçalanma dövrü yüksək dəqiqliklə proqnozlaşdırılır.
 
+```sim parcalanma
+```
+
 | Sistem | Qanunların xarakteri | Proqnoz | Proqnozlaşdırılmazlığın mənbəyi |
 |-----------------|----------------|----------------|-----------------------|
 | Planetlərin hərəkəti (qısa müddətdə) | Deterministik | Mümkündür | — |

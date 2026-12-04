@@ -14,6 +14,10 @@ import * as movqe from "../../sims/movqe.js";
 import * as matris from "../../sims/matris-2x2.js";
 import * as dord from "../../sims/dord-yol.js";
 import * as xerite from "../../sims/xerite.js";
+import * as decay from "../../sims/parcalanma.js";
+import * as norton from "../../sims/norton.js";
+import * as blox from "../../sims/blox.js";
+import * as hup from "../../sims/qeyri-mueyyenlik.js";
 
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`);
 
@@ -132,4 +136,56 @@ test("6.8 map: positions follow the table's determinism and locality columns (fi
     "Kopenhagen": -1, "QBism": -1, "Retrokauzal": -1 });
   for (const r of xerite.ROWS.filter((r) => xerite.place(r) === 0)) assert.match(r[1], /Tək nəticə|Ölçmə müstəqilliyi/);
   for (const r of xerite.ROWS) assert.ok(xerite.FIG[r[0]], r[0]);
+});
+
+test("1.4 decay: one atom is chance, the sample's half-life is precise", () => {
+  near(decay.survive(1), 0.5, 1e-12, "2^(−t/T) at T");
+  const rnd = mulberry32(4), one = decay.sample(rnd, 40000);
+  const mean = one.reduce((a, v) => a + v, 0) / one.length;
+  near(mean, 1 / Math.LN2, 0.03, "single-atom mean lifetime T/ln 2");
+  near(decay.halfLife(decay.sample(mulberry32(5), 100000)), 1, 0.015, "median of 10⁵ atoms");
+  const est = Array.from({ length: 300 }, (_, i) => decay.halfLife(decay.sample(mulberry32(100 + i), 1000)));
+  const m = est.reduce((a, v) => a + v, 0) / est.length, sd = Math.sqrt(est.reduce((a, v) => a + (v - m) ** 2, 0) / est.length);
+  near(sd, decay.halfLifeSigma(1000), 0.2 * decay.halfLifeSigma(1000), "σ of the half-life ~ 1/(ln 2·√N)");
+});
+
+test("2.3 Norton's dome: r = (t−T)⁴/144 and r = 0 both solve r″ = √r from the same start", () => {
+  for (const T of [0, 1.5, 3]) for (const t of [T + 0.5, T + 2, T + 3]) {
+    const e = 1e-3, num = (norton.r(t + e, T) - 2 * norton.r(t, T) + norton.r(t - e, T)) / (e * e);
+    near(num, Math.sqrt(norton.r(t, T)), 1e-5, `r″ at T=${T}, t=${t}`);
+    near(norton.rdd(t, T), Math.sqrt(norton.r(t, T)), 1e-12, "closed form");
+  }
+  assert.equal(norton.r(1, 2), 0); assert.ok(norton.r(4, 1) > 0); // same r(0)=0, v(0)=0, different futures
+  near(norton.r(norton.EDGE, 0), 1, 1e-12, "rim at r = 1");
+  const [, drop] = norton.dome(0.25), e = 1e-6, slope = (norton.dome(0.25 + e)[1] - drop) / e;
+  near(slope, Math.sqrt(0.25), 1e-5, "sin θ = √s, so the pull along the surface is √r");
+  assert.ok(Math.sqrt(1e-12) / 1e-12 > 1e5, "√r is not Lipschitz at 0");
+});
+
+test("3.3 Bloch: unitary, reversible, σz keeps |α|², σx flips ↑ → ↓ at ωt = π; z-measurement → |α|²", () => {
+  const p0 = blox.fromAngles(Math.PI / 3);
+  let p = p0;
+  for (let i = 0; i < 5000; i++) p = blox.evolve(p, blox.AXES.x, 0.01);
+  near(blox.norm2(p), 1, 1e-12, "norm");
+  for (let i = 0; i < 5000; i++) p = blox.evolve(p, blox.AXES.x, -0.01);
+  assert.ok(blox.dist(p, p0) < 1e-12, "back to ψ(0): " + blox.dist(p, p0));
+  near(blox.pUp(blox.evolve(p0, blox.AXES.z, 2.7)), blox.pUp(p0), 1e-12, "σz precession keeps P(↑)");
+  near(blox.pUp(blox.evolve([1, 0, 0, 0], blox.AXES.x, Math.PI)), 0, 1e-12, "σx: ↑ → ↓");
+  near(blox.pUp(p0), 0.75, 1e-12, "θ = 60°: |α|² = cos² 30°");
+  near(blox.bloch(p0)[2], 0.5, 1e-12, "Bloch z = |α|² − |β|²");
+  const rnd = mulberry32(2); let up = 0; for (let i = 0; i < 100000; i++) if (rnd() < blox.pUp(p0)) up++;
+  near(up / 100000, 0.75, 0.01, "Born frequency");
+});
+
+test("3.7 uncertainty: Gaussian Δx·Δp = ħ/2 for every width, other shapes more; samples agree", () => {
+  for (const s of [0.5, 1, 2]) {
+    const psi = hup.packet("qauss", s), dx = hup.spread(hup.X, hup.density(psi)), dp = hup.spread(hup.PG, hup.momentum(psi));
+    near(dx, s, 0.01 * s, "Δx = σ"); near(dp, 1 / (2 * s), 0.01 / s, "Δp = 1/(2σ)"); near(dx * dp, 0.5, 0.005, "minimum");
+  }
+  for (const sh of ["cirp", "iki"]) {
+    const psi = hup.packet(sh, 1); assert.ok(hup.spread(hup.X, hup.density(psi)) * hup.spread(hup.PG, hup.momentum(psi)) > 0.6, sh);
+  }
+  const psi = hup.packet("qauss", 1), rnd = mulberry32(6);
+  const xs = hup.draws(rnd, hup.X, hup.density(psi), 20000), ps = hup.draws(rnd, hup.PG, hup.momentum(psi), 20000);
+  near(hup.sd(xs) * hup.sd(ps), 0.5, 0.02, "sampled product");
 });
