@@ -30,6 +30,10 @@ import * as ikili from "../../sims/ikili.js";
 import * as olcme from "../../sims/olcme.js";
 import * as pisik from "../../sims/pisik.js";
 import * as epr from "../../sims/epr.js";
+import * as eks from "../../sims/eksperimentler.js";
+import * as eve from "../../sims/everett.js";
+import * as grw from "../../sims/grw.js";
+import * as retro from "../../sims/retro.js";
 
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`);
 
@@ -301,4 +305,38 @@ test("5.1 EPR: x_B = x_A and p_B = −p_A exactly, Alice's own outcome spread", 
   assert.ok(ps.every((c) => c.xA === c.xB && c.pA === -c.pB));
   const m = ps.reduce((s, c) => s + c.xA, 0) / ps.length, v = ps.reduce((s, c) => s + (c.xA - m) ** 2, 0) / ps.length;
   near(v, 1, 0.05, "x_A spread");
+});
+
+test("5.4 experiments: in time order; loopholes partly closed 1982, both closed 2015", () => {
+  const ys = eks.ROWS.map((r) => r[0]); assert.deepEqual(ys, [...ys].sort((a, b) => a - b));
+  assert.deepEqual(eks.status(0), { lok: 0, ask: 0 });
+  assert.deepEqual(eks.status(1), { lok: 1, ask: 0 });
+  assert.deepEqual(eks.status(3), { lok: 2, ask: 2 });
+  assert.match(eks.ROWS.at(-1)[3], /Nobel/);
+});
+
+test("6.3 Everett: weights sum to 1; Born-weighted frequency p, branch counting ½", () => {
+  for (const n of [1, 5, 9]) {
+    const W = eve.weights(n, 0.3);
+    near(W.reduce((a, b) => a + b, 0), 1, 1e-12, "Σ weights");
+    near(eve.meanFreq(W, n), 0.3, 1e-12, "weighted mean");
+    near(eve.meanFreq(eve.counts(n), n), 0.5, 1e-12, "counting branches");
+  }
+  assert.equal(eve.binom(9).reduce((a, b) => a + b, 0), 512);
+});
+
+test("6.4 GRW: 10¹⁶ s for one particle (~3·10⁸ years), 10⁻⁷ s for 10²³", () => {
+  near(grw.tau(1) / grw.YEAR / 1e8, 3.17, 0.01, "hundreds of millions of years");
+  near(grw.tau(1e23), 1e-7, 1e-15, "macroscopic device");
+  const rnd = mulberry32(4); let s = 0; for (let i = 0; i < 100000; i++) s += grw.wait(rnd, 1e23);
+  near(s / 100000 / 1e-7, 1, 0.02, "sampled mean");
+});
+
+test("6.7 retrocausality: A–B spacelike; the zigzag stays within light cones", () => {
+  for (const d of [0.5, 1, 1.6]) {
+    const E = retro.events(d);
+    assert.equal(retro.kind(E.A, E.B), "spacelike");
+    assert.ok(retro.links("retro", E).every(([a, b]) => retro.kind(a, b) === "timelike"));
+    assert.ok(retro.links("nonlok", E).every(([a, b]) => retro.kind(a, b) === "spacelike"));
+  }
 });

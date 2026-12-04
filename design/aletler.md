@@ -31,13 +31,13 @@ Texnika: Canvas 2D, SVG, KaTeX. Xarici qrafik kitabxanası yoxdur; 3D (Blox sfer
 | 22 | 5.1 | EPR ssenarisi | `epr` | ✓ |
 | 23 | 5.3 ★★ | CHSH oyunu: lokal strategiya ≤ 2, kvant 2√2 (+ siqnalsızlıq, superdeterminizm rejimləri) | `chsh` | ✓ |
 | 24 | 5.3 | E(θ) = −cos θ və lokal model | `korrelyasiya` | ✓ |
-| 25 | 5.4 | Eksperimentlər 1972–2022 və boşluqlar | `eksperimentler` | |
+| 25 | 5.4 | Eksperimentlər 1972–2022 və boşluqlar | `eksperimentler` | ✓ |
 | 26 | 5.5 ◆ | Bell pozulmasından sonra dörd yol | `dord-yol` | ✓ |
 | 27 | 5.6 ★ | Peres–Mermin kvadratı (KS-in sadə forması) | `peres-mermin` | ✓ |
 | 29 | 6.2 ★ | Bom trayektoriyaları iki yarıqda | `bom` | ✓ |
-| 30 | 6.3 | Everett budaqlanması | `everett` | |
-| 31 | 6.4 | GRW: 1 vs 10²³ hissəcik | `grw` | |
-| 33 | 6.7 | Retrokauzallıq: işıq konusu | `retro` | |
+| 30 | 6.3 | Everett budaqlanması | `everett` | ✓ |
+| 31 | 6.4 | GRW: 1 vs 10²³ hissəcik | `grw` | ✓ |
+| 33 | 6.7 | Retrokauzallıq: işıq konusu | `retro` | ✓ |
 | 34 | 6.8 | Müqayisəli cədvəl, süzgəc | `cedvel` | |
 | 35 | 6.8 ◆ | İnterpretasiyalar xəritəsi (determinizm × lokallıq) | `xerite` | ✓ |
 | 36 | 6.9 | Empirik ekvivalentlik: eyni histoqram, üç izah | `ekvivalentlik` | |

@@ -81,6 +81,9 @@ Bell bərabərsizliyinin pozulması yarım əsrlik eksperimental proqram ərzind
 
 "Boşluqlar" (ing. *loopholes*) eksperimentin nəticəsini yenə də lokal modellə izah etməyə imkan verən texniki çatışmazlıqlardır. Məsələn, detektorlar fotonların bir hissəsini qeydə almaya bilər (aşkarlama boşluğu) və ya bir tərəfin parametr seçimi nəticə qeydə alınana qədər digər tərəfə işıq sürətilə çatmaq imkanı tapa bilər (lokallıq boşluğu).
 
+```sim eksperimentler
+```
+
 ## 5.5. Bell teoremi nəyi sübut edir və nəyi etmir
 
 Bu, məqalənin ən vacib məqamlarından biridir: Bell bərabərsizliyinin pozulması "determinizm təkzib olundu" demək deyil.

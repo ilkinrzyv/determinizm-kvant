@@ -37,6 +37,9 @@ $$\frac{d\mathbf{Q}_{k}}{dt}\; = \; \frac{\hslash}{m_{k}}\, Im\left( \frac{\nabl
 - **Qiymət:** ontoloji "israf" ittihamı (Okkam ülgücü), şəxsiyyətin eyniliyi problemi və ehtimal problemi.
 - **Status:** Nature sorğusunda 15%.
 
+```sim everett
+```
+
 ## 6.4. Obyektiv (spontan) kollaps nəzəriyyələri: GRW, CSL, Diosi–Penrouz
 
 - **Tarix:** Ciankarlo Girardi, Alberto Rimini və Tullio Veber (GRW, 1986); Filip Pərl (Philip Pearle, 1989) — davamlı spontan lokalizasiya (CSL); Layoş Diosi (Lajos Diósi, 1987, 1989) və Rocer Penrouz (Roger Penrose, 1996) — qravitasiya ilə bağlı kollaps.
@@ -46,6 +49,9 @@ $$\frac{d\mathbf{Q}_{k}}{dt}\; = \; \frac{\hslash}{m_{k}}\, Im\left( \frac{\nabl
 - **Üstünlük:** standart kvant mexanikasından fərqli proqnozlar verdiyi üçün eksperimentlə yoxlanıla bilər. Məsələn, Qran-Sasso yeraltı laboratoriyasında aparılan təcrübə Diosi–Penrouz modelinin ən sadə, "parametrsiz" versiyasını istisna etdi ([Donadi və b. 2021](https://www.nature.com/articles/s41567-020-1008-4)).
 - **Qiymət:** yeni təbiət sabitləri (ad hoc görünə bilər), kiçik enerji artımı, relyativistik versiyaların qurulması çətinliyi (Tumulka 2006 qismən uğur əldə etmişdir).
 - **Status:** Nature sorğusunda təxminən 4%.
+
+```sim grw
+```
 
 ## 6.5. Müşahidəçi-mərkəzli yanaşmalar: QBism və relyasion kvant mexanikası
 
@@ -68,6 +74,9 @@ $$\frac{d\mathbf{Q}_{k}}{dt}\; = \; \frac{\hslash}{m_{k}}\, Im\left( \frac{\nabl
 - **İdeya:** gələcək ölçmə parametrləri hissəciklərin keçmiş vəziyyətinə təsir edir. Bu halda Bell korrelyasiyaları işıq konusları daxilində, lakin zamanda geriyə yönəlmiş təsirlə izah oluna bilər.
 - **Determinizm:** müxtəlif versiyalar mövcuddur. Determinizm anlayışının özü burada yenidən düşünülməlidir: keçmiş gələcəyi, gələcək də keçmişi qismən məhdudlaşdırır.
 - **Qiymət:** gündəlik zaman istiqaməti intuisiyasına ziddir və hələlik tam işlənmiş nəzəriyyə yoxdur.
+
+```sim retro
+```
 
 ## 6.8. Müqayisəli cədvəl
 
