@@ -2,6 +2,8 @@
 
 ★ əsas (ilk növbə) · ◆ docx-dəki statik şəklin interaktiv əvəzi · `sims/<ad>.js` fayl adı · ✓ hazır
 
+Sadələşdirmə təklifi (saxla / sadələşdir / qalereya, müəllifin qərarını gözləyir): [`sadelesdirme.md`](sadelesdirme.md).
+
 Texnika: Canvas 2D, SVG, KaTeX. Xarici qrafik kitabxanası yoxdur; 3D (Blox sferası, Lorenz, Stern–Gerlax) üçün
 `sims/lib/proj3d.js`. Hər alətin fizikası `build/test/physics.test.mjs`-də yoxlanır.
 
