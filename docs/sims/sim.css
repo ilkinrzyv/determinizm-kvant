@@ -2,6 +2,7 @@
 figure.sim{margin:2.2rem 0;padding:1.2rem;background:var(--paper-2);border-radius:14px;border:1px solid var(--rule);min-width:0}
 .sim-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}
 .sim-head b{font:500 1.05rem var(--font-display)}
+.sim .fs-btn{display:none}
 .sim-head .mono,.sim .mono{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .sim-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.2rem;align-items:center}
 .sim-body canvas,.sim-body svg{width:100%;display:block}
@@ -85,10 +86,13 @@ figure.sim{margin:2.2rem 0;padding:1.2rem;background:var(--paper-2);border-radiu
 @media (max-width:480px){.sim .quad .cell{padding:.5rem}.sim .quad h4{font-size:.86rem}.sim .quad ul{font-size:.8rem}.sim .quad li small{font-size:.72rem}}
 /* phones: the visual and its controls fit one screen. Steps fold (ui.js); canvases shrink to the screen height
    (two stacked canvases share it); the controls dock to the screen's bottom edge (.dock, set by ui.js);
-   readouts take three to a row. Swipes on a visual scroll the page; only drag-to-turn canvases take sideways drags. */
+   readouts take three to a row; «Tam ekran» shows a tool alone (below). Swipes on a visual scroll the page; only
+   drag-to-turn canvases take sideways drags. */
 @media (max-width:640px){
   figure.sim{padding:1rem .85rem}
-  .sim-head{margin-bottom:.6rem}
+  .sim-head{margin-bottom:.6rem;align-items:center;gap:.25rem .8rem}
+  .sim-head .mono{order:-1;flex-basis:100%} .sim-head .mono:empty{display:none}
+  .sim-head b{flex:1 1 11rem;min-width:0}
   .sim .guide{gap:.55rem;margin-bottom:.7rem}
   .sim .how summary{border:1px solid var(--rule);border-radius:999px;padding:.55rem .85rem;margin:0;background:var(--paper)}
   .sim .how[open] ol{margin-top:.5rem}
@@ -104,7 +108,20 @@ figure.sim{margin:2.2rem 0;padding:1.2rem;background:var(--paper-2);border-radiu
   .sim .readout output{font-size:1rem}
   .sim .readout small{font-size:.7rem}
   .sim .result{margin-top:.7rem}
+  .sim .fs-btn{display:inline-flex;margin-left:auto;padding:.4rem .75rem}
+  .sim:is(:has(> .controls:empty),:not(:has(> .sim-body :is(canvas,svg)))) .fs-btn{display:none}
 }
+/* «Tam ekran» (phones, ui.js): one tool fills the screen. Visual, controls and numbers come first, then the guide,
+   legend and result; the tag and the readout hints hide; the page under it does not scroll. */
+html.sim-fs,html.sim-fs body{overflow:hidden}
+:root figure.sim.fs{position:fixed;inset:0;z-index:60;margin:0;width:auto;max-width:none;border:0;border-radius:0;
+  display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;padding-top:0;padding-bottom:max(1rem,env(safe-area-inset-bottom))}
+.sim.fs>*{flex:none}
+.sim.fs>:is(.guide,.legend,.result,figcaption){order:1}
+.sim.fs>.guide{margin-top:1.2rem}
+.sim.fs .sim-head{position:sticky;top:0;z-index:3;flex-wrap:nowrap;align-items:center;margin:0 -.85rem .6rem;padding:.55rem .85rem;
+  background:var(--paper-2);border-bottom:1px solid var(--rule)}
+.sim.fs .sim-head .mono,.sim.fs .readout small{display:none}
 /* dord-yol: four paths → 1, 2 or 4 columns by the tool's own width */
 .sim .paths{display:grid;gap:.8rem;grid-template-columns:1fr}
 @container (min-width:20rem){.sim .paths{grid-template-columns:1fr 1fr}}

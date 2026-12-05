@@ -20,7 +20,10 @@ paths: ["sims/**"]
 - `frame()` takes question / steps / legend / result (header of `lib/ui.js`); the last test enforces it. Control names in
   steps as «Label» + "düyməsini basın", no suffix after », no "sağda/solda".
 - Phones (≤ 640 px, `sim.css` + `frame()`): steps fold, canvases are capped at 46svh (two stacked: 30svh each), the
-  controls dock to the screen bottom (≤ 36% of its height, more than one control, placed after the body). Never set
+  controls dock to the screen bottom (≤ 36% of its height, more than one control, placed after the body). A tool with
+  controls and a canvas/SVG gets «Tam ekran» in its head: the figure fills the screen, visual + controls + readouts
+  first, guide/legend/result under them; canvases of ≥ 100 px share the height left (never under 60% of their own)
+  and redraw on the `simresize` event (`lifecycle` listens), so a tool needs nothing of its own for it. Never set
   `touch-action:none`: a swipe on a visual must scroll the page; a drag-to-turn canvas uses `pan-y` (`dragView` does
   it) and changes state only on a sideways drag or a tap. A filter tool with a long body puts its filters above it
   (`cedvel.js`).

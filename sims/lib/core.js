@@ -54,7 +54,8 @@ export function h(tag, attrs = {}, ...kids) {
   return e;
 }
 
-// Redraw on resize and on theme change; run an animation only while visible.
+// Redraw on resize, on theme change and on "simresize" (ui.js full screen resizes canvases inside a fixed figure);
+// run an animation only while visible.
 // Returns { kick(), stop() }. `tick(dt)` (optional) advances state: return false = no redraw,
 // "stop" = pause the loop until kick().
 export function lifecycle(root, draw, tick) {
@@ -66,6 +67,7 @@ export function lifecycle(root, draw, tick) {
   const mq = matchMedia("(prefers-color-scheme: dark)");
   const onMq = () => draw();
   mq.addEventListener("change", onMq);
+  root.addEventListener("simresize", onMq);
   const loop = (t) => {
     if (dead || !visible) { raf = 0; return; }
     const dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
@@ -82,7 +84,7 @@ export function lifecycle(root, draw, tick) {
   io.observe(root);
   return {
     kick() { if (visible && tick && !raf) { last = 0; raf = requestAnimationFrame(loop); } },
-    stop() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); mo.disconnect(); io.disconnect(); mq.removeEventListener("change", onMq); },
+    stop() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); mo.disconnect(); io.disconnect(); mq.removeEventListener("change", onMq); root.removeEventListener("simresize", onMq); },
   };
 }
 

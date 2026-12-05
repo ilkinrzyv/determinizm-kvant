@@ -33,11 +33,72 @@ export function frame(el, { title, tag, question, steps = [], legend = [], resul
   narrow.addEventListener("change", dock);
   const leg = h("ul", { class: "legend", "aria-label": "İşarələr" }, legend.map(([tone, text]) => h("li", { class: tone }, rich(text))));
   const res = h("p", { class: "result" }, result ? [h("span", {}, "Nəticə"), rich(result)] : null);
-  el.replaceChildren(
-    h("div", { class: "sim-head" }, h("b", {}, title), h("span", { class: "mono" }, tag || "")),
-    guide, leg, body, controls, readout, res, cap,
-  );
+  const head = h("div", { class: "sim-head" }, h("b", {}, title), h("span", { class: "mono" }, tag || ""));
+  el.replaceChildren(head, guide, leg, body, controls, readout, res, cap);
+  fullscreen(el, { title, head, body, controls, readout, narrow, dock });
   return { body, controls, readout, cap, result: res };
+}
+
+// Phones: «Tam ekran» shows one tool alone on the screen, the visual with its controls and numbers on one screen and
+// the guide, legend and result under them (sim.css .fs). Canvases of 100 px or more share the height the rest
+// leaves (at least 120 px a row) and redraw through the "simresize" event (core.js lifecycle). «Bağla», Escape or
+// the phone's Back button closes it; widening past the phone width closes it too.
+function fullscreen(el, { title, head, body, controls, readout, narrow, dock }) {
+  const btn = h("button", { type: "button", class: "fs-btn", "aria-expanded": "false" }, "Tam ekran");
+  head.append(btn);
+  let on = false, spacer = null, last = "";
+  const caps = new Map(); // canvas → its own max-height before full screen
+  const fit = () => {
+    if (!on) return;
+    const cvs = [...body.querySelectorAll("canvas")].filter((c) => caps.has(c) || c.offsetHeight >= 100);
+    for (const c of cvs) { if (!caps.has(c)) caps.set(c, c.style.maxHeight); c.style.maxHeight = "none"; }
+    controls.classList.remove("dock");
+    const rows = new Map(), nat = new Map(); // canvases side by side share a row
+    for (const c of cvs) {
+      const r = c.getBoundingClientRect(), y = Math.round(r.top);
+      nat.set(c, r.height); rows.set(y, Math.max(rows.get(y) || 0, r.height));
+    }
+    const top = el.getBoundingClientRect().top - el.scrollTop;
+    const end = Math.max(...[body, controls, readout].map((e) => e.getBoundingClientRect().bottom)) - top;
+    const rest = end + parseFloat(getComputedStyle(el).paddingBottom) - [...rows.values()].reduce((a, b) => a + b, 0);
+    const each = Math.floor((el.clientHeight - rest) / Math.max(1, rows.size));
+    // never below 60% of its own height (and 120 px): a tool with more below its canvas scrolls a little instead
+    for (const c of cvs) { const n = nat.get(c); c.style.maxHeight = Math.max(each, Math.min(n, Math.max(120, Math.round(n * 0.6)))) + "px"; }
+    dock();
+    const now = cvs.map((c) => c.style.maxHeight).join(); // redraw only when a canvas changed size
+    if (now !== last) { last = now; el.dispatchEvent(new Event("simresize")); }
+  };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  const onPop = () => set(false);
+  const close = () => { if (history.state?.simfs) history.back(); else set(false); };
+  function set(v) {
+    if (v === on) return;
+    on = v;
+    if (on) { // keep the page where it is: a spacer holds the figure's place while it is fixed
+      const cs = getComputedStyle(el);
+      spacer = h("div", { "aria-hidden": "true", style: `height:${el.offsetHeight}px;margin:${cs.marginTop} 0 ${cs.marginBottom}` });
+      el.before(spacer);
+    } else { spacer?.remove(); spacer = null; }
+    el.classList.toggle("fs", on);
+    document.documentElement.classList.toggle("sim-fs", on);
+    btn.textContent = on ? "Bağla ×" : "Tam ekran";
+    btn.setAttribute("aria-expanded", String(on));
+    for (const [k, val] of [["role", "dialog"], ["aria-modal", "true"], ["aria-label", title]]) {
+      if (on) el.setAttribute(k, val); else el.removeAttribute(k);
+    }
+    const listen = on ? addEventListener : removeEventListener;
+    listen("keydown", onKey); listen("popstate", onPop); listen("resize", fit);
+    if (on) { history.pushState({ simfs: true }, ""); el.scrollTop = 0; fit(); btn.focus({ preventScroll: true }); return; }
+    for (const [c, val] of caps) c.style.maxHeight = val;
+    caps.clear(); last = "";
+    dock();
+    el.dispatchEvent(new Event("simresize"));
+    btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", () => (on ? close() : set(true)));
+  new ResizeObserver(fit).observe(controls);
+  new ResizeObserver(fit).observe(readout);
+  narrow.addEventListener("change", () => { if (!narrow.matches && on) close(); });
 }
 
 export function button(label, onclick, pressed) {
