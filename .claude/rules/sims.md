@@ -20,7 +20,7 @@ paths: ["sims/**"]
 - `frame()` takes question / steps / legend / result (header of `lib/ui.js`); the last test enforces it. Control names in
   steps as «Label» + "düyməsini basın", no suffix after », no "sağda/solda".
 - Closed by default (`frame()`, all screens): a tool is a card (tag, title, «Aləti aç», the question). «Aləti aç» or
-  a click on the card opens it over the whole window («Bağla ×», Escape, Back close it): visual + controls + readouts
+  a click on the card opens it over the whole window («Bağla ×», Escape, Back close it; Tab goes round inside it): visual + controls + readouts
   first, guide/legend/result beside them (≥ 900 px) or under them. While closed the tool is laid out out of sight, so
   it mounts and draws at its real size; `lifecycle` animates only while `.sim-body` is in view. Open, canvases of
   ≥ 100 px share the window height (never under 60% of their own) and redraw on `simresize`; on phones (≤ 640 px) the

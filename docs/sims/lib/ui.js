@@ -1,5 +1,6 @@
 // Figure chrome shared by every tool. A tool starts as a closed card: tag, title, «Aləti aç», the question it
-// answers. Opening it (the button or a click on the card) fills the window; «Bağla ×», Escape or Back closes it.
+// answers. Opening it (the button or a click on the card) fills the window and keeps Tab inside it; «Bağla ×», Escape
+// or Back closes it.
 //   head  tag, title, the open / close button
 //   main  body (the visual), controls, readouts
 //   side  guide (question + steps), legend, result, caption: beside main on wide screens, under it on narrow ones
@@ -13,6 +14,7 @@ import { h } from "./core.js";
 
 const rich = (s) => String(s).split(/«([^»]+)»/).map((p, i) => (i % 2 ? h("span", { class: "ctl" }, p) : p));
 const NARROW = "(max-width: 640px)"; // sims/sim.css uses the same width
+const FOCUSABLE = "a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex='-1'])";
 
 export function frame(el, { title, tag, question, steps = [], legend = [], result, caption, wide = true }) {
   el.classList.add("sim", "shut");
@@ -71,7 +73,15 @@ function opener(el, { title, head, body, controls, readout, dock }) {
     const now = cvs.map((c) => c.style.maxHeight).join(); // redraw only when a canvas changed size
     if (now !== last) { last = now; el.dispatchEvent(new Event("simresize")); }
   };
-  const onKey = (e) => { if (e.key === "Escape") close(); };
+  const onKey = (e) => { // Escape closes; Tab and Shift+Tab go round the open tool, never to the page behind it
+    if (e.key === "Escape") return close();
+    if (e.key !== "Tab" || e.altKey || e.ctrlKey || e.metaKey) return;
+    const f = [...el.querySelectorAll(FOCUSABLE)].filter((n) => n.getClientRects().length);
+    const a = f[0], z = f[f.length - 1], at = document.activeElement;
+    if (!a) return;
+    const to = !el.contains(at) ? (e.shiftKey ? z : a) : e.shiftKey && at === a ? z : !e.shiftKey && at === z ? a : null;
+    if (to) { e.preventDefault(); to.focus(); }
+  };
   const onPop = () => set(false);
   const close = () => { if (history.state?.simfs) history.back(); else set(false); };
   function set(v) {
