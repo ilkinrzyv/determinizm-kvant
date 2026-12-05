@@ -19,13 +19,14 @@ paths: ["sims/**"]
   import time: export the model (pure functions) so `build/test/physics.test.mjs` can import it in Node.
 - `frame()` takes question / steps / legend / result (header of `lib/ui.js`); the last test enforces it. Control names in
   steps as «Label» + "düyməsini basın", no suffix after », no "sağda/solda".
-- Phones (≤ 640 px, `sim.css` + `frame()`): steps fold, canvases are capped at 46svh (two stacked: 30svh each), the
-  controls dock to the screen bottom (≤ 36% of its height, more than one control, placed after the body). A tool with
-  controls and a canvas/SVG gets «Tam ekran» in its head: the figure fills the screen, visual + controls + readouts
-  first, guide/legend/result under them; canvases of ≥ 100 px share the height left (never under 60% of their own)
-  and redraw on the `simresize` event (`lifecycle` listens), so a tool needs nothing of its own for it. Never set
-  `touch-action:none`: a swipe on a visual must scroll the page; a drag-to-turn canvas uses `pan-y` (`dragView` does
-  it) and changes state only on a sideways drag or a tap. A filter tool with a long body puts its filters above it
-  (`cedvel.js`).
+- Closed by default (`frame()`, all screens): a tool is a card (tag, title, «Aləti aç», the question). «Aləti aç» or
+  a click on the card opens it over the whole window («Bağla ×», Escape, Back close it): visual + controls + readouts
+  first, guide/legend/result beside them (≥ 900 px) or under them. While closed the tool is laid out out of sight, so
+  it mounts and draws at its real size; `lifecycle` animates only while `.sim-body` is in view. Open, canvases of
+  ≥ 100 px share the window height (never under 60% of their own) and redraw on `simresize`; on phones (≤ 640 px) the
+  steps fold and the controls dock to the screen bottom (≤ 36% of its height, more than one control, after the body).
+  A tool needs nothing of its own for this. Never set `touch-action:none`: a swipe on a visual must scroll; a
+  drag-to-turn canvas uses `pan-y` (`dragView` does it) and changes state only on a sideways drag or a tap. A filter
+  tool with a long body puts its filters above it (`cedvel.js`).
 - Add a test for the section's numbers, register the tool in `sims/index.html` (`SIMS`), mark it ✓ in
-  `design/aletler.md`; check it in the gallery (light, dark, 375 px wide: no horizontal scroll).
+  `design/aletler.md`; check it in the gallery (`?only=<name>` opens it; light, dark, 375 px wide: no horizontal scroll).

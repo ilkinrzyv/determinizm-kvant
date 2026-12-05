@@ -28,7 +28,7 @@
   <div id="list"></div>
 </main>
 <script type="module">
-// name → section; order follows the book. ?only=chsh shows one tool.
+// name → section; order follows the book. ?only=chsh shows one tool, opened.
 const SIMS = [
   ["laplas", "1.1"], ["dunyalar", "1.2"], ["matris-2x2", "1.4"], ["xaos", "1.4"], ["parcalanma", "1.4"], ["tezlik", "1.6"], ["tarix", "2"], ["norton", "2.3"], ["lorenz", "2.3"],
   ["stern-gerlax", "3"], ["blox", "3.3"], ["born", "3.4"], ["ikili", "3.6"],
@@ -46,7 +46,7 @@ for (const [name, sec] of SIMS) {
   fig.id = name;
   list.append(fig);
   import("./" + name + ".js")
-    .then((m) => { window.mounted[name] = m.default(fig, {}); })
+    .then((m) => { window.mounted[name] = m.default(fig, {}); if (only) fig.querySelector(".fs-btn")?.click(); })
     .catch((e) => { fig.innerHTML = `<p class="err">${name}: ${e.message}</p>`; console.error(e); });
 }
 const btn = document.getElementById("theme");
