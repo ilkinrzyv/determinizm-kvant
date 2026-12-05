@@ -50,3 +50,12 @@ Texnika: Canvas 2D, SVG, KaTeX. Xarici qrafik kitabxanası yoxdur; 3D (Blox sfer
 | 43–44 | Əlavə | Lüğət, ədəbiyyat (interfeys, alət deyil): kənar qeydlər + `edebiyyat.html` | app | ✓ |
 
 (28 siqnalsızlıq və 32 superdeterminizm — `chsh`-in rejimləridir.)
+
+## Videolar (Remotion, `video/`)
+
+Alətdən əvvəl izah videosu: `video/src/<ad>/`, render `cd video && npm run render:<ad>` → `book/video/<ad>.mp4` (+ `.jpg`
+afişa), mətndə ```` ```video <ad> ```` bloku. Fizikası `video/test/` (`npm test`).
+
+| # | Bölmə | Video | Ad | Vəziyyət |
+|---|---|---|---|---|
+| V1 | 3.8 ★ | İki yarıq: güllələr, dalğa (interferensiya), elektronlar bir-bir, yol məlumatı (92 san) | `iki-yariq` | ✓ |

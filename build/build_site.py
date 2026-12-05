@@ -67,13 +67,28 @@ def page_files():
 
 
 SIM_RE = re.compile(r"^```sim ([\w-]+)\n(.*?)^```$", re.M | re.S)
+VIDEO_RE = re.compile(r"^```video ([\w-]+)\n(.*?)^```$", re.M | re.S)
+
+
+def video(m):
+    """```video name``` → book/video/name.mp4 with poster name.jpg (rendered from video/, Remotion)."""
+    name, opts = m.group(1), dict(re.findall(r"^(\w+):\s*(.+)$", m.group(2), re.M))
+    for ext in ("mp4", "jpg"):
+        if not (BOOK / "video" / f"{name}.{ext}").exists():
+            ERR.append(f"video {name}: book/video/{name}.{ext} missing (cd video && npm run render:{name})")
+    cap = html.escape(opts.get("caption", ""))
+    label = html.escape(opts.get("label", opts.get("caption", name)), quote=True)
+    # one line, so that pandoc passes it through as raw HTML
+    return (f'\n<figure class="vid"><video controls playsinline preload="none" width="1920" height="1080" '
+            f'poster="video/{name}.jpg" aria-label="{label}"><source src="video/{name}.mp4" type="video/mp4"></video>'
+            + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>\n")
 
 
 def preprocess(md):
     def slot(m):
         opts = dict(re.findall(r"^(\w+):\s*(.+)$", m.group(2), re.M))
         return f'\n<figure class="sim-slot" data-sim="{m.group(1)}" data-opts="{html.escape(json.dumps(opts, ensure_ascii=False))}"></figure>\n'
-    return SIM_RE.sub(slot, md)
+    return VIDEO_RE.sub(video, SIM_RE.sub(slot, md))
 
 
 def bibliography():
@@ -447,6 +462,8 @@ def copy_assets():
     shutil.copytree(ROOT / "fonts", DOCS / "fonts")
     shutil.copytree(ROOT / KATEX, DOCS / KATEX)
     shutil.copytree(BOOK / "img", DOCS / "img")
+    if (BOOK / "video").exists():
+        shutil.copytree(BOOK / "video", DOCS / "video")
     shutil.copytree(BUILD / "icons", DOCS / "icons")
     for f in ("app.css", "app.js"):
         shutil.copyfile(BUILD / f, DOCS / f)
@@ -519,8 +536,9 @@ def main():
     terms_n = sum(len(p["soup"].select("a.term")) for p in pages)
     xrefs = sum(len(p["soup"].select("a.xref")) for p in pages)
     sims = sum(len(p["soup"].select("figure.sim-slot")) for p in pages)
+    vids = sum(len(p["soup"].select("figure.vid")) for p in pages)
     unlinked = sorted({u for p in pages for u in p["unlinked"]})
-    print(f"pages {len(pages) + 1}, sections {len(secmap)}, citations {cites}, terms {terms_n}, cross-refs {xrefs}, tools {sims}")
+    print(f"pages {len(pages) + 1}, sections {len(secmap)}, citations {cites}, terms {terms_n}, cross-refs {xrefs}, tools {sims}, videos {vids}")
     if unlinked:
         print(f"unlinked citations ({len(unlinked)}): " + "; ".join(unlinked))
     print(f"docs/: {n} files, {size / 1e6:.1f} MB, version {version}")

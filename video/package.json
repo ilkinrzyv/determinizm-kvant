@@ -27,9 +27,12 @@
     "dev": "remotion studio",
     "render": "remotion render Giris out/giris.mp4",
     "still": "remotion still Giris out/giris.png --frame=230",
+    "render:iki-yariq": "remotion render IkiYariq ../book/video/iki-yariq.mp4 --codec=h264 --crf=27 --x264-preset=slow --pixel-format=yuv420p",
+    "poster:iki-yariq": "remotion still IkiYariq ../book/video/iki-yariq.jpg --frame=100 --image-format=jpeg --jpeg-quality=82",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"test/*.test.mjs\""
   },
   "allowScripts": {
     "esbuild": false

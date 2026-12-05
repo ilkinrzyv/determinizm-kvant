@@ -89,6 +89,11 @@ Vacib nəticə: qeyri-müəyyənlik prinsipi özlüyündə determinizmi təkzib 
 
 Akira Tonomura və həmkarları (1989) elektronları ikiqat yarıq qurğusundan bir-bir buraxırdılar. Hər elektron ekranda təsadüfi görünən bir nöqtəyə düşür; minlərlə elektrondan sonra isə interferensiya zolaqları yaranır.
 
+```video iki-yariq
+caption: Video (1 dəq 32 san, səssiz): iki yarıq təcrübəsi — güllələr, dalğa görünüşü, elektronlar bir-bir və yol məlumatı. Aşağıdakı alətdə eyni təcrübəni özünüz idarə edə bilərsiniz.
+label: İki yarıq təcrübəsi: dalğa və hissəcik görünüşü (video)
+```
+
 ```sim iki-yariq
 ```
 

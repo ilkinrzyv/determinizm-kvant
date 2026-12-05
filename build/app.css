@@ -48,6 +48,9 @@ figure.fig img{max-width:100%;height:auto;display:block;margin:0 auto;border-rad
 figcaption,.figcap{font-size:.9rem;color:var(--ink-2);line-height:1.45;margin-top:.6rem}
 .figcap{margin:-1.2rem 0 1.6rem}
 .prose figure.sim{margin:2rem 0;max-width:calc(var(--measure) + var(--margin) + var(--gutter));width:calc(var(--measure) + var(--margin) + var(--gutter));clear:both}
+/* explainer video (```video name```, rendered with Remotion in video/): as wide as a tool */
+.prose figure.vid{margin:2rem 0;width:calc(var(--measure) + var(--margin) + var(--gutter));max-width:calc(var(--measure) + var(--margin) + var(--gutter));clear:both}
+figure.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--rule);border-radius:8px;background:#F3EEE4}
 
 .side{float:right;clear:right;width:var(--margin);margin:.25rem calc(-1 * (var(--margin) + var(--gutter))) 1rem 0;
   font-size:.84rem;line-height:1.45;color:var(--ink-2);border-left:2px solid var(--rule);padding:.05rem 0 .05rem .75rem}
@@ -106,7 +109,7 @@ a.xref{font:500 .82em var(--font-mono);color:var(--born);text-decoration:none;bo
 /* ---- narrow screens: notes open in place when their term / citation is tapped ---- */
 @media (max-width:1100px){
   .prose,.pager{left:0}
-  .prose figure.sim{width:auto;max-width:none}
+  .prose figure.sim,.prose figure.vid{width:auto;max-width:none}
   .side{display:none;float:none;width:auto;margin:.2rem 0 1rem;background:var(--paper-2);border-radius:0 8px 8px 0;padding:.6rem .8rem}
   .side:target{display:block}
 }

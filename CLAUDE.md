@@ -30,6 +30,7 @@ you press "Yenilə" or unregister it (DevTools → Application, or `navigator.se
   plus ```` ```sim name ```` blocks that place the tools. First made by `build/split_docx.py`; do not rerun it (it
   would overwrite `book/` and drop the tool blocks) unless the owner sends a new docx — then re-add the blocks.
 - `book/img/`: the 4 figures from the docx; a tool with `figure: N` takes the place of figure N (caption kept).
+- `book/video/`: explainer videos rendered from `video/` (mp4 + jpg poster), placed with ```` ```video name ```` blocks.
 - `sims/<name>.js`: one interactive tool per file (contract in `.claude/rules/sims.md`); shared helpers in
   `sims/lib/`, chrome CSS `sims/sim.css`, gallery `sims/index.html` (`?only=chsh`).
 - `design/`: `tokens.css` (fonts, colours, base — shared), `konsept.html`, and `aletler.md` — the list of all ~40
@@ -37,8 +38,9 @@ you press "Yenilə" or unregister it (DevTools → Application, or `navigator.se
 - `build/`: `build_site.py`, `katex_render.mjs` (math pre-rendered at build time), `app.css` / `app.js` (site look
   and behaviour), `sw.template.js`, `icons.py`, `split_docx.py`, `vendor.mjs`, tests.
 - `docs/`: built output (committed for Pages). `libs/`, `fonts/`: vendored by `npm run vendor`.
-- `video/`: Remotion project (React + TS, own `package.json`), videos/stills in the book's look; not part of the
-  site build. Compositions registered in `src/Root.tsx`; `src/fonts.ts` imports the woff2 files from `../fonts`
+- `video/`: Remotion project (React + TS, own `package.json`), videos/stills in the book's look. Compositions in
+  `src/Root.tsx`; one folder per video (`src/iki-yariq/`: pure `model.ts` tested by `npm test`, scenes as
+  components); `npm run render:<name>` writes into `book/video/`, then rebuild the site; `src/fonts.ts` imports the woff2 files from `../fonts`
   (that is why `remotion.config.ts` overrides `assetModuleFilename`). Output goes to `video/out/` (git-ignored).
   Remotion's own guidance: the `remotion:*` skills (markup, interactivity, render).
 

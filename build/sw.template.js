@@ -32,6 +32,19 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
+// <video> asks for byte ranges; answer them from the cached file (Safari plays only 206 answers)
+async function partial(res, range) {
+  const buf = await res.arrayBuffer(), size = buf.byteLength;
+  const m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+  let start = m[1] ? +m[1] : 0, end = m[2] ? +m[2] : size - 1;
+  if (!m[1] && m[2]) { start = Math.max(0, size - +m[2]); end = size - 1; } // "bytes=-N": the last N bytes
+  end = Math.min(end, size - 1);
+  if (start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  return new Response(buf.slice(start, end + 1), { status: 206, headers: {
+    'Content-Type': res.headers.get('Content-Type') || 'application/octet-stream', 'Accept-Ranges': 'bytes',
+    'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': String(end - start + 1) } });
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -42,7 +55,8 @@ self.addEventListener('fetch', (event) => {
     const last = url.pathname.split('/').pop();
     const key = req.mode === 'navigate' && (!last || last === 'index.html') ? './' : req;
     const hit = await cache.match(key, { ignoreSearch: true });
-    if (hit) return hit;
+    const range = req.headers.get('range');
+    if (hit) return range ? partial(hit, range) : hit;
     try {
       return await fetch(req);
     } catch (err) {
