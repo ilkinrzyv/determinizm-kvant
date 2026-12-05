@@ -10,12 +10,29 @@ kvant fəlsəfəsi üçün zəruridir). Fizika testləri də qalır: sadələşd
 **Ölçü:** 40 alət, 27 sürgü. Ağırlıq 1, 3, 4, 5-ci addımlardadır (fizika tərəfi); 6–8-ci addımların alətləri artıq
 konseptualdır.
 
-## Hamısına aid bir addım (ən ucuz, ən böyük təsir)
+## Yenidən baxış: qapalı kartdan sonra (2026-12-05)
+
+Alətlər indi susmaya görə qapalı kartdır (63df933): kitabın səhifəsində kart 180–230 px tutur, alət yalnız açanda
+bütün ekranı tutur. Bu, aşağıdakı təklifin bir hissəsini artıq həll edib.
+
+- **Ümumi addımın 1-ci bəndi lazım deyil** («Necə işlədilir» və «İşarələr» qatlansın):
+  - kompüterdə (≥ 900 px) izah, işarələr və nəticə alətin yanında ayrıca sütundadır, heç nəyi uzatmır;
+  - telefonda «Necə işlədilir» onsuz da qatlanır; «İşarələr» 0–140 px tutur və alətin altındadır.
+- **Telefon, 375×667, açıq alət.** Şəkil, idarə paneli və göstəricilər 38 alətdən 23-də bir ekrana sığır. Sığmayan 15:
+  - cədvəldə ◐ / ○ olan 5 alət: `iki-yariq`, `chsh`, `dekogerensiya`, `everett` (◐), `blox` (○). Sadələşdirmə
+    bunları qısaldar. `blox`, `dekogerensiya`, `everett` ekranı 30 px-dən az aşır;
+  - ✓ «saxla» olan 10 alət: `matris-2x2`, `tarix`, `ikili`, `dord-yol`, `cedvel`, `xerite`, `ekvivalentlik`, `irade`,
+    `arqument`, `movqe`. Bunlar siyahı, sxem və cədvəllərdir; pəncərənin içində sürüşür. Sadələşdirmə onları
+    qısaltmır.
+- **Nəticə.** Sadələşdirmə artıq telefon problemi üçün zəruri deyil. Sual yalnız oxucu üçündür: fəlsəfəçi fikri
+  dərhal görsün, fizika detalları «Ətraflı»da qalsın. Qərar müəllifindir.
+
+## Hamısına aid bir addım
 
 `sims/lib/ui.js` → `frame()`:
 
-1. Susmaya görə yalnız **«Nəyi izah edir»** və **«Nəticə»** açıq; «Necə işlədilir» və «İşarələr» qatlanır (telefonda
-   artıq belədir, bütün ekranlara keçir).
+1. ~~Susmaya görə yalnız «Nəyi izah edir» və «Nəticə» açıq; «Necə işlədilir» və «İşarələr» qatlanır.~~ Qapalı kart
+   bunu əvəz etdi (yuxarıya bax).
 2. Standart **«Ətraflı»** qatı: alət hansı sürgü və göstəricilərin oraya keçdiyini işarələyir, qat bağlı açılır.
    Fəlsəfəçi fikri dərhal görür, fizikaya maraq göstərən qatı açır.
 
@@ -72,6 +89,6 @@ izah olunur.
 
 ## İş ardıcıllığı (təsdiqdən sonra)
 
-1. `frame()`-də ümumi qatlama və «Ətraflı» qatı — bir dəyişiklik, 38 alətin hamısına təsir edir.
+1. `frame()`-də «Ətraflı» qatı — bir dəyişiklik, ◐ alətlər onu işlədir.
 2. ○ dörd alət: kitabdan ```` ```sim ```` blokları çıxır, `aletler.md`-də «qalereya» qeydi; testlər qalır.
 3. ◐ on üç alət: hər birində «Ətraflı»ya keçən sürgü və göstəricilər işarələnir; telefonda və qalereyada yoxlanır.
