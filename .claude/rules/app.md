@@ -1,5 +1,5 @@
 ---
-paths: ["build/build_site.py", "build/app.*", "build/sw.template.js", "build/katex_render.mjs"]
+paths: ["build/build_site.py", "build/app.*", "build/bilik.js", "build/sw.template.js", "build/katex_render.mjs"]
 ---
 # Site build (book/ → docs/)
 
@@ -12,6 +12,12 @@ paths: ["build/build_site.py", "build/app.*", "build/sw.template.js", "build/kat
   first mention per page gets a margin note (`aside.side.ref`), later ones link to `edebiyyat.html#ref-N`.
 - Glossary: Əlavə A table; first mention per page → `a.term` + `aside.side.term`. Stems drop a final possessive
   (-sı/-si) so inflected forms match.
+- Bələdçi (guide, `build/bilik.js`, loaded on first use: «Axtar» in the top bar, the cover's «Sual ver», or `/`):
+  offline search that shows only the owner's text. The build gives every paragraph, list item and table row an id
+  (`b1`, `b2`, … per page) and writes `docs/bilik.json` (blocks with their section, Əlavə C questions and question
+  titles, step 8's seven claims, the glossary); results link to the paragraph, which `:target` highlights. Ranking:
+  BM25 over folded word prefixes (ə→e, ö→o, …: works without Azerbaijani letters); "5.3" / "C.2" jump to the section.
+  Tests: `build/test/bilik.test.mjs` (needs a build). Never add generated answers: quote the text, link the place.
 - Notes are floats in the right margin (Tufte-style) above 1100 px; below that they are hidden and open with
   `:target` when the term or citation is tapped.
 - Pages: `index.html` (cover plate `sims/lovhe.js`, route `sims/marsrut.js`, full TOC), one page per book file,

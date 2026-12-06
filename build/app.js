@@ -1,4 +1,4 @@
-// Reading site behaviour: theme, table of contents, progress, resume, tools (lazy), offline updates.
+// Reading site behaviour: theme, table of contents, guide (search), progress, resume, tools (lazy), offline updates.
 const doc = document.documentElement;
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
@@ -28,6 +28,17 @@ tocBtn.addEventListener("click", () => setToc(toc.hidden));
 toc.addEventListener("click", (e) => { if (e.target.closest("a")) setToc(false); });
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !toc.hidden) setToc(false); });
 document.addEventListener("click", (e) => { if (!toc.hidden && !toc.contains(e.target) && e.target !== tocBtn) setToc(false); });
+
+/* ---- Bələdçi (search in the text, build/bilik.js): loaded on first use; «Axtar», the cover's button or "/" ---- */
+let guide = null;
+const openGuide = (btn) => { setToc(false); (guide ||= import("./bilik.js")).then((m) => m.open(btn)); };
+document.querySelectorAll("#bilik-btn,[data-bilik]").forEach((b) => b.addEventListener("click", () => openGuide(b)));
+addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || doc.classList.contains("sim-fs")) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable) return;
+  e.preventDefault();
+  openGuide(document.getElementById("bilik-btn"));
+});
 
 /* ---- reading progress + resume ---- */
 const page = document.body.dataset.page;

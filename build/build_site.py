@@ -6,6 +6,7 @@ Pandoc turns each book file into HTML; KaTeX pre-renders the math (build/katex_r
 section ids, cross-references ("bax: 6.2"), citation and glossary sidenotes, figures, tool slots, the page
 template, the table of contents, and the service worker. Page look: build/app.css; behaviour: build/app.js.
 """
+import copy
 import hashlib
 import html
 import json
@@ -354,6 +355,68 @@ def render_math(pages):
             s.replace_with(frag)
 
 
+# ---------------------------------------------------------------- guide: search in the text (build/bilik.js)
+def plain(el, drop=""):
+    c = copy.copy(el)
+    for bad in c.select("aside, .katex-mathml, figure.sim-slot" + drop):
+        bad.decompose()
+    return re.sub(r"\s+", " ", c.get_text("")).strip()
+
+
+def guide_index(pages, terms):
+    """docs/bilik.json for the guide. Every paragraph, list item and table row gets an id (b1, b2, … per page) so a
+    result links to the very place. The guide's own questions are the text's: Əlavə C's research questions, question
+    titles, and step 8's claims with their objections and answers."""
+    data = {"pages": [], "secs": [], "blocks": [], "q": [], "c": [], "t": []}
+    rows = {}
+    for pi, p in enumerate(pages):
+        art = p["soup"].article
+        data["pages"].append([p["slug"], p["kicker"], p["short"]])
+        tools = {}
+        for slot in art.select("figure.sim-slot"):
+            h = slot.find_previous(["h2", "h3"])
+            tools[h["id"] if h else ""] = tools.get(h["id"] if h else "", 0) + 1
+        secs = {s["id"]: s for s in p["sections"]}
+        sec, n = len(data["secs"]), 0
+        data["secs"].append([pi, "", "", p["short"], tools.get("", 0)])
+        for el in art.find_all(["h2", "h3", "p", "li", "tr", "figcaption"]):
+            if el.find_parent("aside") or el.find_parent(class_="katex"):
+                continue
+            if el.name in ("h2", "h3"):
+                s = secs[el["id"]]
+                sec = len(data["secs"])
+                data["secs"].append([pi, s["id"], s["num"] or "", s["title"], tools.get(s["id"], 0)])
+                if s["level"] == 2 and (s["num"] or "").startswith("C.") or s["level"] == 2 and s["title"].endswith("?"):
+                    data["q"].append([(s["num"] + ". " if s["num"] else "") + s["title"], f'{p["slug"]}.html#{s["id"]}'])
+                continue
+            if el.name == "li" and el.find("p", recursive=False):
+                continue  # its paragraphs are blocks of their own
+            if el.name == "tr":
+                cells = el.find_all("td", recursive=False)
+                text = " · ".join(plain(td) for td in cells)
+            else:
+                text = plain(el, ", ul, ol" if el.name == "li" else "")
+            if len(text) < 2:
+                continue
+            if not el.get("id"):
+                n += 1
+                el["id"] = f"b{n}"
+            if el.name == "tr" and p["slug"] == "elaveler":
+                rows[plain(cells[0])] = el["id"]
+            data["blocks"].append([sec, el["id"], text])
+        if p["slug"] == "addim-8":
+            h = next((h for h in art.find_all("h2") if "etirazlar" in h.get_text()), None)
+            ol = h.find_next_sibling("ol") if h else None
+            for k, li in enumerate(ol.find_all("li", recursive=False) if ol else [], 1):
+                if li.strong:
+                    li["id"] = li.get("id") or f"c{k}"
+                    data["c"].append([li.strong.get_text("").strip(), f'{p["slug"]}.html#{li["id"]}'])
+            if len(data["c"]) != 7:
+                ERR.append(f"guide: {len(data['c'])} claims in step 8, expected 7")
+    data["t"] = [[az, en, re.sub(r"\*", "", ex), "elaveler.html#" + rows.get(az, "s-A")] for az, en, ex, *_ in terms]
+    return data
+
+
 # ---------------------------------------------------------------- templates
 def head(title, desc=""):
     return f"""<!doctype html>
@@ -378,8 +441,9 @@ def head(title, desc=""):
 
 def topbar():
     return """<header class="topbar">
-  <a class="brand" href="./">Determinizm <span>/</span> indeterminizm</a>
+  <a class="brand" href="./" aria-label="Determinizm və indeterminizm: üz səhifə"><span class="full">Determinizm <span>/</span> indeterminizm</span><span class="mini">D<span>/</span>İ</span></a>
   <div class="tools">
+    <button type="button" id="bilik-btn" aria-controls="bilik" aria-expanded="false" aria-label="Bələdçi: mətndə axtar" title="Bələdçi: mətndə axtar (/)"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.3 10.3 14.5 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Axtar</span></button>
     <button type="button" id="toc-btn" aria-controls="toc" aria-expanded="false">Mündəricat</button>
     <button type="button" id="theme-btn" aria-label="Rəng rejimi">Gecə</button>
   </div>
@@ -431,7 +495,7 @@ def index_page(pages, toc):
     <h1><span class="l">Determinizm</span> və <em>indeterminizm</em></h1>
     <p class="sub">kvant fizikası işığında — addım-addım fəlsəfi təhlil</p>
     <figure class="sim-slot bare" data-sim="lovhe" data-opts="{{}}"></figure>
-    <div class="byline"><span>İlkin Rzayev</span><a class="resume" id="resume" hidden href="#"></a><a class="start" href="annotasiya.html">Oxumağa başla →</a></div>
+    <div class="byline"><span>İlkin Rzayev</span><a class="resume" id="resume" hidden href="#"></a><button type="button" class="ask" data-bilik>Sual ver: Bələdçi</button><a class="start" href="annotasiya.html">Oxumağa başla →</a></div>
   </section>
   <section class="home-steps">
     <div class="k">Marşrut</div>
@@ -465,7 +529,7 @@ def copy_assets():
     if (BOOK / "video").exists():
         shutil.copytree(BOOK / "video", DOCS / "video")
     shutil.copytree(BUILD / "icons", DOCS / "icons")
-    for f in ("app.css", "app.js"):
+    for f in ("app.css", "app.js", "bilik.js"):
         shutil.copyfile(BUILD / f, DOCS / f)
     (DOCS / ".nojekyll").write_text("")
 
@@ -524,8 +588,10 @@ def main():
                 ERR.append(f"bibliography: {len(lis)} items in HTML, {len(bib)} parsed")
             for li, e in zip(lis, bib):
                 li["id"] = e["id"]
+    guide = guide_index(pages, terms)
     toc = toc_html(pages)
     copy_assets()
+    (DOCS / "bilik.json").write_text(json.dumps(guide, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for i, p in enumerate(pages):
         prev, nxt = (pages[i - 1] if i else None), (pages[i + 1] if i + 1 < len(pages) else None)
         (DOCS / f"{p['slug']}.html").write_text(chapter_page(p, prev, nxt, toc_html(pages, p["slug"])), encoding="utf-8", newline="\n")
@@ -539,6 +605,7 @@ def main():
     vids = sum(len(p["soup"].select("figure.vid")) for p in pages)
     unlinked = sorted({u for p in pages for u in p["unlinked"]})
     print(f"pages {len(pages) + 1}, sections {len(secmap)}, citations {cites}, terms {terms_n}, cross-refs {xrefs}, tools {sims}, videos {vids}")
+    print(f"guide: {len(guide['blocks'])} blocks, {len(guide['q'])} questions, {len(guide['c'])} claims, {len(guide['t'])} terms")
     if unlinked:
         print(f"unlinked citations ({len(unlinked)}): " + "; ".join(unlinked))
     print(f"docs/: {n} files, {size / 1e6:.1f} MB, version {version}")

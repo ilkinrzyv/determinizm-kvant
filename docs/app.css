@@ -8,8 +8,11 @@ a{text-decoration-thickness:1px;text-underline-offset:.18em}
   padding:.6rem 1.25rem;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);
   -webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 .brand{font:600 .98rem var(--font-display);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand span{color:var(--ink-3)}
+.brand span span,.brand .mini span{color:var(--ink-3)}
+.brand .mini{display:none;font-size:1.05rem;letter-spacing:.02em}
 .tools{display:flex;gap:.4rem;flex:none}
+#bilik-btn{display:inline-flex;align-items:center;gap:.45rem}
+#bilik-btn svg{flex:none}
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--laplas),var(--born));transform-origin:0 50%;transform:scaleX(0)}
 
@@ -102,6 +105,34 @@ a.xref{font:500 .82em var(--font-mono);color:var(--born);text-decoration:none;bo
 .home-toc .toc-list{columns:2 22rem;column-gap:3rem}
 .home-toc .toc-list .ch{break-inside:avoid}
 
+.byline .ask{font-size:.75rem;padding:.55rem 1rem;border-color:var(--laplas);color:var(--laplas)}
+
+/* ---- Bələdçi: search in the text (build/bilik.js); results land on the paragraph itself ---- */
+.bilik{position:fixed;z-index:35;top:3.2rem;right:.75rem;width:min(36rem,calc(100vw - 1.5rem));max-height:calc(100svh - 4.2rem);
+  display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:.9rem 1.1rem 0;
+  box-shadow:0 18px 50px rgba(0,0,0,.18)}
+.bilik[hidden]{display:none}
+.bilik-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.bilik-head button{flex:none;white-space:nowrap}
+.bilik input{font:400 1.06rem var(--font-text);color:var(--ink);background:var(--paper-2);width:100%;margin:.7rem 0 .2rem;
+  padding:.65rem .85rem;border:1px solid var(--rule);border-radius:10px}
+.bilik input:focus{outline:2px solid var(--laplas);outline-offset:1px}
+.bilik-status{font:500 .66rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:.35rem 0 .2rem;min-height:1em}
+.bilik-out{overflow:auto;overscroll-behavior:contain;margin:0 -1.1rem;padding:0 1.1rem 1rem}
+.bilik-out .lead{font-size:.95rem;color:var(--ink-2);margin:.2rem 0 .8rem}
+.bilik-out h3{font:500 .66rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:1rem 0 .3rem}
+.bilik-out ul{list-style:none;padding:0;margin:0}
+.bilik-out li a{display:block;padding:.45rem 0;border-top:1px solid var(--rule);text-decoration:none;font:400 .98rem/1.35 var(--font-display)}
+.bilik-out li a:hover,.bilik-out .hit:hover .t{color:var(--laplas)}
+.bilik-out .hit{display:block;text-decoration:none;padding:.65rem 0;border-top:1px solid var(--rule)}
+.bilik-out .where{display:block;font:500 .64rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.bilik-out .where .n{color:var(--born);margin-right:.6em}
+.bilik-out .t{display:block;font:500 1.02rem/1.3 var(--font-display);margin:.15rem 0}
+.bilik-out .s{display:block;font-size:.92rem;line-height:1.45;color:var(--ink-2)}
+.bilik-out .term{border-left:2px solid var(--born);padding-left:.75rem}
+.bilik-out mark{background:var(--born-soft);color:inherit;border-radius:3px;padding:0 .08em}
+.prose :is(p,li,tr,figcaption)[id]:target{background:var(--born-soft);box-shadow:0 0 0 .4rem var(--born-soft);border-radius:3px}
+
 .update{position:fixed;z-index:40;left:50%;bottom:1rem;transform:translateX(-50%);display:flex;gap:1rem;align-items:center;
   background:var(--ink);color:var(--paper);padding:.6rem .7rem .6rem 1.1rem;border-radius:999px;font-size:.95rem;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .update button{color:var(--paper);border-color:color-mix(in srgb,var(--paper) 40%,transparent)}
@@ -118,11 +149,15 @@ a.xref{font:500 .82em var(--font-mono);color:var(--born);text-decoration:none;bo
   main{padding:0 1rem}
   .opener.has-num{grid-template-columns:1fr}
   .numeral{font-size:5.5rem}
-  .brand span,.brand{font-size:.9rem}
+  .brand{font-size:.9rem}
+  .brand .full{display:none} .brand .mini{display:inline}
+  #bilik-btn span{display:none}
+  #bilik-btn{padding:.45rem .6rem}
+  .bilik{top:3rem;left:.5rem;right:.5rem;width:auto;max-height:calc(100svh - 3.5rem)}
   .pager{grid-template-columns:1fr}
   .pager .next{text-align:left;align-items:flex-start}
 }
-@media print{.topbar,.toc,.pager,.foot,.update{display:none}.side{display:block}}
+@media print{.topbar,.toc,.bilik,.pager,.foot,.update,.byline .ask{display:none}.side{display:block}}
 
 /* ---- cover plate (sims/lovhe.js) ---- */
 .plate{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1rem 0}
