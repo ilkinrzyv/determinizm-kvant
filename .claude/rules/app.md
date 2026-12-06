@@ -18,8 +18,9 @@ paths: ["build/build_site.py", "build/app.*", "build/bilik.js", "build/sw.templa
   titles, step 8's seven claims, the glossary); results link to the paragraph, which `:target` highlights. Ranking:
   BM25 over folded word prefixes (ə→e, ö→o, …: works without Azerbaijani letters); "5.3" / "C.2" jump to the section.
   Tests: `build/test/bilik.test.mjs` (needs a build). Never add generated answers: quote the text, link the place.
-- Notes are floats in the right margin (Tufte-style) above 1100 px; below that they are hidden and open with
-  `:target` when the term or citation is tapped.
+- Notes are floats in the right margin (Tufte-style) above 1100 px; below that they are hidden. A tap on a term or
+  citation never moves the page (app.js prevents the jump to `#n-…`): wide screens light up the margin note, narrow
+  ones open a copy of it in a bottom sheet (`.note-sheet`). `:target` still opens a note reached by a direct link.
 - Pages: `index.html` (cover plate `sims/lovhe.js`, route `sims/marsrut.js`, full TOC), one page per book file,
   slugs in `PAGES`. `app.js`: theme (localStorage `dikv-theme`), TOC drawer, progress bar, resume (`dikv-last`),
   lazy tool mounting, service worker + "Yeni versiya" notice. `sw.js` precaches every file in `docs/` (videos too)

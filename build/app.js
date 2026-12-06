@@ -29,6 +29,52 @@ toc.addEventListener("click", (e) => { if (e.target.closest("a")) setToc(false);
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !toc.hidden) setToc(false); });
 document.addEventListener("click", (e) => { if (!toc.hidden && !toc.contains(e.target) && e.target !== tocBtn) setToc(false); });
 
+/* ---- notes: a tap on a term or a citation never moves the page. Wide screens: the margin note lights up;
+   narrow ones (notes hidden): the note opens in a sheet at the bottom of the screen («×», Escape, a tap elsewhere) ---- */
+const wideNotes = matchMedia("(min-width: 1101px)");
+let sheet = null, sheetFrom = null;
+const closeSheet = (refocus) => {
+  if (!sheet || sheet.hidden) return;
+  sheet.hidden = true;
+  if (refocus) sheetFrom?.focus({ preventScroll: true });
+};
+function openSheet(note, from) {
+  if (!sheet) {
+    sheet = document.createElement("div");
+    sheet.className = "note-sheet";
+    sheet.setAttribute("role", "dialog");
+    sheet.tabIndex = -1;
+    document.body.append(sheet);
+  }
+  const x = document.createElement("button");
+  x.type = "button"; x.className = "x"; x.textContent = "Bağla ×";
+  x.addEventListener("click", () => closeSheet(true));
+  sheet.replaceChildren(x, ...[...note.childNodes].map((n) => n.cloneNode(true)));
+  sheet.classList.toggle("ref", note.classList.contains("ref"));
+  sheet.setAttribute("aria-label", note.classList.contains("ref") ? "Mənbə" : "Termin");
+  sheet.hidden = false;
+  sheet.scrollTop = 0;
+  sheetFrom = from;
+  sheet.focus({ preventScroll: true });
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a.term[href^="#n-"], a.cite[href^="#n-"]');
+  const note = a && document.getElementById(a.hash.slice(1));
+  if (!note) {
+    if (sheet && !sheet.hidden && !sheet.contains(e.target)) closeSheet(false);
+    return;
+  }
+  e.preventDefault();
+  if (!wideNotes.matches) return openSheet(note, a);
+  note.classList.remove("lit");
+  void note.offsetWidth; // restart the highlight
+  note.classList.add("lit");
+  const r = note.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) note.scrollIntoView({ block: "nearest", behavior: "smooth" });
+});
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(true); });
+wideNotes.addEventListener("change", () => closeSheet(false));
+
 /* ---- Bələdçi (search in the text, build/bilik.js): loaded on first use; «Axtar», the cover's button or "/" ---- */
 let guide = null;
 const openGuide = (btn) => { setToc(false); (guide ||= import("./bilik.js")).then((m) => m.open(btn)); };
