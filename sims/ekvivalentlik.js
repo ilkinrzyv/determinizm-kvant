@@ -77,7 +77,7 @@ export default function mount(el, opts = {}) {
       if (Array.isArray(tr)) { g.strokeStyle = t.laplas; g.lineWidth = 1; g.beginPath(); tr.forEach((y, k) => { const x = X(k / (tr.length - 1)); k ? g.lineTo(x, Y(y)) : g.moveTo(x, Y(y)); }); g.stroke(); }
       g.fillStyle = t.born; g.beginPath(); g.arc(X(1), Y(Array.isArray(tr) ? tr.at(-1) : tr), 3, 0, 7); g.fill();
     }
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("iki yarıq", X(0) - 18, H - 1); g.fillText("ekran", X(1) - 30, H - 1);
+    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("iki yarıq", Math.max(1, X(0) - 18), H - 3); g.fillText("ekran", X(1) - 30, H - 3);
   }
   function drawHist(t) {
     const { g, w, h: H } = fit(cvH), L = 8, Rr = w - 8, B = H - 16, T = 12, arr = hits[view], c = hist(arr), n = arr.length || 1;

@@ -157,7 +157,9 @@ a.xref{font:500 .82em var(--font-mono);color:var(--born);text-decoration:none;bo
   .pager{grid-template-columns:1fr}
   .pager .next{text-align:left;align-items:flex-start}
 }
-@media print{.topbar,.toc,.bilik,.pager,.foot,.update,.byline .ask{display:none}.side{display:block}}
+.print-only{display:none}
+@media print{.topbar,.toc,.bilik,.pager,.foot,.update,.byline .ask,.fs-btn,figure.has-print{display:none}
+  figure.print-only{display:block;break-inside:avoid}.side{display:block}}
 
 /* ---- cover plate (sims/lovhe.js) ---- */
 .plate{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1rem 0}

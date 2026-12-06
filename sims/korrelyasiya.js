@@ -57,7 +57,7 @@ export default function mount(el, opts = {}) {
     g.strokeStyle = t.rule; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(R, B); g.stroke();
     g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3;
     for (const v of ylab) g.fillText(fmt(v, v % 1 ? 2 : 0), 2, Y(v) + 4);
-    for (const d of [0, 45, 90, 135, 180]) g.fillText(d + "°", X(d) - 8, B + 15);
+    for (const d of [0, 45, 90, 135, 180]) { const s = d + "°", tw = g.measureText(s).width; g.fillText(s, Math.min(X(d) - tw / 2, w - tw - 1), B + 15); }
     return { X, Y, L, R, T, B };
   }
   const curve = (g, X, Y, f, col, dash = []) => { g.strokeStyle = col; g.lineWidth = 1.6; g.setLineDash(dash); g.beginPath(); for (let d = 0; d <= 180; d += 1) d ? g.lineTo(X(d), Y(f(d))) : g.moveTo(X(d), Y(f(d))); g.stroke(); g.setLineDash([]); };

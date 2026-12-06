@@ -181,7 +181,11 @@ def fix_figures(soup):
             cap = tag(soup, "p", {"class": "figcap"})
             cap.append(fig.figcaption.get_text(" ", strip=True))
             slot.insert_after(cap)
-            fig.decompose()
+            # the docx figure stays for print only (lazy, hidden on screen, not precached): paper gets the picture
+            slot["class"] = slot.get("class", []) + ["has-print"]
+            fig.figcaption.decompose()
+            fig["class"] = ["fig", "print-only"]
+            slot.insert_after(fig.extract())
     for t in soup.find_all("table"):
         wrap = tag(soup, "div", {"class": "table-wrap"})
         t.wrap(wrap)
@@ -541,7 +545,8 @@ def write_pwa():
         h.update(f.relative_to(DOCS).as_posix().encode())
         h.update(f.read_bytes())
     version = h.hexdigest()[:10]
-    assets = ["./"] + ["./" + f.relative_to(DOCS).as_posix() for f in files]
+    # img/ holds the docx figures, shown only in print (tools replace them on screen): not worth 0.7 MB offline
+    assets = ["./"] + ["./" + f.relative_to(DOCS).as_posix() for f in files if not f.relative_to(DOCS).as_posix().startswith("img/")]
     sw = (BUILD / "sw.template.js").read_text(encoding="utf-8").replace("__VERSION__", version).replace("__ASSETS__", json.dumps(assets, ensure_ascii=False))
     (DOCS / "sw.js").write_text(sw, encoding="utf-8", newline="\n")
     manifest = {

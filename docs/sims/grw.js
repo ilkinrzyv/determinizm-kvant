@@ -49,7 +49,7 @@ export default function mount(el, opts = {}) {
     g.strokeStyle = t.rule; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(Rr, B); g.stroke();
     g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3;
     for (const lg of [16, 8, 0, -7]) { g.fillText("10" + sup(lg), 4, Y(lg) + 4); g.strokeStyle = t.rule; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(L, Y(lg)); g.lineTo(Rr, Y(lg)); g.stroke(); g.setLineDash([]); }
-    for (const k of [0, 6, 12, 18, 24]) g.fillText("10" + sup(k), X(k) - 8, B + 15);
+    for (const k of [0, 6, 12, 18, 24]) { const s = "10" + sup(k), tw = g.measureText(s).width; g.fillText(s, Math.min(X(k) - tw / 2, w - tw - 1), B + 15); }
     g.fillText("s", 26, T + 4); g.fillText("N →", Rr - 24, B - 6);
     g.strokeStyle = t.laplas; g.lineWidth = 1.6; g.beginPath(); g.moveTo(X(0), Y(16)); g.lineTo(X(24), Y(-8)); g.stroke();
     g.fillStyle = t.born;

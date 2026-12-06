@@ -23,4 +23,6 @@ paths: ["build/build_site.py", "build/app.*", "build/bilik.js", "build/sw.templa
 - Pages: `index.html` (cover plate `sims/lovhe.js`, route `sims/marsrut.js`, full TOC), one page per book file,
   slugs in `PAGES`. `app.js`: theme (localStorage `dikv-theme`), TOC drawer, progress bar, resume (`dikv-last`),
   lazy tool mounting, service worker + "Yeni versiya" notice. `sw.js` precaches every file in `docs/` (videos too)
-  and answers `<video>` byte-range requests from the cache with 206 (`partial()`).
+  except `img/`, and answers `<video>` byte-range requests from the cache with 206 (`partial()`).
+- Figures 1–4: a tool with `figure: N` takes the figure's place on screen; the docx PNG stays after it as
+  `figure.print-only` (lazy, hidden on screen, not precached), so print shows the picture instead of the tool card.

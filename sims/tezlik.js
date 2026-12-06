@@ -61,7 +61,7 @@ export default function mount(el, opts = {}) {
     g.strokeStyle = t.laplas; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L, Y(0.5)); g.lineTo(Rr, Y(0.5)); g.stroke();
     g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3;
     for (const f of [0, 0.5, 1]) g.fillText(fmt(f, 1), 4, Y(f) + 4);
-    for (let e = 0; e <= lmax; e++) g.fillText(e ? "10" + "⁰¹²³⁴⁵"[e] : "1", X(10 ** e) - 6, B + 15);
+    for (let e = 0; e <= lmax; e++) { const s = e ? "10" + "⁰¹²³⁴⁵"[e] : "1", tw = g.measureText(s).width; g.fillText(s, Math.min(X(10 ** e) - tw / 2, w - tw - 1), B + 15); }
     g.fillText("n →", Rr - 24, B - 6);
     runs.forEach((f, k) => {
       g.strokeStyle = t.born; g.globalAlpha = k ? 0.35 : 0.9; g.lineWidth = 1; g.beginPath();
