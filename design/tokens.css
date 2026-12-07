@@ -16,6 +16,7 @@
   --laplas:#1E4A86; --laplas-soft:rgba(30,74,134,.13);
   --born:#B3173F;   --born-soft:rgba(179,23,63,.11);
   --plate-edge:#C9CBC4; --plate-hi:rgba(255,255,255,.85);
+  --aid:#E4EAF3; --aid-edge:#B9C6D8; /* a reader's aid (formula explanations): its own surface, never the page's */
   --font-display:"Libre Bodoni",Didot,"Bodoni 72",Georgia,serif; --font-text:"Literata",Georgia,serif;
   --font-label:var(--font-text); /* labels and numbers in tools (canvas too): the text face, lining tabular figures */
   --measure:38rem; --margin:15rem; --gutter:3rem;
@@ -24,11 +25,11 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#15181D; --paper-2:#1C2027; --ink:#E7E8E3; --ink-2:#AEB2B9; --ink-3:#8A8F97; --rule:#2D323A;
   --laplas:#8DAEEA; --laplas-soft:rgba(141,174,234,.18); --born:#F0708F; --born-soft:rgba(240,112,143,.18);
-  --plate-edge:#30353E; --plate-hi:rgba(255,255,255,.04); color-scheme:dark}}
+  --plate-edge:#30353E; --plate-hi:rgba(255,255,255,.04); --aid:#232E3D; --aid-edge:#3B4D63; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#15181D; --paper-2:#1C2027; --ink:#E7E8E3; --ink-2:#AEB2B9; --ink-3:#8A8F97; --rule:#2D323A;
   --laplas:#8DAEEA; --laplas-soft:rgba(141,174,234,.18); --born:#F0708F; --born-soft:rgba(240,112,143,.18);
-  --plate-edge:#30353E; --plate-hi:rgba(255,255,255,.04); color-scheme:dark}
+  --plate-edge:#30353E; --plate-hi:rgba(255,255,255,.04); --aid:#232E3D; --aid-edge:#3B4D63; color-scheme:dark}
 
 /* ---------- base ---------- */
 *{box-sizing:border-box}
