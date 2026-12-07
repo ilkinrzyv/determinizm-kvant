@@ -50,11 +50,20 @@ export default function mount(el, opts = {}) {
     title: "Dalğa paketi: Δx·Δp ≥ ħ/2",
     tag: "Alət 3.7",
     question: "Qeyri-müəyyənlik münasibəti Δx·Δp ≥ ħ/2: dalğa paketi mövqedə nə qədər dar olsa, impulsda bir o qədər geniş olur. 3.7-dəki statistik oxunuş: Δx və Δp eyni cür hazırlanmış çoxlu sistemdə ölçmə nəticələrinin səpələnməsidir.",
-    steps: [
-      "«Paketin eni σ» sürgüsünü dəyişin: mövqe qrafiki daraldıqca impuls qrafiki genişlənir və əksinə.",
-      "Paketin formasını seçin: «Qauss» hasilin ən kiçik qiymətini (ħ/2) verir, «Qauss + faza» və «İki zirvə» daha böyük qiymət verir — heç vaxt kiçik deyil.",
-      "«1000 ölçmə» düyməsini basın: sistemlərin yarısında mövqe, yarısında impuls ölçülür. Nöqtələr ayrı-ayrı nəticələrdir; “Ölçmələrdən” onların səpələnməsinin hasilini verir.",
+    ask: [
+      ["Determinizmi təkzib edirmi?", "Vacib nəticə: qeyri-müəyyənlik prinsipi özlüyündə determinizmi təkzib etmir.", "3.7"],
+      ["Bom nəzəriyyəsində necədir?", "De Broyl–Bom nəzəriyyəsində hissəciklərin hər an dəqiq trayektoriyası var, lakin həmin nəzəriyyə qeyri-müəyyənlik münasibətlərini tam ödəyir", "3.7"],
+      ["Heyzenberqin nəticəsi zəruri idimi?", "Heyzenberqin 1927-ci ildə səbəbiyyətin qəti olaraq etibarsız olduğu barədə nəticəsi epistemik fərziyyədən ontoloji nəticəyə keçid idi və bu keçid məntiqi cəhətdən zəruri deyil.", "3.7"],
     ],
+    view: {
+      options: [
+        ["poz", "Pozuntu oxunuşu", "Heyzenberqin 1927-ci il oxunuşu: ölçmə sistemi pozur, ona görə mövqe və impulsu eyni vaxtda dəqiq ölçmək olmur. Bu, epistemik oxunuşdur və müasir fizikada natamam sayılır."],
+        ["stat", "Statistik oxunuş", "Eyni hazırlanmış sistemlər ansamblında mövqe və impulsun səpələnmələri birlikdə ixtiyari kiçik ola bilməz. Bu, riyazi teoremdir; aşağıdakı ölçmələr də bunu göstərir."],
+        ["ont", "Ontoloji oxunuş", "Kopenhagen oxunuşu: hissəciyin eyni anda dəqiq mövqeyi və impulsu sadəcə mövcud deyil."],
+      ],
+      value: "poz", story: 8,
+      onchange: (v) => { if (v === "stat" && !xs.length) add(1000); },
+    },
     legend: [
       ["l", "|ψ(x)|² və |φ(p)|²: mövqe və impulsun ehtimal paylanması"],
       ["ld", "səpələnmə: ±Δx və ±Δp"],
@@ -67,9 +76,11 @@ export default function mount(el, opts = {}) {
   ui.body.append(cvX, cvP);
   const sS = slider("Paketin eni σ", { min: 0.4, max: 2.5, step: 0.05, value: s, format: (v) => fmt(v) }, (v) => { s = v; recompute(); });
   const shS = segmented([["qauss", "Qauss"], ["cirp", "Qauss + faza"], ["iki", "İki zirvə"]], shape, (v) => { shape = v; recompute(); });
-  ui.controls.append(sS.el, shS.el, button("1000 ölçmə", () => add(1000)), button("Sıfırla", () => { rnd = mulberry32((Math.random() * 1e9) | 0); xs = []; ps = []; draw(); }));
+  ui.controls.append(sS.el, button("1000 ölçmə", () => add(1000)));
+  ui.more.append(h("div", { class: "controls" }, shS.el, button("Sıfırla", () => { rnd = mulberry32((Math.random() * 1e9) | 0); xs = []; ps = []; draw(); })));
   const R = { dx: stat("Δx", "l", "mövqenin səpələnməsi"), dp: stat("Δp", "l", "impulsun səpələnməsi"), pr: stat("Δx·Δp / ħ", "l", "heç vaxt 0,5-dən kiçik deyil"), smp: stat("Ölçmələrdən", "b", "eyni hasil, ölçmə nəticələrindən"), n: stat("Ölçmə sayı") };
-  ui.readout.append(R.dx.el, R.dp.el, R.pr.el, R.smp.el, R.n.el);
+  ui.readout.append(R.pr.el, R.smp.el);
+  ui.more.append(h("div", { class: "readout" }, R.dx.el, R.dp.el, R.n.el));
 
   function recompute() { const psi = packet(shape, s); rho = density(psi); phi = momentum(psi); xs = []; ps = []; add(2000); }
   function add(k) { xs.push(...draws(rnd, X, rho, k / 2)); ps.push(...draws(rnd, PG, phi, k / 2)); draw(); }
@@ -90,7 +101,7 @@ export default function mount(el, opts = {}) {
     for (const v of pts) { const b = Math.floor(((v + lim) / (2 * lim)) * bins); if (b >= 0 && b < bins) cnt[b]++; }
     const per = Math.max(1, Math.ceil(Math.max(...cnt) / 8)); // one dot = `per` measurements
     cnt.forEach((c, b) => { for (let k = 0; k < Math.round(c / per); k++) { g.beginPath(); g.arc(Xs(-lim + ((b + 0.5) * 2 * lim) / bins), B + 16 + k * 4.2, 1.7, 0, 7); g.fill(); } });
-    g.font = `500 10px ${th.mono}`; g.fillStyle = th.ink2; g.fillText(label, L0, 11);
+    g.font = `500 12px ${th.mono}`; g.fillStyle = th.ink2; g.fillText(label, L0, 11);
   }
 
   function draw() {

@@ -4,7 +4,7 @@
 // unknown (|ψ₀|²-distributed) start; Everett: every outcome happens, "my" hit is the branch I find myself in (Born
 // weights). Checks: the Copenhagen sampler and Bohm's trajectory endpoints give the same ⟨|y|⟩ as |ψ(y,T)|².
 import { mulberry32, fmt, fmtInt, theme, fit, h, lifecycle, reducedMotion } from "./lib/core.js";
-import { frame, button, segmented, stat } from "./lib/ui.js";
+import { frame, button, stat } from "./lib/ui.js";
 import { PAR, field, startY, trajectory } from "./bom.js";
 
 export const Y0 = -8, Y1 = 8, NG = 800;
@@ -27,11 +27,18 @@ export default function mount(el, opts = {}) {
     title: "Empirik ekvivalentlik: eyni histoqram, üç izah",
     tag: "Alət 6.9",
     question: "Empirik ekvivalentlik (6.9): adi laboratoriya şəraitində Kopenhagen, Bom və Everett eyni proqnozları verir, halbuki biri indeterministik, digəri deterministikdir. Alət iki yarıq təcrübəsini üç interpretasiyanın öz mexanizmi ilə “oynadır” və histoqramları müqayisə edir.",
-    steps: [
-      "Bir interpretasiya seçin və «Başlat» düyməsini basın: elektronlar həmin interpretasiyanın mexanizmi ilə ekrana düşür (Bomda xətlər deterministik trayektoriyalardır).",
-      "Daha tez toplamaq üçün «+200» düyməsini basın: “|ψ|²-dən fərq” sıfıra yaxınlaşır.",
-      "İnterpretasiyanı dəyişib eyni addımları təkrarlayın: hər birinin öz histoqramı var. «Sıfırla» hamısını təmizləyir.",
+    ask: [
+      ["Fizika bu sualı həll edə bilərmi?", "Adi laboratoriya şəraitində Kopenhagen, Bom və Everett interpretasiyaları eyni proqnozları verir.", "6.9"],
+      ["Bu nəyin nümunəsidir?", "biri deterministik, digəri indeterministik olan empirik ekvivalent nəzəriyyələr mövcuddur.", "6.9"],
+      ["Sual tam qapalıdırmı?", "Obyektiv kollaps nəzəriyyələri fərqli proqnozlar verir.", "6.9"],
+      ["Seçim nəyə söykənir?", "Hazırda seçim əsasən empirik olmayan meyarlara söykənir: sadəlik, ontoloji qənaət, lokallıq, nisbilik nəzəriyyəsi ilə uyğunluq və ölçmə probleminin ardıcıl həlli.", "6.9"],
     ],
+    view: {
+      options: Object.entries(VIEWS).map(([k, v]) => [k, v[0], v[1] + " Ekrandakı histoqram isə hər üç izahda eynidir."]),
+      value: "kop", story: 9,
+      onchange: (v) => { view = v; trails = []; draw(); life.kick(); },
+      onplay: (on) => { play = on; if (on) life.kick(); },
+    },
     legend: [
       ["l", "|ψ(y,T)|²: üç interpretasiyanın ortaq proqnozu; Bom trayektoriyaları"],
       ["B", "ekrana düşən elektronların histoqramı"],
@@ -41,13 +48,12 @@ export default function mount(el, opts = {}) {
   });
   const cvP = h("canvas", { style: "height:260px", role: "img", "aria-label": "Mexanizm" });
   const cvH = h("canvas", { style: "height:260px", role: "img", "aria-label": "Ekranda histoqram" });
-  const card = h("div", { class: "card note", "aria-live": "polite", style: "grid-column:1/-1" });
-  ui.body.append(cvP, cvH, card);
-  const playB = button(play ? "Dayan" : "Başlat", () => { play = !play; playB.textContent = play ? "Dayan" : "Başlat"; life.kick(); });
-  ui.controls.append(segmented(Object.entries(VIEWS).map(([k, v]) => [k, v[0]]), view, (v) => { view = v; trails = []; draw(); }).el, playB,
-    button("+200", () => { for (let i = 0; i < 200; i++) one(false); draw(); }), button("Sıfırla", () => { hits = { kop: [], bom: [], eve: [] }; trails = []; draw(); }));
+  ui.body.append(cvP, cvH);
+  ui.controls.append(button("+200", () => { for (let i = 0; i < 200; i++) one(false); draw(); }));
+  ui.more.append(h("div", { class: "controls" }, button("Sıfırla", () => { hits = { kop: [], bom: [], eve: [] }; trails = []; draw(); })));
   const R = { n: stat("Bu izahda zərbə"), d: stat("|ψ|²-dən fərq", "b", "0 = proqnozla tam eyni"), m: stat("⟨|y|⟩: ölçmə / proqnoz", "l", "mərkəzdən orta məsafə") };
-  ui.readout.append(R.n.el, R.d.el, R.m.el);
+  ui.readout.append(R.d.el, R.m.el);
+  ui.more.append(h("div", { class: "readout" }, R.n.el));
   const meanAbs = RHO.reduce((s, r, i) => s + r * Math.abs(GRID[i]), 0) / RHO.reduce((s, r) => s + r, 0);
 
   function one(keepTrail) {
@@ -77,7 +83,7 @@ export default function mount(el, opts = {}) {
       if (Array.isArray(tr)) { g.strokeStyle = t.laplas; g.lineWidth = 1; g.beginPath(); tr.forEach((y, k) => { const x = X(k / (tr.length - 1)); k ? g.lineTo(x, Y(y)) : g.moveTo(x, Y(y)); }); g.stroke(); }
       g.fillStyle = t.born; g.beginPath(); g.arc(X(1), Y(Array.isArray(tr) ? tr.at(-1) : tr), 3, 0, 7); g.fill();
     }
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("iki yarıq", Math.max(1, X(0) - 18), H - 3); g.fillText("ekran", X(1) - 30, H - 3);
+    g.font = `500 12px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("iki yarıq", Math.max(1, X(0) - 18), H - 3); g.fillText("ekran", X(1) - 30, H - 3);
   }
   function drawHist(t) {
     const { g, w, h: H } = fit(cvH), L = 8, Rr = w - 8, B = H - 16, T = 12, arr = hits[view], c = hist(arr), n = arr.length || 1;
@@ -88,12 +94,11 @@ export default function mount(el, opts = {}) {
     c.forEach((v, b) => { const x0 = X(Y0 + (b * (Y1 - Y0)) / BINS), x1 = X(Y0 + ((b + 1) * (Y1 - Y0)) / BINS); g.fillRect(x0, Yv(v / n), x1 - x0 - 1, B - Yv(v / n)); });
     g.strokeStyle = t.laplas; g.lineWidth = 1.6; g.beginPath(); GRID.forEach((y, i) => (i ? g.lineTo(X(y), Yv(dens[i])) : g.moveTo(X(y), Yv(dens[i])))); g.stroke();
     g.strokeStyle = t.rule; g.lineWidth = 1; g.beginPath(); g.moveTo(L, B); g.lineTo(Rr, B); g.stroke();
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.laplas; g.fillText("— |ψ(y,T)|²", L, 10);
+    g.font = `500 12px ${t.mono}`; g.fillStyle = t.laplas; g.fillText("— |ψ(y,T)|²", L, 10);
   }
   function draw() {
     const t = theme(el), arr = hits[view];
     drawMech(t); drawHist(t);
-    card.replaceChildren(h("b", {}, VIEWS[view][0] + ". "), VIEWS[view][1]);
     R.n.set(fmtInt(arr.length)); R.d.set(arr.length ? fmt(distance(arr), 3) : "—");
     R.m.set(arr.length ? `${fmt(arr.reduce((s, y) => s + Math.abs(y), 0) / arr.length)} / ${fmt(meanAbs)}` : `— / ${fmt(meanAbs)}`);
   }
@@ -101,7 +106,7 @@ export default function mount(el, opts = {}) {
     if (!play) return "stop";
     acc += dt * (view === "bom" ? 18 : 40); if (acc < 1) return false;
     while (acc >= 1) { acc--; one(true); }
-    if (hits[view].length > 4000) { play = false; playB.textContent = "Başlat"; draw(); return "stop"; }
+    if (hits[view].length > 4000) { draw(); return "stop"; }
   });
   if (!play) for (const v of ["kop", "eve"]) for (let i = 0; i < 1500; i++) hits[v].push(bornHit(rnd));
   draw();

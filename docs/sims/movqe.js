@@ -31,10 +31,10 @@ export default function mount(el) {
     title: "Mövqe seçici: dissertasiyanın sonluğu",
     tag: "Alət 8",
     question: "Mövqe seçici (8-ci addım): dissertasiyada iki mövqe müdafiə oluna bilər — A (ehtiyatlı agnostisizm) və B (qiymətləndirici indeterminizm). 8-ci addımdakı dörd meyar sualı hansının sizə uyğun olduğunu müəyyən etməyə kömək edir.",
-    steps: [
-      "Dörd sualın hər birinə A və ya B cavabını seçin (təkrar toxunsanız, seçim ləğv olunur).",
-      "Dörd cavabdan sonra nəticə görünür: çoxluq təşkil edən mövqe, 2:2 bərabərlikdə isə hər iki mövqe açıq qalır. Müqayisə cədvəli iki mövqeni yan-yana göstərir.",
-      "«Sıfırla» cavabları təmizləyir.",
+    ask: [
+      ["Hansı iki mövqe var?", "Bu təhlil əsasında dissertasiyada iki ardıcıl mövqedən biri seçilə və müdafiə oluna bilər", "8"],
+      ["Seçim nədən asılıdır?", "Seçim fəlsəfi intuisiyanızdan və işin praktik şəraitindən asılıdır; aşağıdakı dörd sual qərarı asanlaşdırır.", "8"],
+      ["Tezis hansı mövqeyə uyğundur?", "Bu tezis aşağıdakı A və B mövqelərindən hər ikisi ilə uyğundur, buna görə mövqe seçimini işin son mərhələsinə saxlamağa imkan verir.", "8"],
     ],
     result: "Seçim hansı olsa da, mərkəzi tezis — determinizmin qiyməti — dəyişmir; yalnız 8-ci addım və Nəticə həmin mövqeyə uyğun qurulur.",
   });

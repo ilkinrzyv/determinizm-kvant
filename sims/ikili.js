@@ -4,7 +4,7 @@
 // resets φ to 0 (↑) or π (↓). Checks: between measurements P(↑) follows cos²; a repeated measurement right after
 // the first gives the same result; R-outcome frequency → cos²(φ/2).
 import { mulberry32, fmt, fmtInt, theme, fit, h, lifecycle, reducedMotion } from "./lib/core.js";
-import { frame, button, segmented, stat } from "./lib/ui.js";
+import { frame, button, stat } from "./lib/ui.js";
 
 export const W = 1; // ω
 export const pUp = (phi) => Math.cos(phi / 2) ** 2;
@@ -25,11 +25,20 @@ export default function mount(el, opts = {}) {
     title: "İkili nəzəriyyə: U və R zaman oxunda",
     tag: "Alət 3.6",
     question: "Fon Neymanın ikili nəzəriyyəsi (3.5–3.6): kvant halı iki cür dəyişir. U (“2-ci proses”) — ölçmələr arasında Şrödinger təkamülü: davamlı, deterministik, geri dönən. R (“1-ci proses”) — ölçmə zamanı kollaps: nəticə ehtimalla seçilir, hal sıçrayışla dəyişir.",
-    steps: [
-      "«Başlat» düyməsini basın: xətt halın U ilə təkamülüdür — P(↑) hamar dalğa kimi dəyişir.",
-      "«Ölç (R)» düyməsini basın: nəticə təsadüfən ↑ və ya ↓ çıxır, xətt həmin nöqtəyə sıçrayır və təkamül oradan yenidən başlayır. Dərhal yenə ölçsəniz, eyni nəticə alınır.",
-      "«Avtomatik ölçmə» ölçmələri müntəzəm aparır. «U: 2-ci proses» və «R: 1-ci proses» düymələri 3.5-dəki cədvəldən hər prosesin xassələrini göstərir.",
+    ask: [
+      ["Kvant mexanikası deterministikdirmi?", "Halın təkamülünə aid edilsə, cavab “bəli”dir; ölçmə nəticələrinə aid edilsə, standart formalizmdə cavab “xeyr”dir.", "3.6"],
+      ["Düzgün sual nədir?", "Düzgün sual belədir: determinizm nəyə aid edilir?", "3.6"],
+      ["Kollaps realdırmı?", "Kollaps real fiziki prosesdirmi, yoxsa sadəcə biliyimizin yenilənməsidir?", "3.6"],
     ],
+    view: {
+      options: [
+        [0, "U: təkamül", "Ölçmə olmayanda hal Şrödinger tənliyi ilə dəyişir (fon Neymanın 2-ci prosesi): deterministik, davamlı, dönən, xətti təkamül. P(↑) hamar dalğa kimi dəyişir."],
+        [1, "R: kollaps", "Ölçmə zamanı kollaps baş verir (fon Neymanın 1-ci prosesi): nəticə təsadüfidir, hal sıçrayışla dəyişir və bu dəyişmə dönməzdir. Dərhal təkrar ölçmə eyni nəticəni verir."],
+      ],
+      value: 0, story: 9,
+      onchange: (v) => { which = v; auto = v === 1; nextAuto = t + 0.6; },
+      onplay: (on) => { play = on; if (on) life.kick(); },
+    },
     legend: [
       ["l", "U: halın deterministik təkamülü, P(↑) = cos²(φ/2)"],
       ["b", "R: ölçmə nəticəsi (yuxarı ↑, aşağı ↓)"],
@@ -37,12 +46,9 @@ export default function mount(el, opts = {}) {
     result: "Ölçmələr arasında hal tam müəyyəndir və qabaqcadan hesablanır; təsadüf yalnız R anında görünür. Ona görə “kvant mexanikası deterministikdirmi?” sualı natamamdır: determinizm halın təkamülünə aid edilsə, cavab “bəli”dir, ölçmə nəticələrinə aid edilsə, standart formalizmdə “xeyr”dir (3.6).",
   });
   const cv = h("canvas", { style: "height:230px", role: "img", "aria-label": "P(↑) zamanla, ölçmə sıçrayışları ilə" });
-  const card = h("div", { class: "card note" });
-  ui.body.append(cv, card);
-  const playB = button(play ? "Dayan" : "Başlat", () => { play = !play; playB.textContent = play ? "Dayan" : "Başlat"; life.kick(); });
-  const autoB = button("Avtomatik ölçmə", () => { auto = !auto; autoB.setAttribute("aria-pressed", String(auto)); nextAuto = t + 2; }, false);
-  ui.controls.append(playB, button("Ölç (R)", measure), autoB, button("Yenidən", () => { rnd = mulberry32((Math.random() * 1e9) | 0); reset(); }),
-    segmented([[0, "U: 2-ci proses"], [1, "R: 1-ci proses"]], which, (v) => { which = v; drawCard(); }).el);
+  ui.body.append(cv);
+  ui.controls.append(button("Ölç (R)", measure));
+  ui.more.append(h("div", { class: "controls" }, button("Yenidən", () => { rnd = mulberry32((Math.random() * 1e9) | 0); reset(); })));
   const R = { p: stat("P(↑) indi", "l", "indi ölçsək, ↑ ehtimalı"), n: stat("Ölçmələr: ↑ / ↓", "b") };
   ui.readout.append(R.p.el, R.n.el);
   let ups = 0, downs = 0;
@@ -61,16 +67,12 @@ export default function mount(el, opts = {}) {
     while (marks.length && marks[0][0] < t - SPAN) marks.shift();
     draw();
   }
-  function drawCard() {
-    card.replaceChildren(h("b", {}, which ? "Kollaps (fon Neymanın “1-ci prosesi”)" : "Şrödinger təkamülü (fon Neymanın “2-ci prosesi”)"),
-      h("div", { class: "kv" }, TABLE.map((r) => h("div", {}, h("span", {}, r[0]), r[1 + which]))));
-  }
   function draw() {
     const { g, w, h: H } = fit(cv), th = theme(el), L = 30, Rr = w - 8, T = 14, B = H - 24, a = Math.max(0, t - SPAN);
     const X = (s) => L + ((s - a) / SPAN) * (Rr - L), Y = (p) => B - p * (B - T);
     g.clearRect(0, 0, w, H);
     g.strokeStyle = th.rule; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(Rr, B); g.stroke();
-    g.font = `500 10px ${th.mono}`; g.fillStyle = th.ink3; g.fillText("1", 14, Y(1) + 4); g.fillText("0", 14, Y(0) + 4); g.fillText("t →", Rr - 22, B + 16);
+    g.font = `500 12px ${th.mono}`; g.fillStyle = th.ink3; g.fillText("1", 14, Y(1) + 4); g.fillText("0", 14, Y(0) + 4); g.fillText("t →", Rr - 22, B + 16);
     g.fillStyle = th.laplas; g.fillText("— U: P(↑) = cos²(φ/2)", L + 6, T - 2);
     segs.forEach(([s0, p0], k) => {
       const s1 = k + 1 < segs.length ? segs[k + 1][0] : t;
@@ -92,6 +94,6 @@ export default function mount(el, opts = {}) {
     t += dt * 1.2;
     if (auto && t >= nextAuto) { measure(); nextAuto = t + 1.5 + 2 * rnd(); }
   });
-  reset(); drawCard();
+  reset();
   return { destroy: () => life.stop() };
 }

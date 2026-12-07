@@ -29,11 +29,22 @@ export default function mount(el) {
     title: "Modlinin trilemması: hansından imtina edirsiniz?",
     tag: "Alət 4.3 · Şəkil 2",
     question: "Modlinin trilemması (4.3): üç iddia — A (tamlıq), B (xəttilik), C (müəyyənlik) — birlikdə doğru ola bilməz, ona görə ölçmə probleminin hər həlli onlardan birini rədd edir. Alət hansı imtinanın hansı nəzəriyyəyə apardığını və o nəzəriyyənin deterministik olub-olmadığını göstərir.",
-    steps: [
-      "Üçbucağın bir küncünə toxunun: həmin iddianı rədd edirsiniz, qalan ikisi saxlanılır.",
-      "Kartda nəticə açılır: hansı nəzəriyyə alınır və o, deterministikdirmi.",
-      "«Heç birindən — “ölçmə” ilkin anlayışdır» düyməsi Kopenhagen mövqeyini göstərir; «Sıfırla» seçimi təmizləyir.",
+    ask: [
+      ["Üç iddia nədir?", "Tim Modlin (Tim Maudlin, 1995) ölçmə problemini üç iddianın uyğunsuzluğu kimi formalaşdırmışdır", "4.3"],
+      ["Determinizm nədən asılıdır?", "Hər ardıcıl interpretasiya onlardan birini rədd etməlidir və determinizm sualının cavabı məhz hansının rədd edildiyindən asılıdır.", "4.3"],
+      ["Bell nə tələb edirdi?", "fundamental nəzəriyyə ölçmənin nə olduğunu özü izah etməlidir.", "4.3"],
     ],
+    view: {
+      options: [
+        ["0", "Üç iddia", "Üç iddia birlikdə doğru ola bilməz: hər ardıcıl interpretasiya onlardan birini rədd etməlidir. Üçbucağın küncünə toxunaraq da seçə bilərsiniz."],
+        ["A", "A-dan imtina", "Tamlıqdan imtina: dalğa funksiyasına əlavə dəyişənlər, məsələn hissəciklərin dəqiq mövqeləri, qəbul olunur. Nəticə de Broyl–Bom nəzəriyyəsidir və o, deterministikdir."],
+        ["B", "B-dən imtina", "Xəttilikdən imtina: Şrödinger tənliyinə real, təsadüfi kollaps mexanizmi əlavə olunur. Nəticə GRW və CSL nəzəriyyələridir və onlar indeterministikdir."],
+        ["C", "C-dən imtina", "Müəyyənlikdən imtina: bütün nəticələr reallaşır, dünya budaqlanır. Nəticə Everett interpretasiyasıdır və o, qlobal səviyyədə deterministikdir."],
+        ["K", "Kopenhagen", "Kopenhagen trilemmanı “ölçmə” anlayışını ilkin, təhlil olunmayan anlayış kimi qəbul etməklə kənara qoyur."],
+      ],
+      value: "0", story: 7,
+      onchange: (v) => set(v === "0" ? null : v),
+    },
     legend: [
       ["l", "deterministik nəzəriyyə"],
       ["b", "indeterministik nəzəriyyə"],
@@ -41,9 +52,7 @@ export default function mount(el) {
     result: "A-dan imtina de Broyl–Bom nəzəriyyəsinə (deterministik), B-dən imtina GRW və CSL-ə (indeterministik), C-dən imtina Everett interpretasiyasına (qlobal deterministik) aparır: üç çıxışdan ikisi deterministikdir. Determinizmin taleyi məhz hansı fərziyyədən imtina edildiyindən asılıdır.",
   });
   const svg = s("svg", { viewBox: "0 0 600 420", role: "img", "aria-label": "Üç iddianın üçbucağı" });
-  const card = h("div", { class: "card note", "aria-live": "polite" });
-  ui.body.append(svg, card);
-  ui.controls.append(button("Heç birindən — “ölçmə” ilkin anlayışdır", () => set("K")), button("Sıfırla", () => set(null)));
+  ui.body.append(svg);
 
   const P = { A: [300, 100], B: [92, 336], C: [508, 336] };
   function set(k) { pick = k; draw(); }
@@ -62,8 +71,8 @@ export default function mount(el) {
     for (const k of ["A", "B", "C"]) {
       const [x, y] = P[k], off = pick === k, ex = EXITS[k];
       const g = s("g", { tabindex: 0, role: "button", "aria-pressed": String(off), "aria-label": `${CLAIMS[k][0]} iddiasından imtina et`, style: "cursor:pointer" });
-      g.addEventListener("click", () => set(pick === k ? null : k));
-      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set(pick === k ? null : k); } });
+      g.addEventListener("click", () => ui.view.set(pick === k ? "0" : k));
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ui.view.set(pick === k ? "0" : k); } });
       g.append(s("circle", { cx: x, cy: y, r: 34, fill: off ? t.paper : t.paper2, stroke: off ? t.born : t.ink, "stroke-width": off ? 2 : 1.2 }));
       g.append(s("text", { x, y: y + 7, "text-anchor": "middle", fill: off ? t.born : t.ink, "font-family": t.display, "font-size": 28 }, k));
       if (off) g.append(s("path", { d: `M${x - 20} ${y - 20}L${x + 20} ${y + 20}`, stroke: t.born, "stroke-width": 2 }));
@@ -71,16 +80,6 @@ export default function mount(el) {
       g.append(s("text", { x, y: ly, "text-anchor": "middle", fill: t.ink, "font-family": t.mono, "font-size": 18, "letter-spacing": "1" }, CLAIMS[k][0].toLocaleUpperCase("az")));
       if (pick === k) g.append(s("text", { x: k === "B" ? x - 40 : k === "C" ? x + 40 : x, y: ty, "text-anchor": k === "B" ? "start" : k === "C" ? "end" : "middle", fill: ex.tone === "b" ? t.born : t.laplas, "font-family": t.mono, "font-size": 16 }, "→ " + ex.theory));
       svg.append(g);
-    }
-    card.replaceChildren();
-    if (!pick) {
-      card.append(h("b", {}, "Üç iddia"), ...["A", "B", "C"].map((k) => h("p", { style: "margin:.45rem 0" }, h("b", {}, `(${k}) ${CLAIMS[k][0]}: `), CLAIMS[k][1] + ".")));
-    } else {
-      const ex = EXITS[pick];
-      card.append(h("div", { class: "mono" }, pick === "K" ? "Kənara qoymaq" : `${pick}-${pick === "A" ? "dan" : "dən"} imtina`),
-        h("p", { style: "font:500 1.25rem var(--font-display);margin:.3rem 0" }, ex.theory),
-        h("p", { class: ex.tone, style: "font:italic 500 .9rem var(--font-label);margin:0 0 .5rem" }, ex.det),
-        h("p", { style: "margin:0" }, ex.text));
     }
   }
   const life = lifecycle(el, draw);

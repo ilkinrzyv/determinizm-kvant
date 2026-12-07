@@ -32,11 +32,12 @@ export default function mount(el, opts = {}) {
     title: "Determinizm və proqnozlaşdırıla bilənlik müstəqil oxlardır",
     tag: "Alət 1.4 · Şəkil 1",
     question: "1.4-ün əsas fikri: determinizm (qanunların özü necədir) və proqnozlaşdırıla bilənlik (biz nəyi qabaqcadan deyə bilirik) ayrı suallardır. Sütunlar qanunun növünü, sətirlər proqnozun mümkün olub-olmadığını göstərir; 1.4-dəki cədvəlin beş sistemi dörd xanaya paylanır.",
-    steps: [
-      "Hər xanadakı kiçik modelə baxın (dayanıbsa, «Başlat»): planet orbiti, çoxlu atomun N(t) əyrisi, 10⁻⁶ fərqlə başlayan iki Lorenz trayektoriyası və tək atom.",
-      "Bir xanaya toxunun: aşağıda 1.4-dəki cədvəldən həmin xananın sistemləri açılır.",
-      "«Yenidən» atomların təsadüfi parçalanma anlarını yeniləyir.",
+    ask: [
+      ["Deterministik, amma proqnozsuz ola bilərmi?", "Birinci istiqamət: deterministik, lakin proqnozlaşdırıla bilməyən sistemlər mövcuddur.", "1.4", "2"],
+      ["Təsadüfi, amma proqnozlaşdırılan ola bilərmi?", "İkinci istiqamət: indeterministik, lakin statistik baxımdan dəqiq proqnozlaşdırılan sistemlər də mövcuddur.", "1.4", "1"],
+      ["Bu iki ox nəyi ayırır?", "Determinizm dünyanın necə olduğu (ontologiya), proqnozlaşdırıla bilənlik isə bizim nə bilə biləcəyimiz (epistemologiya) haqqındadır; bu iki xassə bir-birindən müstəqildir.", "1.4"],
     ],
+    onmark: (m) => { pick = m == null ? null : +m; q.select(pick); card(); },
     legend: [
       ["l", "deterministik qanun və ya onun proqnozu"],
       ["b", "təsadüfi hadisə: atomun parçalanması"],
@@ -55,7 +56,8 @@ export default function mount(el, opts = {}) {
   const info = h("div", { class: "card note", "aria-live": "polite", style: "margin-top:1rem" });
   ui.body.append(q.el, info);
   const playB = button(play ? "Dayan" : "Başlat", () => { play = !play; playB.textContent = play ? "Dayan" : "Başlat"; life.kick(); });
-  ui.controls.append(playB, button("Yenidən", () => { seed = (Math.random() * 1e9) | 0; reset(); }));
+  ui.controls.append(playB);
+  ui.more.append(h("div", { class: "controls" }, button("Yenidən", () => { seed = (Math.random() * 1e9) | 0; reset(); })));
 
   function reset() {
     rnd = mulberry32(seed); T = 0;
@@ -99,7 +101,7 @@ export default function mount(el, opts = {}) {
     g.fillStyle = t.ink; g.beginPath(); g.arc(cx + a * e, cy, 3.5, 0, 7); g.fill();
     g.fillStyle = t.laplas; g.beginPath(); g.arc(px, py, 4.5, 0, 7); g.fill();
     g.strokeStyle = t.laplas; g.beginPath(); g.arc(px, py, 8, 0, 7); g.stroke();
-    g.font = `500 9px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("○ proqnoz = ● hərəkət", 2, H - 3);
+    g.font = `500 11px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("○ proqnoz = ● hərəkət", 2, H - 3);
   }
   function drawDecay(t) {
     const { g, w, h: H } = fit(cvs[1]), L = 4, R = w - 4, Tp = 6, B = H - 14;
@@ -111,14 +113,14 @@ export default function mount(el, opts = {}) {
     g.stroke();
     g.fillStyle = t.born;
     for (let s = 0; s <= Math.min(T, LOOP); s += 0.25) { const n = decays.filter((d) => d > s).length; g.beginPath(); g.arc(X(s), Y(n / N0), 1.8, 0, 7); g.fill(); }
-    g.font = `500 9px ${t.mono}`; g.fillStyle = t.ink3; g.textAlign = "end"; g.fillText("N(t), " + N0 + " atom", R, Tp + 8); g.textAlign = "start";
+    g.font = `500 11px ${t.mono}`; g.fillStyle = t.ink3; g.textAlign = "end"; g.fillText("N(t), " + N0 + " atom", R, Tp + 8); g.textAlign = "start";
   }
   function drawChaos(t) {
     const { g, w, h: H } = fit(cvs[2]), X = (x) => w / 2 + (x / 21) * (w / 2 - 4), Y = (z) => H - 2 - ((z - 4) / 46) * (H - 14);
     g.clearRect(0, 0, w, H);
     const tr = (pts, col, dash) => { g.strokeStyle = col; g.setLineDash(dash); g.lineWidth = 1; g.beginPath(); pts.forEach(([x, z], i) => (i ? g.lineTo(X(x), Y(z)) : g.moveTo(X(x), Y(z)))); g.stroke(); g.setLineDash([]); };
     tr(chaos.tb, t.ink3, [3, 3]); tr(chaos.ta, t.laplas, []);
-    g.font = `500 9px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("Δ₀ = 10⁻⁶", 2, 10);
+    g.font = `500 11px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("Δ₀ = 10⁻⁶", 2, 10);
   }
   function drawAtom(t) {
     const { g, w, h: H } = fit(cvs[3]), cx = w / 2, cy = H * 0.36, L = 6, R = w - 6, ax = H - 16, span = 8;
@@ -128,7 +130,7 @@ export default function mount(el, opts = {}) {
       g.strokeStyle = t.born; g.globalAlpha = Math.max(0, 1 - since / 0.8); g.beginPath(); g.arc(cx, cy, 8 + since * 40, 0, 7); g.stroke(); g.globalAlpha = 1;
       g.strokeStyle = t.ink3; g.beginPath(); g.arc(cx, cy, 8, 0, 7); g.stroke();
     } else { g.fillStyle = t.born; g.beginPath(); g.arc(cx, cy, 8, 0, 7); g.fill(); }
-    g.font = `500 9px ${t.mono}`; g.fillStyle = t.ink3; g.textAlign = "center";
+    g.font = `500 11px ${t.mono}`; g.fillStyle = t.ink3; g.textAlign = "center";
     g.fillText(gone ? "parçalandı" : "nə vaxt?", cx, cy + 22); g.textAlign = "start";
     g.strokeStyle = t.rule; g.beginPath(); g.moveTo(L, ax); g.lineTo(R, ax); g.stroke();
     g.fillStyle = t.born;

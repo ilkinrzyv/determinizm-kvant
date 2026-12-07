@@ -5,7 +5,7 @@
 // deterministic-non-local, GRW/CSL indeterministic-non-local; Copenhagen, QBism and retrocausal models unplaced. Every
 // deterministic-local entry gives up a single outcome or measurement independence (the caption's claim).
 import { theme, h, lifecycle } from "./lib/core.js";
-import { frame, segmented } from "./lib/ui.js";
+import { frame } from "./lib/ui.js";
 import { quad } from "./lib/quad.js";
 
 export const HEAD = ["İnterpretasiya", "Nədən imtina edir?", "Kollaps", "Fundamental determinizm", "Lokallıq", "Ehtimalın statusu", "Əsas çətinlik"];
@@ -43,11 +43,19 @@ export default function mount(el) {
     title: "Sadə lokal determinizm istisna olunub; qalan hər variant öz qiymətini ödəyir",
     tag: "Alət 6.8 · Şəkil 4",
     question: "Əsas interpretasiyaların xəritəsi: sütunlar determinizmi, sətirlər lokallığı göstərir; hər interpretasiyanın yeri 6.8-dəki cədvəldən götürülüb. Başlıqdakı fikir: Bell testlərindən sonra sadə lokal determinizm istisna olunub, qalan hər variant öz qiymətini ödəyir.",
-    steps: [
-      "Bir interpretasiyaya toxunun: kartda 6.8-dəki cədvəldən onun sətri açılır. Hər adın altında onun “qiyməti” yazılıb.",
-      "«Bell testlərindən əvvəl» seçin: sadə lokal determinizm (Laplas tipli) hələ xəritədədir; «Bell testlərindən sonra» onu xəritədən çıxarır.",
-      "Xəritədən kənarda qalanlara baxın: Kopenhagen, QBism və retrokauzal modellər bu iki oxda birmənalı yerləşdirilmir.",
+    ask: [
+      ["Deterministik qalmaq mümkündürmü?", "Əksinə, determinizmi saxlamanın dörd yolu var və hər birinin öz qiyməti mövcuddur", "5.5"],
+      ["Hansı interpretasiyalar eyni proqnoz verir?", "Adi laboratoriya şəraitində Kopenhagen, Bom və Everett interpretasiyaları eyni proqnozları verir.", "6.9"],
+      ["Bu nəyin nümunəsidir?", "biri deterministik, digəri indeterministik olan empirik ekvivalent nəzəriyyələr mövcuddur.", "6.9"],
     ],
+    view: {
+      options: [
+        [false, "Bell testlərindən əvvəl", "Bell testlərindən əvvəl sadə, Laplas tipli lokal determinizm də açıq variant idi."],
+        [true, "Bell testlərindən sonra", "Sadə lokal determinizm istisna olunub: lokal qalmaq istəyən deterministik nəzəriyyə çoxlu dünyaları və ya statistik müstəqilliyin pozulmasını, qeyri-lokal olan isə parametr qeyri-lokallığını qəbul etməlidir."],
+      ],
+      value: true, story: 8,
+      onchange: (v) => { bell = v; draw(); },
+    },
     result: "Deterministik və lokal xanada yalnız Everett və superdeterminizm qalır: biri tək nəticədən, digəri ölçmə müstəqilliyindən imtina edir. Bom deterministikdir, amma qeyri-lokaldır; GRW/CSL həm indeterministik, həm qeyri-lokaldır. Determinizmi saxlamaq mümkündür, amma hər yolun öz qiyməti var.",
   });
   ui.body.style.display = "block";
@@ -72,7 +80,6 @@ export default function mount(el) {
   off.querySelectorAll("button").forEach((b) => (b.style.cssText = "all:unset;cursor:pointer;border-bottom:1px dotted var(--ink-3)"));
   const info = h("div", { class: "card note", "aria-live": "polite", style: "margin-top:1rem" });
   ui.body.append(q.el, off, info);
-  ui.controls.append(segmented([[false, "Bell testlərindən əvvəl"], [true, "Bell testlərindən sonra"]], bell, (v) => { bell = v; draw(); }).el);
 
   function draw() {
     const t = theme(el);

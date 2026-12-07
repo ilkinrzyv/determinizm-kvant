@@ -5,6 +5,7 @@
 import { mulberry32, theme, fit, h, lifecycle } from "./lib/core.js";
 import { frame, segmented } from "./lib/ui.js";
 
+const lc = (s) => s[0].toLocaleLowerCase("az") + s.slice(1);
 export const ROWS = [
   ["Klassik mexanika", "Bütün hissəciklərin mövqe və impulsları", "Adətən bəli; Nortonun günbəzi və sinqulyarlıqlar istisnadır", "line"],
   ["Standart kvant mexanikası", "Kainatın dalğa funksiyası", "Halın təkamülünü bəli, ölçmə nəticələrini yox", "both"],
@@ -21,11 +22,16 @@ export default function mount(el) {
     title: "Laplas demonunun taleyi",
     tag: "Alət 7.6",
     question: "Laplas demonunun taleyi (7.6): 1.1-dəki demon müxtəlif dünya mənzərələrində nəyi bilməli olardı və nəyi proqnozlaşdıra bilərdi? 7.6-dakı cədvəl altı mənzərəni müqayisə edir.",
-    steps: [
-      "Dünya mənzərəsini seçin: klassik mexanika, standart kvant mexanikası, de Broyl–Bom, Everett, GRW / CSL və ya superdeterminizm. Kartda cədvəlin sətri açılır.",
-      "Şəkildə xətlər demonun hesablaya bildiyini, nöqtələr isə onun üçün təsadüf olaraq qalanı göstərir.",
-      "«De Broyl–Bom» seçib «Demon dünyadan kənarda» ilə «Daxili müşahidəçi» arasında keçin: cavab demonun harada durmasından asılıdır.",
+    ask: [
+      ["Demon ölürmü?", "Laplas demonu kvant fizikasında tamamilə ölmür, lakin “işsiz” qalır: hətta deterministik interpretasiyalarda belə onun biliyi dünyanın daxilindəki heç bir varlıq üçün əlçatan deyil.", "7.6"],
+      ["Laplasın idealı nə oldu?", "Laplasın epistemoloji idealı — dünyanın daxilindən gələcəyin tam hesablanması — kvant fizikasında təkzib olunub.", "8"],
+      ["Proqnoz niyə mümkün deyil?", "Deməli, siqnalsızlıq şəraitində Bell korrelyasiyaları göstərən nəticələr heç kəs üçün prinsipcə proqnozlaşdırıla bilməz.", "5.7"],
     ],
+    view: {
+      options: ROWS.map((r, i) => [i, r[0], `Demon nəyi bilməlidir: ${lc(r[1])}. Gələcəyi hesablaya bilərmi: ${lc(r[2])}.`]),
+      value: 0, story: 7,
+      onchange: (v) => { pick = v; draw(); },
+    },
     legend: [
       ["l", "demonun hesablaya bildiyi"],
       ["b", "demon üçün təsadüf olaraq qalan"],
@@ -33,17 +39,16 @@ export default function mount(el) {
     result: INTRO,
   });
   const cv = h("canvas", { style: "height:220px", role: "img", "aria-label": "Demon və dünya" });
-  const card = h("div", { class: "card note", "aria-live": "polite" });
-  ui.body.append(cv, card);
+  ui.body.append(cv);
   const inS = segmented([[false, "Demon dünyadan kənarda"], [true, "Daxili müşahidəçi"]], inside, (v) => { inside = v; draw(); });
-  ui.controls.append(segmented(ROWS.map((r, i) => [i, r[0]]), pick, (v) => { pick = v; draw(); }).el, inS.el);
+  ui.controls.append(inS.el);
 
   function draw() {
     const { g, w, h: H } = fit(cv), t = theme(el), kind = ROWS[pick][3], rnd = mulberry32(3 + pick);
     const bx = w * 0.3, bw = w * 0.66, by = 14, bh = H - 28, x0 = bx + 12, x1 = bx + bw - 12, cy = by + bh / 2;
     g.clearRect(0, 0, w, H);
     g.strokeStyle = t.ink2; g.lineWidth = 1.2; g.strokeRect(bx, by, bw, bh);
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("dünya", bx + 4, by - 3);
+    g.font = `500 12px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("dünya", bx + 4, by - 3);
     // the demon: an eye, outside or inside the box
     const ex = inside ? bx + 26 : bx * 0.45, ey = cy;
     g.strokeStyle = t.ink; g.lineWidth = 1.5; g.beginPath(); g.ellipse(ex, ey, 16, 9, 0, 0, 7); g.stroke();
@@ -63,9 +68,6 @@ export default function mount(el) {
       g.fillStyle = t.born; g.beginPath(); g.arc(x1 - 4, cy + bh * 0.22 * (rnd() < 0.5 ? 1 : -1) * 0.75, 4.5, 0, 7); g.fill();
       g.fillStyle = t.ink3; g.fillText("mən?", x1 - 30, by + 12);
     } else cloud(160, x0, bh * 0.85);
-    const [name, know, can] = ROWS[pick];
-    card.replaceChildren(h("b", { style: "font:500 1.05rem var(--font-display)" }, name),
-      h("div", { class: "kv" }, [["Demon nəyi bilməlidir?", know], ["Gələcəyi hesablaya bilərmi?", can]].map(([k, v]) => h("div", {}, h("span", {}, k), v))));
   }
   const life = lifecycle(el, draw);
   draw();

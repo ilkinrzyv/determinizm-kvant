@@ -24,10 +24,19 @@ export default function mount(el, opts = {}) {
     title: "GRW: bir hissəcik və 10²³ hissəcik",
     tag: "Alət 6.4",
     question: "GRW nəzəriyyəsi (6.4) Şrödinger tənliyinə real, təsadüfi kollaps əlavə edir: hər hissəcik orta hesabla 10¹⁶ saniyədə (yüz milyonlarla ildə) bir dəfə öz-özünə lokallaşır. N hissəcikli cisimdə birinin kollapsı bütün superpozisiyanı aradan qaldırır, ona görə gözləmə müddəti 10¹⁶ s / N-dir.",
-    steps: [
-      "«Hissəcik sayı N» sürgüsünü 1-dən 10²³-ə qədər çəkin: orta gözləmə müddəti xətt üzrə enir.",
-      "«Kollaps gözlə» düyməsini bir neçə dəfə basın: hər kollaps anı təsadüfidir və nöqtələr orta xəttin ətrafına səpələnir. Göstərici “burada” və “orada” superpozisiyasından birinə keçir.",
+    ask: [
+      ["GRW nə əlavə edir?", "Ona kiçik, təsadüfi, qeyri-xətti kollaps mexanizmi əlavə olunur; kollaps heç bir müşahidəçidən asılı olmayan real fiziki prosesdir.", "6.4"],
+      ["Determinizm üçün nə deməkdir?", "Bu, ontoloji indeterminizmin ən aydın və ən ardıcıl versiyasıdır: təsadüf təbiət qanununun özünə yazılıb.", "6.4"],
+      ["Yoxlanıla bilərmi?", "standart kvant mexanikasından fərqli proqnozlar verdiyi üçün eksperimentlə yoxlanıla bilər.", "6.4"],
     ],
+    view: {
+      options: [
+        [0, "Bir hissəcik", "Tək hissəcik orta hesabla təxminən 10¹⁶ saniyədə, yəni yüz milyonlarla ildə bir dəfə kollaps olur: superpozisiya praktik olaraq heç vaxt pozulmur."],
+        [23, "10²³ hissəcik", "Makroskopik cihazda kollaps təxminən 10⁻⁷ saniyədə baş verir: superpozisiya yaranan kimi təsadüfən bir tərəfə kollaps olur."],
+      ],
+      value: 0, story: 7,
+      onchange: (v) => { e = v; sN.set(v); samples = []; side = null; once(); },
+    },
     legend: [
       ["l", "orta gözləmə müddəti 10¹⁶ s / N; göstəricinin dalğa funksiyası"],
       ["b", "ayrı-ayrı təsadüfi kollaps anları"],
@@ -38,7 +47,9 @@ export default function mount(el, opts = {}) {
   const cvS = h("canvas", { style: "height:260px", role: "img", "aria-label": "Superpozisiya və kollaps" });
   ui.body.append(cvL, cvS);
   const sN = slider("Hissəcik sayı N", { min: 0, max: 24, value: e, format: (v) => (v ? "10" + sup(v) : "1") }, (v) => { e = v; samples = []; side = null; draw(); });
-  ui.controls.append(sN.el, button("Kollaps gözlə", () => { const w = wait(rnd, 10 ** e); samples.push(w); if (samples.length > 30) samples.shift(); side = rnd() < 0.5 ? -1 : 1; draw(); }));
+  const once = () => { const w = wait(rnd, 10 ** e); samples.push(w); if (samples.length > 30) samples.shift(); side = rnd() < 0.5 ? -1 : 1; draw(); };
+  ui.controls.append(button("Kollaps gözlə", once));
+  ui.more.append(h("div", { class: "controls" }, sN.el));
   const R = { n: stat("N"), t: stat("Orta müddət", "l", "10¹⁶ s / N"), s: stat("Sonuncu kollaps", "b", "təsadüfi") };
   ui.readout.append(R.n.el, R.t.el, R.s.el);
 
@@ -47,7 +58,7 @@ export default function mount(el, opts = {}) {
     const X = (k) => L + (k / 24) * (Rr - L), Y = (lg) => B - ((lg - ymin) / (ymax - ymin)) * (B - T);
     g.clearRect(0, 0, w, H);
     g.strokeStyle = t.rule; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(Rr, B); g.stroke();
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3;
+    g.font = `500 12px ${t.mono}`; g.fillStyle = t.ink3;
     for (const lg of [16, 8, 0, -7]) { g.fillText("10" + sup(lg), 4, Y(lg) + 4); g.strokeStyle = t.rule; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(L, Y(lg)); g.lineTo(Rr, Y(lg)); g.stroke(); g.setLineDash([]); }
     for (const k of [0, 6, 12, 18, 24]) { const s = "10" + sup(k), tw = g.measureText(s).width; g.fillText(s, Math.min(X(k) - tw / 2, w - tw - 1), B + 15); }
     g.fillText("s", 26, T + 4); g.fillText("N →", Rr - 24, B - 6);
@@ -64,7 +75,7 @@ export default function mount(el, opts = {}) {
     const bump = (c, a) => { g.strokeStyle = t.laplas; g.lineWidth = 1.6; g.beginPath(); for (let x = 8; x <= w - 8; x += 2) { const y = base - a * amp * Math.exp(-((x - c) ** 2) / (2 * sg * sg)); x === 8 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); };
     if (side == null) { bump(c1, 0.5); bump(c2, 0.5); }
     else { bump(side < 0 ? c1 : c2, 1); g.fillStyle = t.born; g.beginPath(); g.arc(side < 0 ? c1 : c2, base + 14, 5, 0, 7); g.fill(); }
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3; g.textAlign = "center";
+    g.font = `500 12px ${t.mono}`; g.fillStyle = t.ink3; g.textAlign = "center";
     g.fillText(side == null ? "superpozisiya: iki yer" : "kollaps: bir yer", w / 2, 14);
     g.fillText("göstərici “burada”", c1, H - 6); g.fillText("göstərici “orada”", c2, H - 6); g.textAlign = "start";
   }

@@ -22,10 +22,10 @@ export default function mount(el, opts = {}) {
     title: "Korrelyasiya: kvant −cos θ və lokal model",
     tag: "Alət 5.3",
     question: "Bell teoreminin rəqəmləri: iki ölçmə parametri arasındakı θ bucağından asılı korrelyasiya E(θ). Kvant mexanikası E(θ) = −cos θ deyir, ən sadə lokal gizli parametr modeli isə düz xətt verir. Fərq kiçik görünür, amma S kəmiyyətində həlledicidir.",
-    steps: [
-      "«θ» sürgüsünü çəkin: iki əyri 0°, 90° və 180°-də üst-üstə düşür, aralarda isə ayrılır.",
-      "«θ-da 500 cüt ölç» düyməsini basın: seçilmiş bucaqda sonlu sayda cütlə “ölçülmüş” korrelyasiya nöqtə kimi əlavə olunur.",
-      "«β» sürgüsünü çəkin: S qrafiki a = 0°, a′ = 90°, b = β, b′ = β + 90° üçündür. Lokal model heç vaxt S ≤ 2 zolağından çıxmır, kvant proqnozu isə β = 45°-də 2,83-ə çatır.",
+    ask: [
+      ["Kvant mexanikası nə proqnozlaşdırır?", "Kvant mexanikası sinqlet halda olan spin cütü üçün korrelyasiyanı E(a, b) = −cos θ kimi proqnozlaşdırır; burada θ parametrlər arasındakı bucaqdır.", "5.3"],
+      ["Lokal nəzəriyyə nəyə tabedir?", "Cavab belədir: istənilən lokal nəzəriyyə müəyyən statistik bərabərsizliyə tabe olmalıdır, kvant mexanikası isə bu bərabərsizliyi pozur.", "5.3"],
+      ["2,83 nədir?", "Bu qiymət kvant mexanikasında mümkün olan maksimumdur (Tsirelson həddi, 1980).", "5.3"],
     ],
     legend: [
       ["l", "kvant proqnozu: E = −cos θ"],
@@ -40,10 +40,11 @@ export default function mount(el, opts = {}) {
   ui.body.append(cvE, cvS);
   const sTh = slider("θ", { min: 0, max: 180, value: th, unit: "°" }, (v) => { th = v; draw(); });
   const sB = slider("β", { min: 0, max: 180, value: beta, unit: "°" }, (v) => { beta = v; draw(); });
-  ui.controls.append(sTh.el, sB.el, button("θ-da 500 cüt ölç", () => measure(500)),
-    button("Sıfırla", () => { dots = []; rnd = mulberry32((Math.random() * 1e9) | 0); draw(); }));
+  ui.controls.append(sTh.el, sB.el, button("θ-da 500 cüt ölç", () => measure(500)));
+  ui.more.append(h("div", { class: "controls" }, button("Sıfırla", () => { dots = []; rnd = mulberry32((Math.random() * 1e9) | 0); draw(); })));
   const R = { q: stat("Kvant E(θ)", "l"), l: stat("Lokal E(θ)"), sq: stat("S kvant (β)", "l", "β = 45°-də 2√2 ≈ 2,83"), sl: stat("S lokal (β)", "", "heç vaxt 2-dən böyük deyil") };
-  ui.readout.append(R.q.el, R.l.el, R.sq.el, R.sl.el);
+  ui.readout.append(R.sq.el, R.sl.el);
+  ui.more.append(h("div", { class: "readout" }, R.q.el, R.l.el));
 
   function measure(n) {
     dots.push([th, sampleE(rnd, quantumPair, 0, th, n), "q"], [th, sampleE(rnd, localPair, 0, th, n), "l"]);
@@ -55,7 +56,7 @@ export default function mount(el, opts = {}) {
     const X = (d) => L + (d / 180) * (R - L), Y = (v) => B - ((v - ymin) / (ymax - ymin)) * (B - T);
     g.clearRect(0, 0, w, H);
     g.strokeStyle = t.rule; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(R, B); g.stroke();
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3;
+    g.font = `500 12px ${t.mono}`; g.fillStyle = t.ink3;
     for (const v of ylab) g.fillText(fmt(v, v % 1 ? 2 : 0), 2, Y(v) + 4);
     for (const d of [0, 45, 90, 135, 180]) { const s = d + "°", tw = g.measureText(s).width; g.fillText(s, Math.min(X(d) - tw / 2, w - tw - 1), B + 15); }
     return { X, Y, L, R, T, B };
@@ -69,7 +70,7 @@ export default function mount(el, opts = {}) {
       curve(g, X, Y, (d) => Eqm(0, d), t.laplas); curve(g, X, Y, (d) => Eloc(0, d), t.ink2, [5, 4]);
       for (const [d, v, k] of dots) { g.fillStyle = k === "q" ? t.born : t.ink2; g.beginPath(); g.arc(X(d), Y(v), 3.2, 0, 7); g.fill(); }
       g.strokeStyle = t.ink3; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(X(th), Y(-1)); g.lineTo(X(th), Y(1)); g.stroke(); g.setLineDash([]);
-      g.font = `500 10px ${t.mono}`; g.fillStyle = t.laplas; g.fillText("— kvant −cos θ", X(96), Y(-0.62));
+      g.font = `500 12px ${t.mono}`; g.fillStyle = t.laplas; g.fillText("— kvant −cos θ", X(96), Y(-0.62));
       g.fillStyle = t.ink2; g.fillText("- - lokal model", X(96), Y(-0.8)); }
     { const { g, w, h: H } = fit(cvS), { X, Y } = axes(g, t, w, H, 0, 3, [0, 1, 2, 2 * Math.SQRT2]);
       g.fillStyle = t.laplasSoft; g.fillRect(X(0), Y(2), X(180) - X(0), Y(0) - Y(2));
@@ -77,7 +78,7 @@ export default function mount(el, opts = {}) {
       g.strokeStyle = t.ink2; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(X(0), Y(2)); g.lineTo(X(180), Y(2)); g.stroke(); g.setLineDash([]);
       g.strokeStyle = t.ink3; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(X(beta), Y(0)); g.lineTo(X(beta), Y(3)); g.stroke(); g.setLineDash([]);
       g.fillStyle = t.laplas; g.beginPath(); g.arc(X(beta), Y(S(Eqm, beta)), 4.5, 0, 7); g.fill();
-      g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink2; g.fillText("lokal hədd S ≤ 2", X(100), Y(1.75)); }
+      g.font = `500 12px ${t.mono}`; g.fillStyle = t.ink2; g.fillText("lokal hədd S ≤ 2", X(100), Y(1.75)); }
     R.q.set(fmt(Eqm(0, th))); R.l.set(fmt(Eloc(0, th))); R.sq.set(fmt(S(Eqm, beta))); R.sl.set(fmt(S(Eloc, beta)));
   }
   const life = lifecycle(el, draw);

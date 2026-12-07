@@ -3,7 +3,7 @@
 // certainty without touching B. Checks: sampled pairs have x_A − x_B = 0 and p_A + p_B = 0 exactly, while x_A alone is
 // spread (unpredictable); hence the reality criterion assigns B both a position and a momentum (step 4).
 import { mulberry32, fmt, theme, fit, h, lifecycle } from "./lib/core.js";
-import { frame, button, segmented, stat } from "./lib/ui.js";
+import { frame, button, stat } from "./lib/ui.js";
 
 const gauss = (rnd) => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
 export function pair(rnd) { const x = gauss(rnd), p = gauss(rnd); return { xA: x, xB: x, pA: p, pB: -p }; }
@@ -21,11 +21,19 @@ export default function mount(el, opts = {}) {
     title: "EPR: uzaqdakı hissəciyi pozmadan proqnozlaşdırmaq",
     tag: "Alət 5.1",
     question: "EPR arqumenti (1935): Eynşteyn, Podolski və Rozen kvant mexanikasının natamam olduğunu göstərmək istəyirdilər. Dolaşıq cütdə B-nin mövqeyi A-nınkına bərabərdir, impulsu isə əks işarəlidir: A-nı ölçməklə B-ni ona toxunmadan dəqiq proqnozlaşdırmaq olur.",
-    steps: [
-      "«A-nın mövqeyini ölç» və ya «A-nın impulsunu ölç» seçin, sonra «Cüt burax və ölç» düyməsini basın.",
-      "Alisanın nəticəsi hər dəfə təsadüfidir, amma “B üçün proqnoz” dərhal dəqiq məlum olur; “Yoxlama” B ölçülsəydi proqnozun tam doğru çıxacağını göstərir.",
-      "«Növbəti →» və «← Əvvəlki» ilə arqumentin addımlarını keçin: reallıq meyarı, dolaşıqlıq, lokallıq və nəticə.",
+    ask: [
+      ["Reallıq meyarı nədir?", "sistemi heç bir şəkildə pozmadan bir kəmiyyətin qiymətini dəqiq proqnozlaşdıra biliriksə, həmin kəmiyyətə uyğun “reallıq elementi” mövcuddur.", "5.1"],
+      ["EPR nə nəticə çıxarır?", "Kvant mexanikası isə onlara eyni anda dəqiq qiymət vermir. Nəticə: kvant mexanikası natamamdır.", "5.1"],
+      ["Gizli proqram nə idi?", "EPR-in gizli proqramı determinizmin bərpası idi: tam nəzəriyyə ölçmə nəticələrini əvvəlcədən müəyyən edən əlavə dəyişənlərə — gizli parametrlərə — malik olmalıdır.", "5.1"],
     ],
+    view: {
+      options: [
+        ["x", "A-nın mövqeyi", "Alisa A-nın mövqeyini ölçür: nəticə hər dəfə təsadüfidir, amma B-nin mövqeyi dərhal dəqiq məlum olur (x_B = x_A)."],
+        ["p", "A-nın impulsu", "Alisa A-nın impulsunu ölçür: nəticə yenə təsadüfidir, amma B-nin impulsu dərhal məlum olur (p_B = −p_A). EPR-ə görə, deməli, B-nin hər ikisi reallıq elementidir."],
+      ],
+      value: "x", story: 7,
+      onchange: (v) => { kind = v; cur = pair(rnd); log.push([kind, cur]); if (log.length > 40) log.shift(); draw(); },
+    },
     legend: [
       ["b", "Alisanın təsadüfi nəticəsi (A)"],
       ["l", "B üçün dəqiq proqnoz"],
@@ -37,8 +45,7 @@ export default function mount(el, opts = {}) {
   const card = h("div", { class: "card note", "aria-live": "polite" });
   ui.body.append(cv, card);
   const prev = button("← Əvvəlki", () => go(step - 1)), next = button("Növbəti →", () => go(step + 1));
-  ui.controls.append(segmented([["x", "A-nın mövqeyini ölç"], ["p", "A-nın impulsunu ölç"]], kind, (v) => { kind = v; cur = null; draw(); }).el,
-    button("Cüt burax və ölç", () => { cur = pair(rnd); log.push([kind, cur]); if (log.length > 40) log.shift(); draw(); }), prev, next);
+  ui.controls.append(button("Cüt burax və ölç", () => { cur = pair(rnd); log.push([kind, cur]); if (log.length > 40) log.shift(); draw(); }), prev, next);
   const R = { a: stat("Alisanın nəticəsi", "b", "hər dəfə təsadüfi"), b: stat("B üçün proqnoz", "l", "x_B = x_A, p_B = −p_A"), c: stat("Yoxlama (B ölçülsə)", "", "proqnoz həmişə doğru çıxır") };
   ui.readout.append(R.a.el, R.b.el, R.c.el);
   function go(k) { step = Math.max(0, Math.min(4, k)); draw(); }
@@ -48,7 +55,7 @@ export default function mount(el, opts = {}) {
     g.clearRect(0, 0, w, H);
     g.strokeStyle = t.laplas; g.lineWidth = 1; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(ax, cy); g.lineTo(bxx, cy); g.stroke(); g.setLineDash([]);
     g.fillStyle = t.ink; g.fillRect(sx - 9, cy - 9, 18, 18);
-    g.font = `500 10px ${t.mono}`; g.textAlign = "center"; g.fillStyle = t.ink3; g.fillText("mənbə", sx, cy + 26);
+    g.font = `500 12px ${t.mono}`; g.textAlign = "center"; g.fillStyle = t.ink3; g.fillText("mənbə", sx, cy + 26);
     const det = (x, lab) => { g.strokeStyle = t.ink2; g.lineWidth = 1.2; g.strokeRect(x - 14, cy - 26, 28, 52); g.fillStyle = t.ink2; g.fillText(lab, x, cy + 42); };
     det(ax, "A · Alisa"); det(bxx, "B · uzaqda");
     // history of Alice's outcomes as dots along a small axis under A, predictions under B

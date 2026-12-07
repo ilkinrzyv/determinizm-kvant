@@ -30,11 +30,11 @@ export default function mount(el, opts = {}) {
     title: "Blox sferası: deterministik fırlanma və ölçmə",
     tag: "Alət 3.3",
     question: "Blox sferası spinin halını (α|↑⟩ + β|↓⟩) sferanın bir nöqtəsi kimi göstərir: şimal qütbü ↑, cənub qütbü ↓. 3.3-dəki fikir: ölçmə olmadıqca hal Şrödinger tənliyi ilə tam deterministik və geri dönən şəkildə dəyişir; ölçmə isə təsadüfi nəticə verir və geri çevrilmir.",
-    steps: [
-      "«θ₀» ilə başlanğıc halı seçin və «Başlat» düyməsini basın: hal vektoru seçilmiş ox ətrafında fırlanır («H ∝ σx» — x oxu, «H ∝ σz» — z oxu).",
-      "«Zamanı geri çevir» düyməsini basın: vektor eyni yolla geri qayıdır və başlanğıca çatanda “ψ(t₀)-dan fərq” praktik olaraq sıfırdır.",
-      "«Ölç (z)» düyməsini basın: nəticə təsadüfən ↑ və ya ↓ çıxır və hal həmin qütbə sıçrayır. İndi zamanı geri çevirsəniz, vektor yalnız ölçmə anına qədər qayıdır — ölçmədən əvvəlki hal bərpa olunmur.",
-      "Sferanı sürüşdürüb çevirə bilərsiniz.",
+    ask: [
+      ["Təkamül deterministikdirmi?", "ilkin hal ψ(0) və Hamilton operatoru H məlumdursa, istənilən t anında hal birmənalı müəyyən olunur.", "3.3"],
+      ["Zamanı geri çevirmək olarmı?", "zamanı geri çevirmək mümkündür; keçmiş hal da birmənalı bərpa olunur.", "3.3"],
+      ["Ölçmədən sonra nə olur?", "Ölçmədən dərhal sonra hal alınmış nəticəyə uyğun hala keçir", "3.5"],
+      ["Laplas üçün nə deməkdir?", "Dalğa funksiyası səviyyəsində kvant mexanikası Laplas üçün ideal mənzərədir.", "3.3"],
     ],
     legend: [
       ["l", "hal vektoru ψ, onun yolu və P(↑) = |α|² qrafiki"],
@@ -50,9 +50,11 @@ export default function mount(el, opts = {}) {
   const axS = segmented([["x", "H ∝ σx"], ["z", "H ∝ σz"]], axis, (v) => { axis = v; reset(); });
   const playB = button(play ? "Dayan" : "Başlat", () => { play = !play; playB.textContent = play ? "Dayan" : "Başlat"; life.kick(); });
   const revB = button("Zamanı geri çevir", () => { dir = -dir; revB.setAttribute("aria-pressed", String(dir < 0)); if (!play) playB.click(); }, false);
-  ui.controls.append(sTh.el, axS.el, playB, revB, button("Ölç (z)", measure), button("Yenidən", () => { rnd = mulberry32((Math.random() * 1e9) | 0); reset(); }));
+  ui.controls.append(playB, revB, button("Ölç (z)", measure));
+  ui.more.append(h("div", { class: "controls" }, sTh.el, axS.el, button("Yenidən", () => { rnd = mulberry32((Math.random() * 1e9) | 0); reset(); })));
   const R = { t: stat("ωt", "", "fırlanma bucağı"), p: stat("|α|² = P(↑)", "l", "↑ nəticəsinin ehtimalı"), n: stat("|α|² + |β|²", "l", "həmişə 1"), back: stat("ψ(t₀)-dan fərq", "l", "geri qayıdanda başlanğıcdan fərq"), m: stat("Ölçmə: ↑ / ↓", "b") };
-  ui.readout.append(R.t.el, R.p.el, R.n.el, R.back.el, R.m.el);
+  ui.readout.append(R.p.el, R.back.el, R.m.el);
+  ui.more.append(h("div", { class: "readout" }, R.t.el, R.n.el));
 
   function reset() {
     psi0 = fromAngles((th0 * Math.PI) / 180); psi = psi0.slice(); t = t0 = 0; dir = 1; revB.setAttribute("aria-pressed", "false");
@@ -84,7 +86,7 @@ export default function mount(el, opts = {}) {
     stroke3d(g, circle3d((a) => P([Math.cos(a), 0, Math.sin(a)])), { color: th.rule });
     const n = AXES[axis];
     stroke3d(g, [P(n.map((v) => -1.25 * v)), P(n.map((v) => 1.25 * v))], { color: th.ink2, dash: [2, 3], back: 0.6 });
-    g.font = `500 11px ${th.mono}`; g.fillStyle = th.ink2; g.textAlign = "center";
+    g.font = `500 13px ${th.mono}`; g.fillStyle = th.ink2; g.textAlign = "center";
     const lab = (v, s) => { const [x, y] = P(v); g.fillText(s, x, y); };
     lab([0, 0, 1.22], "|↑⟩"); lab([0, 0, -1.3], "|↓⟩"); lab(n.map((v) => 1.36 * v), "H");
     // trajectory of the Bloch vector since the last measurement (Laplas layer)
@@ -108,7 +110,7 @@ export default function mount(el, opts = {}) {
     const t1 = Math.max(span, t), X = (s) => L + ((s - (t1 - span)) / span) * (Rr - L), Y = (p) => B - p * (B - Tp);
     g.clearRect(0, 0, w, H);
     g.strokeStyle = th.rule; g.lineWidth = 1; g.beginPath(); g.moveTo(L, Tp); g.lineTo(L, B); g.lineTo(Rr, B); g.stroke();
-    g.font = `500 10px ${th.mono}`; g.fillStyle = th.ink3;
+    g.font = `500 12px ${th.mono}`; g.fillStyle = th.ink3;
     g.fillText("1", 14, Y(1) + 4); g.fillText("½", 14, Y(0.5) + 4); g.fillText("0", 14, Y(0) + 4); g.fillText("ωt →", Rr - 30, B + 16);
     g.fillStyle = th.laplas; g.fillText("— P(↑) = |α(t)|²", L + 6, Tp - 2);
     g.strokeStyle = th.laplas; g.lineWidth = 1.5; g.beginPath(); let on = false;

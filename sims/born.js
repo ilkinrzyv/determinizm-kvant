@@ -17,11 +17,20 @@ export default function mount(el, opts = {}) {
     title: "Born qaydası əlinizdə",
     tag: "Alət 3.4",
     question: "Born qaydası (3.4): hal vektoru |ψ⟩ = α|↑⟩ + β|↓⟩ olduqda ↑ nəticəsinin ehtimalı |α|², ↓ nəticəsininki |β|²-dir. Hal vektoru tam məlum olsa da, tək ölçmənin nəticəsini demir — yalnız ehtimalları verir.",
-    steps: [
-      "«θ» sürgüsü ilə vektoru çevirin: kvadratların sahəsi |α|² və |β|²-dir, cəmləri həmişə 1 qalır (Pifaqor teoremi).",
-      "«Bir dəfə ölç» düyməsini bir neçə dəfə basın: hər dəfə ya ↑, ya ↓ çıxır, vektor isə növbəti nəticəni demir.",
-      "«100 dəfə» ilə çoxlu ölçmə toplayın: sütunlar proqnoz xəttinə yaxınlaşır. «Sıfırla» sayğacları təmizləyir.",
+    ask: [
+      ["Ehtimal necə hesablanır?", "Spin ölçüldükdə nəticə ya ↑, ya da ↓ olur, heç vaxt superpozisiya müşahidə olunmur.", "3.4"],
+      ["Tək elektron haqqında nə deyilir?", "Lakin konkret elektronun hansı nəticəni verəcəyini nəzəriyyə müəyyən etmir və standart formalizmdə bundan artıq məlumat yoxdur.", "3.4"],
+      ["Çoxlu elektronda nə olur?", "Eyni şəkildə hazırlanmış min elektronun təxminən yarısı ↑, yarısı ↓ verəcək.", "3.4"],
     ],
+    view: {
+      options: [
+        [0, "Tam ↑", "Hal ↑ ilə üst-üstədir: |α|² = 1 və hər ölçmə ↑ verir. Burada təsadüf yoxdur."],
+        [45, "Yarı-yarıya", "α = β = 1/√2: hər nəticənin ehtimalı 50%-dir. Vektor tam məlumdur, amma növbəti nəticəni demir."],
+        [30, "75 / 25", "|α|² = 0,75: çoxlu ölçmədə ↑ təxminən dörddə üç olur, tək ölçmənin nəticəsi isə yenə təsadüfidir."],
+      ],
+      value: 45, story: 7,
+      onchange: (v) => { setTheta(v); add(200); },
+    },
     legend: [
       ["l", "hal vektoru |ψ⟩ və proqnoz"],
       ["L", "|α|²: ↑ ehtimalı"],
@@ -33,8 +42,8 @@ export default function mount(el, opts = {}) {
   const hC = h("canvas", { style: "height:300px", "aria-label": "Ölçmə nəticələrinin histoqramı" });
   ui.body.append(stC, hC);
   const th = slider("θ", { min: 0, max: 90, value: S.theta, unit: "°" }, (v) => setTheta(v));
-  ui.controls.append(th.el, button("Bir dəfə ölç", () => add(1)), button("100 dəfə", () => add(100)),
-    button("Sıfırla", () => { S.up = S.down = 0; S.rnd = mulberry32((Math.random() * 1e9) | 0); draw(); }));
+  ui.controls.append(button("Bir dəfə ölç", () => add(1)), button("100 dəfə", () => add(100)));
+  ui.more.append(h("div", { class: "controls" }, th.el, button("Sıfırla", () => { S.up = S.down = 0; S.rnd = mulberry32((Math.random() * 1e9) | 0); draw(); })));
   const r = { p: stat("Proqnoz |α|²", "l", "↑ ehtimalı"), f: stat("Tezlik ↑", "b", "↑ nəticələrinin payı"), n: stat("Ölçmə sayı") };
   ui.readout.append(r.p.el, r.f.el, r.n.el);
 

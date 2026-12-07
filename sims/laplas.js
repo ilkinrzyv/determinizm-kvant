@@ -5,7 +5,7 @@
 // conserved; a demon whose knowledge is off by 10⁻⁹ is off by > 0,1 within the shown 12 units (the epistemic claim
 // fails while the ontic one holds).
 import { mulberry32, fmt, theme, fit, h, lifecycle, reducedMotion } from "./lib/core.js";
-import { frame, button, segmented, slider, stat } from "./lib/ui.js";
+import { frame, button, slider, stat } from "./lib/ui.js";
 
 export const DISK = 0.32, SPEED = 2;
 // advance one particle [x, y, vx, vy] by time dt (dt ≥ 0) with specular reflections
@@ -47,17 +47,27 @@ export function film(ps, T, dt) {
 const T = 12, DT = 0.02, N = Math.round(T / DT);
 
 export default function mount(el, opts = {}) {
-  let seed = +opts.seed || 1, eps = 1e-9, truth, ghost, i = N, dir = 1, play = !reducedMotion();
+  let seed = +opts.seed || 1, eps = 0, truth, ghost, i = N, dir = 1, play = !reducedMotion();
   const ui = frame(el, {
     title: "Laplas demonu: keçmiş də, gələcək də hesablanır",
     tag: "Alət 1.1",
     question: "Laplas demonu — təbiət qanunlarını və bir anın (t = 0) dəqiq vəziyyətini bilən ağıl — həm gələcəyi, həm keçmişi hesablaya bilər. Qutudakı hissəciklər Nyuton qanunu ilə hərəkət edir. Alət dünyanın özünün müəyyən olmasını bizim onu proqnozlaşdıra bilməyimizdən ayırır.",
-    steps: [
-      "«Başlat» düyməsini basın: hissəciklər divarlardan və ortadakı dairədən əks olunaraq hərəkət edir.",
-      "«t» sürgüsünü sola və sağa çəkin: mənfi t keçmişdir, müsbət t gələcək. Qanun hər iki istiqamətdə eyni cür hesablanır.",
-      "«Zamanı geri çevir» düyməsini basın: bütün sürətlər tərsinə dönür və hissəciklər gəldikləri yolla geri qayıdır.",
-      "Demonun dəqiqliyini seçin: «Xəta 10⁻⁹» və «10⁻⁴» — demonun bilgisində çox kiçik xəta var, «Tam bilik» — xəta yoxdur.",
+    ask: [
+      ["Demon nəyi görür?", "gələcək də, keçmiş kimi, onun gözləri önündə olardı.", "1.1"],
+      ["Ontoloji iddia nədir?", "dünyanın indiki vəziyyəti və təbiət qanunları gələcəyi birmənalı müəyyən edir.", "1.1"],
+      ["Epistemoloji iddia nədir?", "kifayət qədər güclü zəka gələcəyi hesablaya bilər.", "1.1"],
+      ["Niyə ikisi ayrılır?", "Müasir fəlsəfədə bu iki iddia ayrılır, çünki biri doğru, digəri yanlış ola bilər", "1.1"],
     ],
+    view: {
+      options: [
+        [0, "Tam bilik", "Demon qanunları və t = 0 anındakı vəziyyəti tam bilir: proqnozu həqiqi hərəkətlə həmişə üst-üstə düşür, zaman geri çevriləndə keçmişi də tapır."],
+        [1e-9, "Xəta 10⁻⁹", "Demonun bilgisində cəmi 10⁻⁹ xəta var. Qanun eyni qalır, amma toqquşmalar xətanı böyüdür və bir müddətdən sonra proqnoz həqiqətdən ayrılır."],
+        [1e-4, "Xəta 10⁻⁴", "Xəta 10⁻⁴ olanda proqnoz daha tez ayrılır: dünya deterministik qalır, proqnoz isə mümkün olmur."],
+      ],
+      value: 0, story: 8,
+      onchange: (v) => { eps = v; i = N; dir = 1; revB.setAttribute("aria-pressed", "false"); build(); life.kick(); },
+      onplay: (on) => { play = on; if (on) life.kick(); },
+    },
     legend: [
       ["dl", "hissəciyin həqiqi yeri"],
       ["r", "biliyi bir az xətalı olan demonun proqnozu"],
@@ -66,13 +76,13 @@ export default function mount(el, opts = {}) {
   });
   const cv = h("canvas", { style: "height:320px;max-width:420px;margin:0 auto", role: "img", "aria-label": "Qutuda hissəciklər" });
   ui.body.append(cv);
-  const sT = slider("t", { min: -T, max: T, step: DT, value: 0, format: (v) => fmt(v, 1) }, (v) => { i = Math.round(v / DT) + N; play = false; playB.textContent = "Başlat"; draw(); });
-  const playB = button(play ? "Dayan" : "Başlat", () => { play = !play; playB.textContent = play ? "Dayan" : "Başlat"; life.kick(); });
-  const revB = button("Zamanı geri çevir", () => { dir = -dir; revB.setAttribute("aria-pressed", String(dir < 0)); if (!play) playB.click(); }, false);
-  const prec = segmented([[1e-9, "Xəta 10⁻⁹"], [1e-4, "10⁻⁴"], [0, "Tam bilik"]], eps, (v) => { eps = v; build(); });
-  ui.controls.append(sT.el, playB, revB, prec.el, button("Yenidən", () => { seed = (Math.random() * 1e9) | 0; build(); }));
+  const sT = slider("t", { min: -T, max: T, step: DT, value: 0, format: (v) => fmt(v, 1) }, (v) => { i = Math.round(v / DT) + N; ui.view.pause(); draw(); });
+  const revB = button("Zamanı geri çevir", () => { dir = -dir; revB.setAttribute("aria-pressed", String(dir < 0)); if (!play) ui.view.play(); }, false);
+  ui.controls.append(revB);
+  ui.more.append(h("div", { class: "controls" }, sT.el, button("Yenidən", () => { seed = (Math.random() * 1e9) | 0; build(); })));
   const R = { t: stat("Zaman t", "", "mənfi — keçmiş, müsbət — gələcək"), e: stat("Demonun xətası", "l", "proqnozla həqiqi yer arasındakı fərq"), s: stat("Başlanğıc xəta", "", "t = 0-da demonun bilgisindəki xəta") };
-  ui.readout.append(R.t.el, R.e.el, R.s.el);
+  ui.readout.append(R.t.el, R.e.el);
+  ui.more.append(h("div", { class: "readout" }, R.s.el));
 
   function build() {
     const rnd = mulberry32(seed), ps = start(rnd);
@@ -98,7 +108,7 @@ export default function mount(el, opts = {}) {
       const [X, Y] = P(a); g.fillStyle = t.laplas; g.beginPath(); g.arc(X, Y, 4.5, 0, 7); g.fill();
       if (eps) { const [U, V] = P(b); g.strokeStyle = t.ink2; g.lineWidth = 1.2; g.beginPath(); g.arc(U, V, 7, 0, 7); g.stroke(); }
     }
-    g.font = `500 11px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("t = " + fmt((i - N) * DT, 1), cx - s + 6, cy - s + 16);
+    g.font = `500 13px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("t = " + fmt((i - N) * DT, 1), cx - s + 6, cy - s + 16);
     R.t.set(fmt((i - N) * DT, 1)); R.e.set(eps ? (err < 1e-3 ? err.toExponential(0).replace("e-", "·10⁻").replace(/\d+$/, (d) => d.replace(/\d/g, (c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c])) : fmt(err, 3)) : "0");
     R.s.set(eps ? (eps === 1e-9 ? "10⁻⁹" : "10⁻⁴") : "0");
     sT.set((i - N) * DT);
@@ -108,7 +118,7 @@ export default function mount(el, opts = {}) {
     if (!play) return "stop";
     acc += (dt * 0.6) / DT; const n = Math.floor(acc); acc -= n; if (!n) return false;
     i += dir * n;
-    if (i >= 2 * N || i <= 0) { i = Math.max(0, Math.min(2 * N, i)); play = false; playB.textContent = "Başlat"; draw(); return "stop"; }
+    if (i >= 2 * N || i <= 0) { i = Math.max(0, Math.min(2 * N, i)); ui.view.pause(); draw(); return "stop"; }
   });
   build();
   return { destroy: () => life.stop() };

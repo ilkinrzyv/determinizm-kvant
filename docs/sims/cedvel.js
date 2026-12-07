@@ -16,10 +16,9 @@ export default function mount(el) {
     title: "Müqayisəli cədvəl: süzgəclə",
     tag: "Alət 6.8",
     question: "6.8-dəki müqayisəli cədvəl süzgəclə: hər interpretasiyanın determinizmə, lokallığa və kollapsa münasibəti. Süzgəcləri birləşdirərək hansı interpretasiyaların hansı xassələri birlikdə saxladığını görmək olar.",
-    steps: [
-      "«Determinizm» sətrində «Bəli» seçin: yalnız fundamental deterministik interpretasiyalar qalır.",
-      "«Lokallıq» sətrində «Lokal» seçin: iki interpretasiya qalır — Everett və superdeterminizm.",
-      "Başqa birləşmələri sınayın; «Hamısı» süzgəci ləğv edir. Kartlardakı mətn 6.8-dəki cədvəldəndir.",
+    ask: [
+      ["Lokal determinizm mümkündürmü?", "Sadə, Laplas tipli lokal determinizm Bell testləri ilə istisna olunub: lokal qalmaq istəyən deterministik nəzəriyyə çoxlu dünyaları və ya statistik müstəqilliyin pozulmasını, qeyri-lokal olan isə parametr qeyri-lokallığını qəbul etməlidir.", "6.8"],
+      ["Seçim nəyə söykənir?", "Hazırda seçim əsasən empirik olmayan meyarlara söykənir: sadəlik, ontoloji qənaət, lokallıq, nisbilik nəzəriyyəsi ilə uyğunluq və ölçmə probleminin ardıcıl həlli.", "6.9"],
     ],
     result: "Həm deterministik, həm lokal olan yalnız iki interpretasiya var və hər biri öz qiymətini ödəyir: Everett tək nəticədən, superdeterminizm ölçmə müstəqilliyindən imtina edir. Bu, Bell teoreminin (5.5) cədvəldəki əksidir.",
   });

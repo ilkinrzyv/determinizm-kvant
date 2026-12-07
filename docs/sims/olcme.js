@@ -27,10 +27,11 @@ export default function mount(el, opts = {}) {
     title: "Ölçmə problemi addım-addım",
     tag: "Alət 4.1",
     question: "Ölçmə problemi (4.1): ölçmə cihazı da atomlardan ibarətdir, yəni o da kvant sistemidir. Əgər hər şey xətti Şrödinger tənliyi ilə dəyişirsə, elektronun superpozisiyası onu ölçən cihaza da keçir — biz isə həmişə yalnız bir nəticə görürük. Alət 4.1-in altı addımını ardıcıl göstərir.",
-    steps: [
-      "«Növbəti →» və «← Əvvəlki» ilə altı addımı bir-bir keçin; hər addımın mətni 4.1-dəndir.",
-      "«|α|²» sürgüsü ilə elektronun superpozisiyasındakı çəkini dəyişin: göstəricinin iki budağının qalınlığı ona uyğun dəyişir.",
-      "5-ci addımdan sonra «Bax» düyməsini bir neçə dəfə basın: hər dəfə göstərici ya G↑, ya G↓ olur — heç vaxt ikisi birdən.",
+    ask: [
+      ["Problem nədədir?", "Şrödinger tənliyi deterministikdirsə və ölçmə cihazları da kvant sistemləridirsə, ölçmə nəticələrinin təsadüfiliyi haradan gəlir?", "4"],
+      ["Cihaz niyə superpozisiyaya düşür?", "Şrödinger tənliyi xətti olduğu üçün superpozisiya cihaza ötürülür", "4.1"],
+      ["Bəs biz nə görürük?", "Lakin biz həmişə yalnız bir müəyyən nəticə görürük.", "4.1"],
+      ["Hansı yollar qalır?", "Deməli, ya Şrödinger tənliyi ölçmə zamanı pozulur, ya dalğa funksiyası reallığın tam təsviri deyil, ya da hər iki nəticə həqiqətən reallaşır.", "4.1"],
     ],
     legend: [
       ["l", "dalğa funksiyasının tərkib hissələri (qalınlıq — çəki)"],
@@ -44,14 +45,15 @@ export default function mount(el, opts = {}) {
   const prev = button("← Əvvəlki", () => go(step - 1)), next = button("Növbəti →", () => go(step + 1));
   const look = button("Bax", () => { const up = rnd() < p; seen[up ? 0 : 1]++; last = up; draw(); });
   const sA = slider("|α|²", { min: 0.05, max: 0.95, step: 0.05, value: p, format: (v) => fmt(v) }, (v) => { p = v; seen = [0, 0]; last = null; draw(); });
-  ui.controls.append(prev, next, sA.el, look);
+  ui.controls.append(prev, next, look);
+  ui.more.append(h("div", { class: "controls" }, sA.el));
   const R = { s: stat("Addım"), g: stat("Göstərici: G↑ / G↓ çəkisi", "l", "tənliyə görə: hər iki budaq qalır"), o: stat("Gördüklərimiz: G↑ / G↓", "b", "hər baxışda yalnız biri") };
   ui.readout.append(R.s.el, R.g.el, R.o.el);
   function go(k) { step = Math.max(0, Math.min(5, k)); last = null; draw(); }
 
   function dial(g, t, cx, cy, r, needles) {
     g.strokeStyle = t.ink2; g.lineWidth = 1.2; g.beginPath(); g.arc(cx, cy, r, Math.PI, 2 * Math.PI); g.stroke();
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3; g.textAlign = "center";
+    g.font = `500 12px ${t.mono}`; g.fillStyle = t.ink3; g.textAlign = "center";
     [["G↑", -0.75], ["G₀", 0], ["G↓", 0.75]].forEach(([s, a]) => g.fillText(s, cx + Math.sin(a) * (r + 12), cy - Math.cos(a) * (r + 12) + 3));
     for (const [a, wgt, col] of needles) {
       g.strokeStyle = col; g.lineWidth = 1 + 5 * wgt; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.sin(a) * r * 0.9, cy - Math.cos(a) * r * 0.9); g.stroke();
@@ -64,7 +66,7 @@ export default function mount(el, opts = {}) {
     g.clearRect(0, 0, w, H);
     // electron: two amplitude bars
     const ex = Math.min(70, w * 0.18), base = H * 0.72, hh = H * 0.5;
-    g.font = `500 11px ${t.mono}`; g.fillStyle = t.ink2; g.textAlign = "center"; g.fillText("elektron", ex, H - 10);
+    g.font = `500 13px ${t.mono}`; g.fillStyle = t.ink2; g.textAlign = "center"; g.fillText("elektron", ex, H - 10);
     [[a, "↑", -14], [b, "↓", 14]].forEach(([amp, s, dx]) => {
       g.fillStyle = step === 2 ? t.ink3 : t.laplas; g.fillRect(ex + dx - 7, base - amp * amp * hh, 14, amp * amp * hh);
       g.fillStyle = t.ink2; g.fillText(s, ex + dx, base + 14);

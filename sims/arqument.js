@@ -3,7 +3,7 @@
 // below is copied from the book by build/gen_arqument.py, so the wording is the owner's.
 // Check (test): seven claims, each with an objection and a reply, and every section they cite exists in the book.
 import { h, theme, lifecycle } from "./lib/core.js";
-import { frame, segmented } from "./lib/ui.js";
+import { frame } from "./lib/ui.js";
 
 // ---- generated: do not edit by hand ----
 export const THESIS = "Kvant fizikası determinizmi nə təsdiq, nə də təkzib edir; o, determinizmin hər mümkün formasına dəqiq müəyyən olunmuş nəzəri qiymət təyin edir. Deterministik nəzəriyyə bu qiymətlərdən ən azı birini ödəməlidir: parametr səviyyəsində qeyri-lokallıq, çoxlu budaqlar, statistik müstəqilliyin pozulması və ya retrokauzallıq. İndeterministik nəzəriyyə isə ya dinamikanı dəyişməli, ya da ölçməni təhlil olunmayan ilkin anlayış kimi saxlamalıdır.";
@@ -54,11 +54,20 @@ export default function mount(el) {
     title: "Arqument xəritəsi: determinizmin qiyməti",
     tag: "Alət 8",
     question: "Arqument xəritəsi: dissertasiyanın mərkəzi tezisi — “determinizmin qiyməti” — onun üç komponenti və yeddi əsas iddia. Hər iddia üçün ona qarşı ən güclü etiraz və cavab göstərilir; bütün mətn 8-ci addımdandır.",
-    steps: [
-      "Yuxarıda mərkəzi tezisi və onun üç komponentini oxuyun.",
-      "İddialardan birinə toxunun: ona qarşı ən güclü etiraz və cavab açılır; mötərizədəki nömrələr iddianın əsaslandığı bölmələrdir.",
-      "«Yalnız etirazlar» və ya «Yalnız cavablar» ilə bütün iddiaları bir növ mətn üzrə müqayisə edin; «Hamısı» hər ikisini qaytarır.",
+    ask: [
+      ["Mərkəzi tezis nədir?", "kvant fizikası determinizm sualını “bəli və ya xeyr” sualından “hansı qiymətə?” sualına çevirir.", "8"],
+      ["Determinizm təkzib olunurmu?", "Kvant fizikası determinizmi nə təsdiq, nə də təkzib edir; o, determinizmin hər mümkün formasına dəqiq müəyyən olunmuş nəzəri qiymət təyin edir.", "8"],
+      ["Etirazlar niyə verilir?", "Güclü dissertasiya öz iddialarına qarşı ən güclü etirazları özü qaldırır və cavablandırır.", "8"],
     ],
+    view: {
+      options: [
+        ["all", "Hamısı", "Yeddi əsas iddia, hər birinə ən güclü etiraz və mümkün cavab."],
+        ["e", "Yalnız etirazlar", "Yalnız etirazlar: hər iddiaya qarşı ən güclü arqument."],
+        ["c", "Yalnız cavablar", "Yalnız cavablar: dissertasiyanın hər etiraza verdiyi cavab."],
+      ],
+      value: "all",
+      onchange: (v) => { show = v; draw(); },
+    },
     legend: [
       ["bd", "etiraz"],
       ["l", "cavab"],
@@ -68,7 +77,6 @@ export default function mount(el) {
   ui.body.style.display = "block";
   const top = h("div"), list = h("ol", { style: "list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.5rem" });
   ui.body.append(top, list);
-  ui.controls.append(segmented([["all", "Hamısı"], ["e", "Yalnız etirazlar"], ["c", "Yalnız cavablar"]], show, (v) => { show = v; draw(); }).el);
 
   function draw() {
     const t = theme(el);

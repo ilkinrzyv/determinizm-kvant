@@ -2,7 +2,7 @@
 // text gives; items without a year keep the text's order). Tone: "l" = determinism, "b" = chance / indeterminism.
 // Check: within each era the dated items run in time order, and the timeline ends in 1935.
 import { theme, h, lifecycle } from "./lib/core.js";
-import { frame, segmented } from "./lib/ui.js";
+import { frame } from "./lib/ui.js";
 
 export const ERAS = ["Antik dövr", "Yeni dövr", "Klassik fizikanın çatları", "Kvant inqilabı (1900–1935)"];
 export const ITEMS = [
@@ -37,11 +37,20 @@ export default function mount(el) {
     title: "Antik zərurətdən kvant inqilabına",
     tag: "Alət 2",
     question: "2-ci addımın xülasəsi: zərurət (determinizm) və təsadüf (indeterminizm) ideyalarının antik atomçulardan 1935-ə qədər tarixi. Yalnız mətndə verilən tarixlər göstərilir.",
-    steps: [
-      "Xətt boyunca aşağı enin: dövrlər ardıcıllıqla gəlir — antik dövr, yeni dövr, klassik fizikanın çatları, kvant inqilabı.",
-      "Bir sətrə toxunun: 2-ci addımın mətnindən qısa izah açılır; təkrar toxunsanız, bağlanır.",
-      "«Determinizm» və ya «Təsadüf» ilə yalnız bir tərəfi göstərin; «Hamısı» bütün siyahını qaytarır.",
+    ask: [
+      ["Mübahisə haradan başlayır?", "Determinizm və indeterminizm mübahisəsi antik atomistlərdən başlayır; kvant fizikası onu metafizikadan laboratoriyaya keçirdi.", "2"],
+      ["İlk indeterminizm nə idi?", "Bu, fiziki indeterminizmin tarixdə ilk sistemli versiyasıdır və o, məhz azadlığı xilas etmək üçün irəli sürülmüşdü.", "2.1"],
+      ["Kvant fizikasının yeniliyi nədir?", "Bu addım göstərir ki, klassik fizika da tam deterministik deyildi və kvant fizikasının yeniliyi ehtimalın fundamental səviyyəyə daxil olmasıdır.", "2"],
     ],
+    view: {
+      options: [
+        ["all", "Hamısı", "Antik atomçulardan 1935-ə qədər bütün mövqelər. Bir sətrə toxunanda 2-ci addımın mətnindən qısa izah açılır."],
+        ["l", "Determinizm", "Yalnız zərurət və determinizm tərəfindəki mövqelər."],
+        ["b", "Təsadüf", "Yalnız təsadüf və indeterminizm tərəfindəki mövqelər."],
+      ],
+      value: "all",
+      onchange: (v) => { filt = v; draw(); },
+    },
     legend: [
       ["ol", "zərurət və determinizm tərəfi"],
       ["b", "təsadüf və indeterminizm tərəfi"],
@@ -52,7 +61,6 @@ export default function mount(el) {
   ui.body.style.display = "block";
   const list = h("ol", { style: "list-style:none;margin:0;padding:0 0 0 1.4rem;position:relative" });
   ui.body.append(list);
-  ui.controls.append(segmented([["all", "Hamısı"], ["l", "Determinizm"], ["b", "Təsadüf"]], filt, (v) => { filt = v; draw(); }).el);
 
   function draw() {
     const t = theme(el);

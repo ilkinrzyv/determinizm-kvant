@@ -20,11 +20,22 @@ export default function mount(el, opts = {}) {
     title: "Nortonun günbəzi: bir başlanğıc, sonsuz gələcək",
     tag: "Alət 2.3",
     question: "Nortonun günbəzi: determinizm klassik Nyuton mexanikasında da həmişə təmin olunmur. Zirvədə sükunətdə duran kürə üçün hərəkət tənliyi (r″ = √r) həm “yerində qalır” həllinə, həm də istənilən T anında heç bir səbəb olmadan sürüşməyə başlayan həllərə icazə verir.",
-    steps: [
-      "«T» sürgüsü ilə kürənin hərəkətə başlayacağı anı, «← sola» və ya «sağa →» ilə istiqaməti seçin və «Burax» düyməsini basın.",
-      "r(t) qrafikinə baxın: solğun xətlər başqa T-lərə uyğun həllərdir, qalın xətt — sizin seçdiyiniz. Hamısı eyni başlanğıcdan (r = 0) çıxır.",
-      "«Təsadüfi T» T-ni və istiqaməti təsadüfi seçir: qanunun özü bu seçimi etmir.",
+    ask: [
+      ["Klassik fizika deterministikdirmi?", "Klassik fizika populyar təsəvvürdə olduğu qədər deterministik deyil.", "2.3"],
+      ["Kürə niyə sürüşür?", "Xüsusi formalı günbəzin zirvəsində sükunətdə duran kürə Nyuton qanunlarına görə istənilən T anında, heç bir səbəb olmadan, istənilən istiqamətdə sürüşməyə başlaya bilər.", "2.3"],
+      ["Bunun səbəbi nədir?", "Səbəb budur ki, tənliyin sağ tərəfi r = 0 nöqtəsində Lipşits şərtini ödəmir və həllin yeganəlik teoremi işləmir.", "2.3"],
+      ["Kvant müzakirəsi üçün nə deməkdir?", "Bu nəticə kvant müzakirəsi üçün vacibdir: determinizm “klassik norma”, indeterminizm isə “kvant istisnası” deyil.", "2.3"],
     ],
+    view: {
+      options: [
+        [0.5, "T = 0,5", "Kürə zirvədə sükunətdədir və T = 0,5 anında heç bir səbəb olmadan sürüşməyə başlayır."],
+        [2, "T = 2", "Eyni başlanğıc, başqa həll: kürə T = 2-də o biri tərəfə sürüşür. Bu xətt də Nyuton qanununun dəqiq həllidir."],
+        [3.5, "T = 3,5", "Yenə eyni başlanğıc: qanun nə anı, nə istiqaməti seçir. Heç tərpənməmək, yəni r(t) = 0 da həlldir."],
+      ],
+      value: 2, story: 7,
+      onchange: (v) => { T = v; dir = v === 2 ? -1 : 1; sT.set(T); dirS.set(dir); go(); },
+      onplay: (on) => { play = on; if (on) { if (t >= end()) t = 0; life.kick(); } },
+    },
     legend: [
       ["l", "r(t): kürənin zirvədən uzaqlaşması (günbəzdə — keçdiyi yol)"],
       ["b", "T: kürənin sükunətdən çıxdığı an"],
@@ -38,10 +49,11 @@ export default function mount(el, opts = {}) {
   const sT = slider("T", { min: 0, max: 4, step: 0.1, value: T, format: (v) => fmt(v, 1) }, (v) => { T = v; t = play ? 0 : end(); draw(); });
   const dirS = segmented([[-1, "← sola"], [1, "sağa →"]], dir, (v) => { dir = v; draw(); });
   const go = () => { t = 0; play = true; life.kick(); };
-  ui.controls.append(sT.el, dirS.el, button("Burax", go),
-    button("Təsadüfi T", () => { T = Math.round(rnd() * 40) / 10; dir = rnd() < 0.5 ? -1 : 1; sT.set(T); dirS.set(dir); go(); }));
+  ui.controls.append(button("Təsadüfi T", () => { T = Math.round(rnd() * 40) / 10; dir = rnd() < 0.5 ? -1 : 1; sT.set(T); dirS.set(dir); go(); }));
+  ui.more.append(h("div", { class: "controls" }, sT.el, dirS.el, button("Burax", go)));
   const R = { t: stat("t"), r: stat("r(t)", "l", "zirvədən məsafə"), a: stat("r″", "l", "təcil"), s: stat("√r", "l", "qüvvə: hər an r″-ə bərabərdir") };
-  ui.readout.append(R.t.el, R.r.el, R.a.el, R.s.el);
+  ui.readout.append(R.a.el, R.s.el);
+  ui.more.append(h("div", { class: "readout" }, R.t.el, R.r.el));
   const end = () => Math.min(TMAX, T + EDGE);
 
   function drawDome(th) {
@@ -59,7 +71,7 @@ export default function mount(el, opts = {}) {
     }
     const nx = dir * Math.sqrt(s), ny = -Math.sqrt(1 - s); // outward normal: (side·sin θ, −cos θ)
     g.fillStyle = th.ink; g.beginPath(); g.arc(bx + nx * 9, by + ny * 9, 8, 0, 7); g.fill();
-    g.font = `500 10px ${th.mono}`; g.fillStyle = th.ink3; g.textAlign = "center";
+    g.font = `500 12px ${th.mono}`; g.fillStyle = th.ink3; g.textAlign = "center";
     g.fillText(t <= T ? "sükunət — r = 0" : s >= 0.999 ? "kənara çatdı" : "sürüşür", cx, H - 8); g.textAlign = "start";
   }
 
@@ -68,7 +80,7 @@ export default function mount(el, opts = {}) {
     const X = (x) => L + (x / TMAX) * (Rr - L), Y = (v) => B - Math.min(v, 1.05) * (B - Tp) / 1.05;
     g.clearRect(0, 0, w, H);
     g.strokeStyle = th.rule; g.lineWidth = 1; g.beginPath(); g.moveTo(L, Tp); g.lineTo(L, B); g.lineTo(Rr, B); g.stroke();
-    g.font = `500 10px ${th.mono}`; g.fillStyle = th.ink3;
+    g.font = `500 12px ${th.mono}`; g.fillStyle = th.ink3;
     g.fillText("r", 8, Tp + 6); g.fillText("1", 14, Y(1) + 4);
     for (let k = 0; k <= TMAX; k += 2) g.fillText(String(k), X(k) - 3, B + 15);
     g.fillText("t →", Rr - 22, B - 6);

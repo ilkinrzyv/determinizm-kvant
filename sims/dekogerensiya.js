@@ -26,11 +26,19 @@ export default function mount(el, opts = {}) {
     title: "Dekogerensiya: interferensiya mühitə yayılır",
     tag: "Alət 4.4",
     question: "Dekogerensiya (4.4): cihaz ətraf mühitlə — hava molekulları, fotonlar — toqquşduqca mühit “hansı budaq?” barədə məlumat alır və interferensiya itir. Alət dekogerensiyanın nəyi izah etdiyini (niyə makroskopik superpozisiya görmürük) və nəyi izah etmədiyini (niyə konkret bir nəticə reallaşır) göstərir.",
-    steps: [
-      "«Mühiti aç» düyməsini basın və ya «Toqquşmalar k» sürgüsünü çəkin: interferensiya zolaqları itir, ρ matrisinin diaqonaldan kənar elementləri sıfıra enir.",
-      "Diaqonala baxın: |α|² və |β|² heç dəyişmir. «|α|²» sürgüsü onları, «Hər toqquşma φ» isə bir toqquşmanın nə qədər məlumat apardığını dəyişir.",
-      "«Ölç» düyməsini basın: nəticə yenə |α|² ehtimalı ilə təsadüfi çıxır — dekogerensiya hansı nəticənin çıxacağını seçmir.",
+    ask: [
+      ["Dekogerensiya nəyi izah edir?", "Dekogerensiya nəzəriyyəsi (Zeh 1970; Zurek 1981, 2003) makroskopik superpozisiyaları niyə görmədiyimizi izah edir, lakin konkret bir nəticənin niyə reallaşdığını izah etmir.", "4.4"],
+      ["Bütövlükdə nə qalır?", "Lakin bütövlükdə sistem və mühit hələ də superpozisiyadadır.", "4.4"],
+      ["İnterpretasiyanı əvəz edirmi?", "Buna görə dekogerensiya interpretasiyanı əvəz etmir, lakin hər müasir interpretasiyanın mühüm tərkib hissəsidir.", "4.4"],
     ],
+    view: {
+      options: [
+        [0, "Mühitsiz", "Mühitlə toqquşma yoxdur: zolaqlar aydındır, ρ matrisinin diaqonaldan kənar elementləri tam qiymətindədir."],
+        [60, "Mühitlə", "Hava molekulları və fotonlarla toqquşmalar faza əlaqələrini mühitə yayır: zolaqlar itir, sistem lokal olaraq klassik qarışıq kimi görünür. Amma bütövlükdə sistem və mühit hələ də superpozisiyadadır."],
+      ],
+      value: 0, story: 9,
+      onchange: (v) => { k = 0; sK.set(0); play = v > 0; draw(); if (play) life.kick(); },
+    },
     legend: [
       ["l", "dalğa funksiyasının proqnozu və koherentlik |ρ₀₁|"],
       ["b", "ekrandakı ayrı-ayrı zərbələr; ρ-nun diaqonalı (ehtimallar)"],
@@ -43,18 +51,18 @@ export default function mount(el, opts = {}) {
   const sK = slider("Toqquşmalar k", { min: 0, max: 60, value: k }, (v) => { k = v; draw(); });
   const sP = slider("|α|²", { min: 0.05, max: 0.95, step: 0.05, value: p, format: (v) => fmt(v) }, (v) => { p = v; out = [0, 0]; draw(); });
   const sF = slider("Hər toqquşma φ", { min: 0.05, max: 0.8, step: 0.05, value: phi, format: (v) => fmt(v) }, (v) => { phi = v; draw(); });
-  const playB = button("Mühiti aç", () => { play = !play; playB.textContent = play ? "Dayan" : "Mühiti aç"; if (play && k >= 60) { k = 0; } life.kick(); });
-  ui.controls.append(sK.el, sP.el, sF.el, playB,
-    button("Ölç", () => { out[rnd() < p ? 0 : 1]++; draw(); }),
-    button("Yenidən", () => { k = 0; sK.set(0); out = [0, 0]; rnd = mulberry32((Math.random() * 1e9) | 0); newHits(); draw(); }));
+  ui.controls.append(button("Ölç", () => { out[rnd() < p ? 0 : 1]++; draw(); }));
+  ui.more.append(h("div", { class: "controls" }, sK.el, sP.el, sF.el,
+    button("Yenidən", () => { k = 0; sK.set(0); out = [0, 0]; rnd = mulberry32((Math.random() * 1e9) | 0); newHits(); draw(); })));
   const R = { o: stat("|ρ₀₁| = görünmə V/2", "l", "interferensiyanın ölçüsü"), pl: stat("Tr ρ² (sistem)", "l", "1 = təmiz hal; azalır = qarışıq"), pg: stat("Sistem + mühit", "l", "bütövün təmizliyi: həmişə 1"), m: stat("Ölçmə: 0 / 1", "b") };
-  ui.readout.append(R.o.el, R.pl.el, R.pg.el, R.m.el);
+  ui.readout.append(R.o.el, R.pg.el, R.m.el);
+  ui.more.append(h("div", { class: "readout" }, R.pl.el));
 
   function drawFringes(t, r) {
     const { g, w, h: H } = fit(cvF), L = 8, Rr = w - 8, T = 16, B = H * 0.55, V = visibility(r), per = 3;
     const X = (x) => L + (x / per) * (Rr - L);
     g.clearRect(0, 0, w, H);
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("ekran: intensivlik və zərbələr", L, 11);
+    g.font = `500 12px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("ekran: intensivlik və zərbələr", L, 11);
     g.strokeStyle = t.rule; g.lineWidth = 1; g.beginPath(); g.moveTo(L, B); g.lineTo(Rr, B); g.stroke();
     g.strokeStyle = t.laplas; g.lineWidth = 1.6; g.beginPath();
     for (let i = 0; i <= 300; i++) { const x = (i / 300) * per, y = B - fringe(x, V) * (B - T); i ? g.lineTo(X(x), y) : g.moveTo(X(x), y); }
@@ -66,7 +74,7 @@ export default function mount(el, opts = {}) {
   function drawMatrix(t, r) {
     const { g, w, h: H } = fit(cvM), s = Math.min(w * 0.6, H * 0.62) / 2, ox = (w - 2 * s) / 2, oy = 22;
     g.clearRect(0, 0, w, H);
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3; g.textAlign = "center"; g.fillText("ρ (yalnız sistem)", w / 2, 12);
+    g.font = `500 12px ${t.mono}`; g.fillStyle = t.ink3; g.textAlign = "center"; g.fillText("ρ (yalnız sistem)", w / 2, 12);
     for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
       const v = Math.abs(r[i][j]), x = ox + j * s, y = oy + i * s, d = i === j, a = Math.sqrt(Math.min(1, v / 0.5)) * (s - 10);
       g.strokeStyle = t.rule; g.lineWidth = 1; g.strokeRect(x, y, s, s);
@@ -74,7 +82,7 @@ export default function mount(el, opts = {}) {
       g.fillStyle = d ? t.born : t.laplas; g.font = `500 ${Math.max(11, s / 5)}px ${t.mono}`; g.fillText(fmt(r[i][j]), x + s / 2, y + s / 2 + 5);
     }
     const cy = oy + 2 * s + 18, L = ox, Rr = ox + 2 * s, Bt = H - 6, Tp = cy + 4;
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3; g.textAlign = "start"; g.fillText("|ρ₀₁|(k)", L, cy);
+    g.font = `500 12px ${t.mono}`; g.fillStyle = t.ink3; g.textAlign = "start"; g.fillText("|ρ₀₁|(k)", L, cy);
     g.strokeStyle = t.laplas; g.lineWidth = 1.2; g.beginPath();
     for (let q = 0; q <= 60; q++) { const x = L + (q / 60) * (Rr - L), y = Bt - (Math.abs(rho(p, q, phi)[0][1]) / 0.5) * (Bt - Tp); q ? g.lineTo(x, y) : g.moveTo(x, y); }
     g.stroke();
@@ -91,7 +99,7 @@ export default function mount(el, opts = {}) {
     if (!play) return "stop";
     acc += dt * 6; if (acc < 1) return false;
     k = Math.min(60, k + Math.floor(acc)); acc %= 1; sK.set(k);
-    if (k >= 60) { play = false; playB.textContent = "Mühiti aç"; draw(); return "stop"; }
+    if (k >= 60) { play = false; draw(); return "stop"; }
   });
   newHits();
   draw();

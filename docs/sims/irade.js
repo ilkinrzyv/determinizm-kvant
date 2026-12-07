@@ -28,10 +28,10 @@ export default function mount(el) {
     title: "İradə azadlığı xəritəsi",
     tag: "Alət 7.2",
     question: "İradə azadlığı problemi (7.2): kvant indeterminizmi azadlığa yer açırmı? Hər mövqe cədvəldəki iki suala verdiyi cavabla yerləşir: determinizm doğrudurmu (sütunlar) və determinizm azadlıqla uyğundurmu (sətirlər). Aşağıdakı şkala Teqmarkın beyin üçün hesabladığı zaman miqyaslarıdır.",
-    steps: [
-      "Bir mövqeyə toxunun: kartda onun kvant fizikasına münasibəti, nümayəndələri və ona aid əsas arqumentlər açılır.",
-      "«Libertarianizm» mövqeyini seçin: Keynin modelini ona qarşı təsadüf və neyrofizioloji etirazlarla müqayisə edin.",
-      "Zaman şkalasına baxın: beyində kvant superpozisiyasının dağılması (dekogerensiya) neyron proseslərindən ən azı 10 tərtib tez baş verir.",
+    ask: [
+      ["Kvant təsadüfü azadlıq verirmi?", "Kvant indeterminizmi iradə azadlığını avtomatik təmin etmir: o, determinizmin yaratdığı problemi aradan qaldıra bilər, amma təsadüfün yaratdığı yeni problemi gətirir.", "7.2"],
+      ["Təsadüf etirazı nədir?", "Qərarım kvant təsadüfü ilə müəyyən olunursa, o, mənim nəzarətimdə deyil: zər atmaq azadlıq deyil.", "7.2"],
+      ["Nəticə nədir?", "Nəticə: kvant fizikası iradə azadlığı problemini həll etmir.", "7.2"],
     ],
     legend: [
       ["B", "beyində dekogerensiya: 10⁻²⁰–10⁻¹³ s"],

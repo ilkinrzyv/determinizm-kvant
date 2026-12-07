@@ -9,7 +9,7 @@
 // Checks: dark fringe at u = 1/(2d) for D = 0; V = 1 → 0 as D = 0 → 1; the contrast measured from the dots
 // (method of moments) matches √(1 − D²); spacing λL/d = 12,5 µm at d = 4 µm.
 import { mulberry32, fmt, fmtInt, theme, fit, h, lifecycle, reducedMotion } from "./lib/core.js";
-import { frame, button, segmented, slider, stat } from "./lib/ui.js";
+import { frame, button, slider, stat } from "./lib/ui.js";
 
 const sinc2 = (x) => (x === 0 ? 1 : (Math.sin(x) / x) ** 2);
 export const visibility = (D) => Math.sqrt(Math.max(0, 1 - D * D));
@@ -57,12 +57,22 @@ export default function mount(el, opts = {}) {
     title: "Tək elektron interferensiyası",
     tag: "Alət 3.8",
     question: "İki yarıq təcrübəsi tək elektronla (3.8): elektronlar bir-bir göndərilir və hər biri ekranda bir nöqtə qoyur. Tək elektronun harada düşəcəyini heç nə demir, amma minlərlə nöqtə dalğa funksiyasının proqnozunu — interferensiya zolaqlarını — dəqiq təkrarlayır. Güllə və dalğa ilə müqayisə elektronun nə klassik hissəcik, nə də klassik dalğa olduğunu göstərir.",
-    steps: [
-      "«Başlat» düyməsini basın: elektronlar bir-bir çıxır və hər biri ekranda bir nöqtə qoyur. Yol çəkilmir, çünki təcrübə onu ölçmür. «+1» və «+100» ilə özünüz də göndərə bilərsiniz.",
-      "Histoqrama baxın: sütunlar |ψ|² xəttinə yaxınlaşır. Altdakı «10», «100», «1 000», «10 000» kadrları eyni ekranı həmin anlarda göstərir; kadra toxunsanız, say ona qədər artır.",
-      "«Detektor D» sürgüsünü artırın: yarıqlardakı detektor işə düşür, hər elektron üçün sol və ya sağ yarığı qeyd edir və həmin yarığın çərçivəsi yanır. D (yol məlumatı) çoxaldıqca zolaqlar solur, 100%-də tam yox olur; ölçülən kontrast proqnoza yaxınlaşır.",
-      "«Güllələr» və «Dalğalar» düymələrini basıb müqayisə edin: güllələr hər yarığın arxasında bir təpə yaradır, dalğa zolaqları hamar və kəsilməz gəlir, elektron isə nöqtə-nöqtə gəlir, amma zolaq yaradır.",
+    ask: [
+      ["Təsadüf harada, qanun harada?", "Bu təcrübə kvant indeterminizminin klassik nümunəsidir: fərdi hadisə səviyyəsində təsadüf, kollektiv səviyyədə dəqiq statistik qanunauyğunluq.", "3.8"],
+      ["Tək elektron nə edir?", "Hər elektron ekranda təsadüfi görünən bir nöqtəyə düşür; minlərlə elektrondan sonra isə interferensiya zolaqları yaranır.", "3.8"],
+      ["Bu, interpretasiyadan asılıdırmı?", "Lakin bu təcrübə də interpretasiyaya açıqdır: Bom nəzəriyyəsində hər elektronun düşəcəyi yer onun bilinməyən başlanğıc mövqeyi ilə tam müəyyən olunur.", "3.8"],
     ],
+    view: {
+      options: [
+        ["g", "Güllələr", "Klassik hissəciklər: hər güllə bir yarıqdan keçir və hər yarığın arxasında bir təpə yaranır, zolaq yoxdur."],
+        ["w", "Dalğalar", "Dalğa hər iki yarıqdan keçir və ekranda hamar, kəsilməz interferensiya zolaqları yaradır."],
+        ["e", "Elektronlar", "Elektronlar bir-bir gəlir: hər biri ekranda təsadüfi bir nöqtəyə düşür, minlərlə nöqtə isə interferensiya zolaqlarını yaradır."],
+        ["eD", "Yol ölçülür", "Yarıqlardakı detektor hər elektronun hansı yarıqdan keçdiyini qeyd edir: yol məlumatı tam olanda zolaqlar yox olur."],
+      ],
+      value: "e", story: 10,
+      onchange: (v) => { mode = v === "eD" ? "e" : v; p.D = v === "eD" ? 1 : 0; dSl.set(p.D * 100); dSl.el.style.display = mode === "e" ? "" : "none"; refill(); life.kick(); },
+      onplay: (on) => { S.play = on; if (on) life.kick(); },
+    },
     legend: [
       ["l", "ψ: yarıqlardan yayılan dalğa cəbhələri və ekran üçün proqnoz |ψ|²"],
       ["b", "elektronun (güllənin) ekrana düşdüyü yer; histoqramda hər zolaqdakı say"],
@@ -84,18 +94,17 @@ export default function mount(el, opts = {}) {
   ui.body.append(cv, h("div", { style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.6rem;margin-top:.9rem" },
     h("span", { class: "mono", style: "grid-column:1/-1" }, "Kadrlar: eyni ekran həmin anlarda"), shots.map((s) => s.box)));
 
-  const modeSeg = segmented([["g", "Güllələr"], ["w", "Dalğalar"], ["e", "Elektronlar"]], mode, (v) => { mode = v; dSl.el.style.display = v === "e" ? "" : "none"; refill(); });
   const sd = slider("Yarıqlar arası d", { min: 2, max: 8, step: 0.5, value: p.d, unit: " µm", format: (v) => fmt(v, 1) }, (v) => {
     p.d = v; if (p.a > v / 2) { p.a = v / 2; sa.set(p.a); } refill(); });
   const sa = slider("Yarıq eni a", { min: 0.3, max: 2, step: 0.1, value: p.a, unit: " µm", format: (v) => fmt(v, 1) }, (v) => {
     p.a = Math.min(v, p.d / 2); if (p.a !== v) sa.set(p.a); refill(); });
   const dSl = slider("Detektor D", { min: 0, max: 100, step: 5, value: 0, unit: "%" }, (v) => { p.D = v / 100; refill(); });
-  const playB = button(S.play ? "Dayan" : "Başlat", () => { S.play = !S.play; syncPlay(); life.kick(); });
-  const syncPlay = () => { playB.textContent = S.play ? "Dayan" : "Başlat"; };
-  ui.controls.append(modeSeg.el, sd.el, sa.el, dSl.el, playB, button("+1", () => add(1)), button("+100", () => add(100)), button("Sıfırla", () => reset()));
+  ui.controls.append(button("+1", () => add(1)), button("+100", () => add(100)));
+  ui.more.append(h("div", { class: "controls" }, sd.el, sa.el, dSl.el, button("Sıfırla", () => reset())));
   const R = { n: stat("Ekrana düşən", "b"), s: stat("Zolaq arası λL/d", "l", "λ = 50 pm, L = 1 m üçün"),
     vp: stat("Kontrast: proqnoz", "l", "V = √(1 − D²)"), vm: stat("Kontrast: ölçülən", "b", "yalnız nöqtələrdən") };
-  ui.readout.append(R.n.el, R.s.el, R.vp.el, R.vm.el);
+  ui.readout.append(R.n.el, R.vp.el, R.vm.el);
+  ui.more.append(h("div", { class: "readout" }, R.s.el));
 
   function push(k) {
     k = Math.min(k, CAP - hit.n);
@@ -124,7 +133,7 @@ export default function mount(el, opts = {}) {
     const { g, w, h: Hc } = fit(cv), t = theme(el), G = geom(w, Hc), n = hit.n, wave = mode === "w", gun = mode === "g";
     const mark = gun || (mode === "e" && p.D > 0), slits = [G.mid - G.half, G.mid + G.half];
     g.clearRect(0, 0, w, Hc);
-    g.font = `500 11px ${t.mono}`; g.lineWidth = 1;
+    g.font = `500 12px ${t.mono}`; g.lineWidth = 1;
     if (!gun) { // ψ: from the source to the barrier, then from each slit to the screen
       g.strokeStyle = t.laplas; g.globalAlpha = 0.5;
       for (let r = 10; r < G.yB - G.yS - 3; r += 11) { g.beginPath(); g.arc(G.mid, G.yS, r, 0.44, Math.PI - 0.44); g.stroke(); }
@@ -261,7 +270,7 @@ export default function mount(el, opts = {}) {
   const life = lifecycle(el, draw, (dt) => {
     S.since += dt;
     if (!S.play) return S.since < 0.7 ? true : "stop";
-    if (hit.n >= CAP) { S.play = false; syncPlay(); return "stop"; }
+    if (hit.n >= CAP) { ui.view.pause(); return "stop"; }
     S.acc += dt * Math.min(3000, 2 + hit.n * 0.25); // slow start: single electrons are visible, then it speeds up
     const k = Math.floor(S.acc); S.acc -= k;
     return push(k) || S.since < 0.7 ? true : false;

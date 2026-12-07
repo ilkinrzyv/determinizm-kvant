@@ -16,16 +16,26 @@ export const halfLifeSigma = (n, T = 1) => T / (Math.LN2 * Math.sqrt(n)); // σ 
 const SHOW = 1600, TMAX = 5, SPEED = 0.6; // half-lives per second
 
 export default function mount(el, opts = {}) {
-  let seed = +opts.seed || 3, exp = 3, times, sorted, t = 0, play = !reducedMotion(), pick = 0;
+  let seed = +opts.seed || 3, exp = 0, times, sorted, t = 0, play = !reducedMotion(), pick = 0;
   const ui = frame(el, {
     title: "Tək atom təsadüfi, nümunə dəqiq",
     tag: "Alət 1.4",
     question: "1.4-dəki fərq: tək radioaktiv atomun nə vaxt parçalanacağını heç bir nəzəriyyə demir, amma çoxlu atomdan ibarət nümunənin yarımparçalanma dövrü (T) yüksək dəqiqliklə proqnozlaşdırılır. Təsadüf tək hadisədədir, qanunauyğunluq isə çoxluğun statistikasındadır.",
-    steps: [
-      "«Atom sayı» sürgüsünü 1-ə qoyub «Başlat» düyməsini basın, sonra «Yenidən» ilə bir neçə dəfə təkrarlayın: tək atom gah tez, gah çox gec parçalanır.",
-      "Atom sayını 100, 1 000 və 100 000-ə qaldırın: ölçülən nöqtələr proqnoz əyrisinə getdikcə daha sıx yapışır.",
-      "Atomlardan birinə toxunun: “Seçilmiş atom” onun nə vaxt parçalandığını göstərir. Bu an üçün heç bir proqnoz yoxdur.",
+    ask: [
+      ["Tək atom haqqında nə demək olar?", "Tək radioaktiv atomun nə vaxt parçalanacağını heç bir nəzəriyyə demir, amma milyardlarla atomdan ibarət nümunənin yarımparçalanma dövrü yüksək dəqiqliklə proqnozlaşdırılır.", "1.4"],
+      ["Bu necə mümkündür?", "İkinci istiqamət: indeterministik, lakin statistik baxımdan dəqiq proqnozlaşdırılan sistemlər də mövcuddur.", "1.4"],
+      ["Bu təsadüf dünyanın özündədirmi?", "Ontik ehtimal, yəni dünyanın özünə məxsus təsadüf ideyası ilk dəfə kvant fizikası ilə ciddi elmi əsas qazandı.", "1.6"],
     ],
+    view: {
+      options: [
+        [0, "Tək atom", "Bir atomun nə vaxt parçalanacağını heç nə demir: «Yenidən» basdıqca gah tez, gah çox gec parçalanır."],
+        [3, "1 000 atom", "Min atomda tək-tək anlar yenə təsadüfidir, amma qalan atomların payı proqnoz əyrisinə yaxınlaşır."],
+        [5, "100 000 atom", "Yüz min atomda ölçülən əyri proqnozla demək olar üst-üstə düşür: yarımparçalanma dövrü təxminən yarım faiz dəqiqliklə alınır."],
+      ],
+      value: 0, story: 9,
+      onchange: (v) => { exp = v; sN.set(v); reset(); life.kick(); },
+      onplay: (on) => { play = on; if (on && t >= TMAX) t = 0; life.kick(); },
+    },
     legend: [
       ["b", "hələ parçalanmamış atom; qrafikdə — qalan atomların ölçülən payı"],
       ["r", "parçalanmış atom"],
@@ -37,10 +47,11 @@ export default function mount(el, opts = {}) {
   const cvN = h("canvas", { style: "height:280px", role: "img", "aria-label": "N(t): proqnoz və ölçmə" });
   ui.body.append(cvA, cvN);
   const sN = slider("Atom sayı", { min: 0, max: 5, value: exp, format: (v) => fmtInt(10 ** v) }, (v) => { exp = v; reset(); });
-  const playB = button(play ? "Dayan" : "Başlat", () => { play = !play; playB.textContent = play ? "Dayan" : "Başlat"; if (play && t >= TMAX) t = 0; life.kick(); });
-  ui.controls.append(sN.el, playB, button("Yenidən", () => { seed = (Math.random() * 1e9) | 0; reset(); }));
+  ui.controls.append(button("Yenidən", () => { seed = (Math.random() * 1e9) | 0; reset(); }));
+  ui.more.append(h("div", { class: "controls" }, sN.el));
   const r = { t: stat("Zaman, t / T", "", "yarımparçalanma dövrü ilə"), p: stat("Proqnoz N/N₀", "l", "qalmalı olan atomların payı"), m: stat("Ölçülən N/N₀", "b", "həqiqətən qalan atomların payı"), hl: stat("Ölçülən T / proqnoz", "b", "1-ə yaxın = T dəqiq ölçülüb; ± gözlənilən xəta"), one: stat("Seçilmiş atom") };
-  ui.readout.append(r.t.el, r.p.el, r.m.el, r.hl.el, r.one.el);
+  ui.readout.append(r.p.el, r.m.el, r.one.el);
+  ui.more.append(h("div", { class: "readout" }, r.t.el, r.hl.el));
 
   function reset() {
     times = sample(mulberry32(seed), 10 ** exp); sorted = Float64Array.from(times).sort();
@@ -58,7 +69,7 @@ export default function mount(el, opts = {}) {
       else { g.strokeStyle = th.rule; g.lineWidth = 1; g.beginPath(); g.arc(x, y, rad * 0.7, 0, 7); g.stroke(); }
       if (i === pick) { g.strokeStyle = th.ink; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, rad + 3, 0, 7); g.stroke(); }
     }
-    g.font = `500 10px ${th.mono}`; g.fillStyle = th.ink3;
+    g.font = `500 12px ${th.mono}`; g.fillStyle = th.ink3;
     g.fillText(times.length > SHOW ? `ilk ${fmtInt(SHOW)} atom göstərilir` : `${fmtInt(times.length)} atom`, 4, H - 4);
   }
 
@@ -67,7 +78,7 @@ export default function mount(el, opts = {}) {
     const X = (s) => L + (s / TMAX) * (R - L), Y = (f) => B - f * (B - Tp);
     g.clearRect(0, 0, w, H);
     g.strokeStyle = th.rule; g.lineWidth = 1; g.beginPath(); g.moveTo(L, Tp); g.lineTo(L, B); g.lineTo(R, B); g.stroke();
-    g.font = `500 10px ${th.mono}`; g.fillStyle = th.ink3;
+    g.font = `500 12px ${th.mono}`; g.fillStyle = th.ink3;
     for (const f of [0, 0.5, 1]) g.fillText(fmt(f, 1), 4, Y(f) + 4);
     for (let k = 0; k <= TMAX; k++) g.fillText(k + "T", X(k) - 6, B + 15);
     g.setLineDash([3, 4]); g.strokeStyle = th.ink3; g.beginPath(); g.moveTo(L, Y(0.5)); g.lineTo(X(1), Y(0.5)); g.lineTo(X(1), B); g.stroke(); g.setLineDash([]);

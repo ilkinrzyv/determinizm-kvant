@@ -3,7 +3,7 @@
 // Checks: identical starts give identical paths; the largest Lyapunov exponent comes out ≈ 0,9 per time unit, so a
 // 10⁻⁶ difference reaches order 1 after roughly 15 time units.
 import { fmt, theme, fit, h, lifecycle, rk4, reducedMotion } from "./lib/core.js";
-import { frame, button, segmented, stat } from "./lib/ui.js";
+import { frame, button, stat } from "./lib/ui.js";
 import { camera, project, stroke3d, dragView } from "./lib/proj3d.js";
 
 export const deriv = (_t, [x, y, z]) => [10 * (y - x), x * (28 - z) - y, x * y - (8 / 3) * z];
@@ -30,11 +30,20 @@ export default function mount(el) {
     title: "Lorenz attraktoru: iki yaxın başlanğıc",
     tag: "Alət 2.3",
     question: "Lorenzin atmosfer modeli (1963) üç sadə deterministik tənlikdir. Burada iki trayektoriya (A və B) başlanğıcda milyonda bir fərqlənir. Alət 2.3-dəki fikri göstərir: determinizm saxlanılsa da, proqnoz itə bilər.",
-    steps: [
-      "«Başlat» düyməsini basın: A və B iki qanadlı eyni fiqur (attraktor) üzərində dövr edir.",
-      "Əvvəlcə tək xətt görünür, çünki A və B üst-üstədir. Bir müddətdən sonra B ayrılır və başqa qanada keçir; “|Δ| > 1 anı” bunun nə vaxt baş verdiyini qeyd edir.",
-      "Başlanğıc fərqi «10⁻¹⁰»-a endirin: ayrılma gecikir, amma yenə baş verir. Şəkli sürüşdürüb çevirə bilərsiniz.",
+    ask: [
+      ["Proqnoz niyə itir?", "Anri Puankare (Henri Poincaré) 1890-cı ildə üç cisim problemində, Lorenz isə 1963-cü ildə atmosfer modelində göstərdi ki, determinizm saxlanılsa da, proqnoz itə bilər.", "2.3"],
+      ["Klassik fizikada ehtimal nə idi?", "Nəticə: XIX əsrin sonunda ehtimal fizikada geniş istifadə olunurdu, lakin həmişə məlumatsızlığın ifadəsi kimi.", "2.3"],
+      ["Kvant fizikasının yeniliyi nədir?", "Kvant fizikasının yeniliyi ehtimalın ilk dəfə fundamental, aradan qaldırıla bilməyən səviyyədə meydana çıxmasıdır.", "2.3"],
     ],
+    view: {
+      options: [
+        [-6, "Δ₀ = 10⁻⁶", "A və B başlanğıcda milyonda bir fərqlənir. Əvvəl üst-üstə gedirlər, bir müddətdən sonra B başqa qanada keçir."],
+        [-10, "Δ₀ = 10⁻¹⁰", "Fərq 10 000 dəfə kiçikdir: ayrılma cəmi təxminən 10 zaman vahidi gecikir, amma yenə baş verir. Tənliklərdə təsadüf yoxdur."],
+      ],
+      value: -6, story: 12,
+      onchange: (v) => { exp = v; reset(); life.kick(); },
+      onplay: (on) => { play = on; if (on) life.kick(); },
+    },
     legend: [
       ["l", "trayektoriya A"],
       ["g", "trayektoriya B: başlanğıcda A-dan 10⁻⁶ fərqlidir"],
@@ -43,10 +52,10 @@ export default function mount(el) {
   });
   const cv = h("canvas", { style: "height:340px;cursor:grab", role: "img", "aria-label": "Lorenz attraktoru; çevirmək üçün sürüşdürün" });
   ui.body.append(cv);
-  const playB = button(play ? "Dayan" : "Başlat", () => { play = !play; playB.textContent = play ? "Dayan" : "Başlat"; life.kick(); });
-  ui.controls.append(playB, segmented([[-6, "Δ₀ = 10⁻⁶"], [-10, "10⁻¹⁰"]], exp, (v) => { exp = v; reset(); }).el, button("Yenidən", () => reset()));
+  ui.more.append(h("div", { class: "controls" }, button("Yenidən", () => reset())));
   const R = { t: stat("Zaman t"), d: stat("Fərq |Δ|", "l", "A ilə B arasındakı məsafə"), hz: stat("|Δ| > 1 anı", "", "proqnozun itdiyi an") };
-  ui.readout.append(R.t.el, R.d.el, R.hz.el);
+  ui.readout.append(R.d.el, R.hz.el);
+  ui.more.append(h("div", { class: "readout" }, R.t.el));
 
   function reset() {
     A = S0.slice(); B = [S0[0] + 10 ** exp, S0[1], S0[2]]; ta = []; tb = []; t = 0; hz = null;
@@ -68,7 +77,7 @@ export default function mount(el) {
       stroke3d(g, ta.map(P), { color: th.laplas, width: 1.2, back: 0.55, dash: [] });
     }
     for (const [v, col] of [[B, th.ink2], [A, th.laplas]]) { const [x, y] = P(v); g.fillStyle = col; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); }
-    g.font = `500 10px ${th.mono}`; g.fillStyle = th.laplas; g.fillText("— A", 8, 14); g.fillStyle = th.ink3; g.fillText("— B = A + 10" + sup(exp), 8, 28);
+    g.font = `500 12px ${th.mono}`; g.fillStyle = th.laplas; g.fillText("— A", 8, 14); g.fillStyle = th.ink3; g.fillText("— B = A + 10" + sup(exp), 8, 28);
     R.t.set(fmt(t, 1)); R.d.set(sci(Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]))); R.hz.set(hz != null ? "t ≈ " + fmt(hz, 1) : "—");
   }
   dragView(cv, cam, () => draw());

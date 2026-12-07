@@ -429,7 +429,8 @@ test("every tool explains itself: question, steps or questions answered by the t
       assert.ok(fold(md).includes(fold(quote)), `${n}: the answer to «${q}» is not a sentence of ${file}`);
     }
     assert.ok(!/»[a-zəıöüğşç]/i.test(guide), n + ": a suffix glued to a control name");
-    for (const [, label] of guide.matchAll(/«([^»]+)»/g)) assert.ok(rest.includes(label), `${n}: «${label}» is not a control of this tool`);
+    const views = [...guide.matchAll(/^\s+\[[^,\n]+, "([^"]+)", "/gm)].map((m) => m[1]); // the switch's own buttons
+    for (const [, label] of guide.matchAll(/«([^»]+)»/g)) assert.ok(rest.includes(label) || views.includes(label), `${n}: «${label}» is not a control of this tool`);
   }
 });
 

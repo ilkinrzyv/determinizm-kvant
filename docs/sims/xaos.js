@@ -25,11 +25,20 @@ export default function mount(el, opts = {}) {
     title: "Deterministik, amma proqnozlaşdırılmaz",
     tag: "Alət 1.4",
     question: "Deterministik xaos: qanun tam deterministikdir, amma başlanğıcdakı ən kiçik fərq sürətlə böyüdüyü üçün uzunmüddətli proqnoz mümkün olmur. İki eyni ikiqat rəqqasın başlanğıc bucaqları cəmi 10⁻⁶ radian (milyonda bir) fərqlənir.",
-    steps: [
-      "«Başlat» düyməsini basın: rəqqaslar əvvəlcə üst-üstə hərəkət edir, bir müddətdən sonra isə tamamilə ayrılır.",
-      "Fərq qrafikində iki rəqqasın fərqini izləyin. Şaquli ox loqarifmikdir: hər bölgü fərqin 10 000 dəfə böyüməsidir (10⁻¹² → 10⁻⁸ → 10⁻⁴ → 1).",
-      "«Fərq 10^k» sürgüsünü k = −12-yə çəkin (başlanğıc dəqiqlik milyon dəfə yaxşı) və “Proqnoz üfüqü”nün nə qədər az uzandığına baxın. «Başlanğıc bucaq» rəqqasın nə qədər yüksəkdən buraxıldığını dəyişir.",
+    ask: [
+      ["Qanun deterministikdirmi?", "Başlanğıc məlumatdakı ən kiçik xəta zamanla eksponensial artdığı üçün tənliklər tam deterministik olsa da, uzunmüddətli proqnoz praktik olaraq mümkün deyil; bu, deterministik xaos adlanır.", "1.4"],
+      ["Determinizm proqnoz deməkdirmi?", "Determinizm dünyanın necə olduğu (ontologiya), proqnozlaşdırıla bilənlik isə bizim nə bilə biləcəyimiz (epistemologiya) haqqındadır; bu iki xassə bir-birindən müstəqildir.", "1.4"],
+      ["Belə sistemlər varmı?", "Birinci istiqamət: deterministik, lakin proqnozlaşdırıla bilməyən sistemlər mövcuddur.", "1.4"],
     ],
+    view: {
+      options: [
+        [-6, "Fərq 10⁻⁶", "İki rəqqas eyni qanunla hərəkət edir, başlanğıc bucaqları cəmi 10⁻⁶ rad fərqlidir. Fərq eksponensial böyüyür və bir müddətdən sonra rəqqaslar tamamilə ayrılır."],
+        [-12, "Milyon dəfə dəqiq: 10⁻¹²", "Başlanğıc fərq milyon dəfə kiçikdir, amma proqnoz üfüqü milyon dəfə yox, cəmi iki-üç dəfə uzanır. Qanun deterministikdir, uzunmüddətli proqnoz isə yenə mümkün deyil."],
+      ],
+      value: -6, story: 14,
+      onchange: (v) => { P.exp = v; sExp.set(v); reset(); life.kick(); },
+      onplay: (on) => { P.play = on; if (on) life.kick(); },
+    },
     legend: [
       ["l", "rəqqas 1; qrafikdə — iki rəqqasın bucaq fərqi"],
       ["d", "rəqqas 2: başlanğıc bucağı 10⁻⁶ rad fərqlidir"],
@@ -42,10 +51,10 @@ export default function mount(el, opts = {}) {
   ui.body.append(cvP, cvL);
   const sAng = slider("Başlanğıc bucaq", { min: 60, max: 170, value: P.deg, unit: "°" }, (v) => { P.deg = v; reset(); });
   const sExp = slider("Fərq 10^k, k =", { min: -12, max: -2, value: P.exp, format: (v) => String(v).replace("-", "−") }, (v) => { P.exp = v; reset(); });
-  const playB = button(P.play ? "Dayan" : "Başlat", () => { P.play = !P.play; playB.textContent = P.play ? "Dayan" : "Başlat"; life.kick(); });
-  ui.controls.append(sAng.el, sExp.el, playB, button("Yenidən", reset));
+  ui.more.append(h("div", { class: "controls" }, sAng.el, sExp.el, button("Yenidən", reset)));
   const r = { t: stat("Zaman, s"), d: stat("Fərq |Δθ|, rad", "l", "iki rəqqasın bucaq fərqi"), hz: stat("Proqnoz üfüqü (Δ > 0,1)", "", "bundan sonra bir rəqqasa baxıb o birini demək olmur") };
-  ui.readout.append(r.t.el, r.d.el, r.hz.el);
+  ui.readout.append(r.d.el, r.hz.el);
+  ui.more.append(h("div", { class: "readout" }, r.t.el));
 
   function reset() {
     A = start(P.deg); B = start(P.deg, 10 ** P.exp); P.t = 0; P.horizon = null; trailA = []; trailB = []; logs = [];
@@ -79,7 +88,7 @@ export default function mount(el, opts = {}) {
     };
     arm(B, t.ink3, [4, 3]); arm(A, t.laplas, []);
     g.fillStyle = t.ink; g.beginPath(); g.arc(ox, oy, 3, 0, 7); g.fill();
-    g.font = `500 11px ${t.mono}`; g.fillStyle = t.laplas; g.fillText("— rəqqas 1", 6, 14); g.fillStyle = t.ink3; g.fillText("- - rəqqas 2 (+10" + sup(P.exp) + " rad)", 6, 30);
+    g.font = `500 13px ${t.mono}`; g.fillStyle = t.laplas; g.fillText("— rəqqas 1", 6, 14); g.fillStyle = t.ink3; g.fillText("- - rəqqas 2 (+10" + sup(P.exp) + " rad)", 6, 30);
   }
 
   function drawLog() {
@@ -87,7 +96,7 @@ export default function mount(el, opts = {}) {
     const X = (x) => L + (Math.min(x, Tmax) / Tmax) * (R - L), Y = (v) => T + ((1 - v) / 14) * (Bt - T); // v ∈ [−13, 1]
     g.clearRect(0, 0, w, H);
     g.strokeStyle = t.rule; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, Bt); g.lineTo(R, Bt); g.stroke();
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3;
+    g.font = `500 12px ${t.mono}`; g.fillStyle = t.ink3;
     for (const v of [0, -4, -8, -12]) g.fillText(v ? "10" + sup(v) : "1", 4, Y(v) + 4);
     for (const s of [0, 5, 10, 15, 20]) g.fillText(String(s), X(s) - 4, Bt + 14);
     g.fillText("t, s →", R - 44, Bt + 14);

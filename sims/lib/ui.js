@@ -8,7 +8,8 @@
 //   question  one sentence: the question this tool answers (what it explains)
 //   view      the one switch between philosophical situations: {options: [[value, label, sentence]], value,
 //             onchange(v), story: seconds, onplay(running)}. story > 0: while open, the situations play in turn,
-//             each with its sentence (a picked one stops the round); «Dayan» freezes the tool (onplay(false))
+//             each with its sentence (a picked one stops the round); a tool that moves passes onplay and gets «Dayan»
+//             (onplay(false) freezes it; ui.view.pause() / play() from the tool's own controls)
 //   ask       [[question, quote, where, mark], …] a philosopher's questions; the answer is the dissertation's own
 //             sentence (an exact quote, checked by the tests) linked to its paragraph; onmark(mark | null) lights up
 //             the part of the figure it is about
@@ -66,9 +67,10 @@ function situations(el, view, controls, say) {
   let cur = view.value ?? opts[0][0], running = !reducedMotion(), auto = false, t = 0, raf = 0, last = 0, open = false;
   const btns = opts.map(([v, label]) => button(label, () => { auto = false; show(v); }, v === cur));
   const seg = h("div", { class: "seg view", role: "group", "aria-label": "Vəziyyət" }, btns);
-  const run = button("Dayan", () => setRun(!running));
+  // «Dayan» only for a tool that moves (view.onplay); «Əvvəldən» only with a round (view.story)
+  const run = view.onplay ? button("Dayan", () => setRun(!running)) : null;
   const again = sec ? button("Əvvəldən", () => { auto = true; show(opts[0][0]); setRun(true); }) : null;
-  controls.prepend(seg, run, ...(again ? [again] : []));
+  controls.prepend(seg, ...[run, again].filter(Boolean));
   function show(v) {
     cur = v; t = 0;
     btns.forEach((b, i) => { b.setAttribute("aria-pressed", String(opts[i][0] === v)); b.style.setProperty("--p", 0); });
@@ -76,7 +78,7 @@ function situations(el, view, controls, say) {
     view.onchange(v);
     loop();
   }
-  function setRun(on) { running = on; run.textContent = on ? "Dayan" : "Davam et"; view.onplay?.(on); loop(); }
+  function setRun(on) { if (on === running) return; running = on; if (run) run.textContent = on ? "Dayan" : "Davam et"; view.onplay?.(on); loop(); }
   function loop() { if (!raf && open && running && auto && sec) { last = 0; raf = requestAnimationFrame(step); } }
   function step(now) {
     raf = 0;
@@ -93,6 +95,8 @@ function situations(el, view, controls, say) {
     get running() { return running; },
     open(on) { open = on; if (on && sec) { auto = true; if (cur !== opts[0][0]) show(opts[0][0]); else { t = 0; loop(); } } if (!on) { cancelAnimationFrame(raf); raf = 0; } },
     set(v) { auto = false; show(v); },
+    pause() { setRun(false); }, // a slider in «Ətraflı» took over: freeze, the round waits
+    play() { setRun(true); },
   };
 }
 

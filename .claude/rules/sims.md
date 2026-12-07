@@ -22,11 +22,14 @@ paths: ["sims/**"]
   `lib/ui.js`); the last test enforces it. Control names in steps as «Label» + "düyməsini basın", no suffix after », no
   "sağda/solda".
 - Reader-first guide (owner's decision 2026-12-07; the reader is a philosopher, not a physicist: never ask them to
-  predict or compute). Pilots: `stern-gerlax`, `chsh`; the other 36 still use steps.
-  - `view`: ONE switch between 2–3 philosophically different situations, each with one sentence of what changes
+  predict or compute). All 38 tools use it (2026-12-07); `steps` stays only as a fallback in `frame()`.
+  Interpretation lenses (step 6): `ekvivalentlik` is the lens tool (same histogram, three explanations, 6.9);
+  `pisik`, `retro`, `demon-taleyi`, `tezlik`, `qeyri-mueyyenlik` switch between readings the same way.
+  - `view`: ONE switch between 2–6 philosophically different situations (buttons wrap), each with one sentence of what changes
     (e.g. lokal model / kvant cütləri / superdeterminizm). Experiments with a time course set `story` (seconds per
-    situation): opened, the tool plays the situations in turn; «Dayan» freezes it (`onplay`); paused or reduced motion,
-    a switch shows its end state at once.
+    situation): opened, the tool plays the situations in turn; a tool that moves passes `onplay` and gets «Dayan»
+    (`ui.view.pause()` / `play()` from its own controls); paused or reduced motion, a switch shows its end state at
+    once. A tool whose content is its own selection (a stepper, a grid, cells to click) keeps it and has no switch.
   - `ask`: 2–4 philosopher's questions; each answer is an exact sentence of the dissertation with its section
     (`"3.4"`, `"3"` for a step's opening), never new text; the test checks it against `book/`. `onmark(mark)` washes the
     part of the figure the question is about (`ring()` in `core.js`, tone l / b).

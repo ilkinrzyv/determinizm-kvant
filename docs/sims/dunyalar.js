@@ -4,7 +4,7 @@
 // probability ½ each, forward and backward from t₀. Checks: worlds that share the state at t₀ coincide everywhere
 // under the deterministic law (difference exactly 0) and branch under the stochastic one.
 import { mulberry32, fmt, theme, fit, h, lifecycle } from "./lib/core.js";
-import { frame, button, segmented, slider, stat } from "./lib/ui.js";
+import { frame, button, slider, stat } from "./lib/ui.js";
 
 export const TMIN = -6, TMAX = 6, DT = 0.25, STEPS = Math.round((TMAX - TMIN) / DT);
 export const tAt = (j) => TMIN + j * DT;
@@ -25,11 +25,19 @@ export default function mount(el, opts = {}) {
     title: "W və W′: üst-üstə düşür, yoxsa budaqlanır?",
     tag: "Alət 1.2",
     question: "1.2-dəki formal tərif: qanunlar o zaman deterministikdir ki, bir anda (t₀) tam eyni olan istənilən iki dünya (W və W′) bütün digər anlarda da eyni olsun. Alət bir neçə dünyanı t₀ anında eyni vəziyyətdə başladır və iki növ qanunu müqayisə edir.",
-    steps: [
-      "«Deterministik qanun» düyməsini basın: bütün dünyaların xətləri üst-üstə düşür, ona görə yalnız bir xətt görünür.",
-      "«Stoxastik qanun» düyməsini basın: dünyalar t₀-da yenə eynidir, amma ondan həm irəli, həm geri fərqli yollarla gedir.",
-      "«t₀» sürgüsü ilə ortaq anı dəyişin, «Dünya sayı» ilə dünyaları artırın; «Yenidən» təsadüfi addımları yeniləyir.",
+    ask: [
+      ["Determinizm nəyin xassəsidir?", "determinizm konkret bir dünyanın deyil, qanunlar sisteminin xassəsi kimi tərif olunur.", "1.2"],
+      ["Tərif nəyi yoxlamağa imkan verir?", "Konkret fiziki nəzəriyyənin deterministik olub-olmadığını riyazi yoxlamağa imkan verir: sual tənliklərin həllinin yeganəliyi sualına çevrilir.", "1.2"],
+      ["Burada bilik rol oynayırmı?", "Bilik, hesablama və müşahidəçi kimi epistemik anlayışlardan azaddır.", "1.2"],
     ],
+    view: {
+      options: [
+        ["det", "Deterministik qanun", "Bütün dünyalar t₀ anında eynidir və qanun deterministikdir: xətləri üst-üstə düşür, yəni keçmişləri də, gələcəkləri də eynidir."],
+        ["sto", "Stoxastik qanun", "Dünyalar t₀ anında yenə eynidir, amma qanun stoxastikdir: ondan həm irəli, həm geri fərqli yollarla gedirlər."],
+      ],
+      value: "det",
+      onchange: (v) => { law = v; build(); },
+    },
     legend: [
       ["l", "deterministik qanunda dünyanın tarixi x(t)"],
       ["b", "stoxastik qanunda təsadüfi addımlar"],
@@ -39,12 +47,12 @@ export default function mount(el, opts = {}) {
   });
   const cv = h("canvas", { style: "height:280px", role: "img", "aria-label": "Dünyaların zaman oxu" });
   ui.body.append(cv);
-  const lawS = segmented([["det", "Deterministik qanun"], ["sto", "Stoxastik qanun"]], law, (v) => { law = v; build(); });
   const sT = slider("t₀", { min: TMIN + 1, max: TMAX - 1, step: DT, value: 0, format: (v) => fmt(v, 2) }, (v) => { j0 = Math.round((v - TMIN) / DT); build(); });
   const sN = slider("Dünya sayı", { min: 2, max: 12, value: n }, (v) => { n = v; build(); });
-  ui.controls.append(lawS.el, sT.el, sN.el, button("Yenidən", () => { seed = (Math.random() * 1e9) | 0; build(); }));
+  ui.more.append(h("div", { class: "controls" }, sT.el, sN.el, button("Yenidən", () => { seed = (Math.random() * 1e9) | 0; build(); })));
   const R = { a: stat("W(t₀) − W′(t₀)", "", "t₀-da iki dünyanın fərqi: həmişə 0"), m: stat("max |W(t) − W′(t)|", "l", "digər anlarda ən böyük fərq"), v: stat("Dünyalar") };
-  ui.readout.append(R.a.el, R.m.el, R.v.el);
+  ui.readout.append(R.m.el, R.v.el);
+  ui.more.append(h("div", { class: "readout" }, R.a.el));
 
   function build() { const rnd = mulberry32(seed); ws = Array.from({ length: n }, () => world(law, j0, 0.6, 0.9, rnd)); draw(); }
 
@@ -54,7 +62,7 @@ export default function mount(el, opts = {}) {
     const X = (s) => L + ((s - TMIN) / (TMAX - TMIN)) * (R0 - L), Y = (v) => B - ((v - lo) / (hi - lo)) * (B - T);
     g.clearRect(0, 0, w, H);
     g.strokeStyle = t.rule; g.lineWidth = 1; g.beginPath(); g.moveTo(L, B); g.lineTo(R0, B); g.stroke();
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("t →", R0 - 22, B + 16); g.fillText("x", 8, T + 4);
+    g.font = `500 12px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("t →", R0 - 22, B + 16); g.fillText("x", 8, T + 4);
     g.strokeStyle = t.ink3; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(X(tAt(j0)), T - 4); g.lineTo(X(tAt(j0)), B); g.stroke(); g.setLineDash([]);
     g.fillStyle = t.ink2; g.textAlign = "center"; g.fillText("t₀", X(tAt(j0)), B + 16); g.textAlign = "start";
     ws.forEach((x, k) => {

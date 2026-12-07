@@ -17,11 +17,11 @@ export default function mount(el, opts = {}) {
     title: "Everett: bütün budaqlar, bir “mən”",
     tag: "Alət 6.3",
     question: "Everett interpretasiyası (6.3): yalnız universal dalğa funksiyası mövcuddur və o, həmişə deterministik təkamül edir. Hər ölçmədə dünya budaqlanır və bütün nəticələr baş verir. Alət iki sualı göstərir: “mən” hansı budaqdayam və “30% ehtimal” nə deməkdir?",
-    steps: [
-      "«Ölçmə sayı n» ilə budaqlanma ağacını böyüdün: n ölçmədən sonra 2ⁿ budaq var, xəttin qalınlığı budağın Born çəkisidir (↑ sola, ↓ sağa).",
-      "«P(↑) = p» ilə ↑ nəticəsinin çəkisini dəyişin (mətndəki nümunədə 30%).",
-      "«Mənim budağım» düyməsini bir neçə dəfə basın: müşahidəçinin özünü tapdığı budaq hər dəfə fərqlidir.",
-      "Histoqramı müqayisə edin: budaqları sadəcə saysaq ↑-un orta tezliyi ½ çıxır, Born çəkiləri ilə saysaq p.",
+    ask: [
+      ["Everett deterministikdirmi?", "qlobal səviyyədə tam deterministikdir.", "6.3"],
+      ["Mən hansı budaqda olacağam?", "Lakin müşahidəçinin perspektivindən paradoks yaranır: ölçmədən əvvəl “mən hansı budaqda olacağam?” sualının cavabı yoxdur.", "6.3"],
+      ["Ehtimal nə deməkdir?", "əgər bütün nəticələr reallaşırsa, “nəticənin 30% ehtimalı” nə deməkdir?", "6.3"],
+      ["Paradoks nədir?", "ən deterministik interpretasiya fərdin şəxsi gələcəyini ən qeyri-müəyyən edir.", "6.3"],
     ],
     legend: [
       ["l", "budaqlar (qalınlıq — Born çəkisi)"],
@@ -34,9 +34,11 @@ export default function mount(el, opts = {}) {
   ui.body.append(cvT, cvH);
   const sN = slider("Ölçmə sayı n", { min: 1, max: 9, value: n }, (v) => { n = v; path = []; draw(); });
   const sP = slider("P(↑) = p", { min: 0.1, max: 0.9, step: 0.05, value: p, format: (v) => fmt(v) }, (v) => { p = v; path = []; draw(); });
-  ui.controls.append(sN.el, sP.el, button("Mənim budağım", () => { path = Array.from({ length: n }, () => rnd() < p); draw(); }));
+  ui.controls.append(button("Mənim budağım", () => { path = Array.from({ length: n }, () => rnd() < p); draw(); }));
+  ui.more.append(h("div", { class: "controls" }, sN.el, sP.el));
   const R = { b: stat("Budaq sayı 2ⁿ"), c: stat("Sayla: orta tezlik", "", "hər budaq bərabər sayılsa"), w: stat("Çəki ilə: orta tezlik", "l", "Born çəkiləri ilə"), m: stat("Mənim budağımda ↑", "b") };
-  ui.readout.append(R.b.el, R.c.el, R.w.el, R.m.el);
+  ui.readout.append(R.c.el, R.w.el, R.m.el);
+  ui.more.append(h("div", { class: "readout" }, R.b.el));
 
   function drawTree(t) {
     const { g, w, h: H } = fit(cvT), T = 14, B = H - 14, L = 14, Rr = w - 14;
@@ -57,7 +59,7 @@ export default function mount(el, opts = {}) {
       path.forEach((up, l) => { idx = idx * 2 + (up ? 0 : 1); g.lineTo(X(l + 1, idx), Y(l + 1)); }); g.stroke();
       g.fillStyle = t.born; g.beginPath(); g.arc(X(n, idx), Y(n), 4.5, 0, 7); g.fill();
     }
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("↑ sola, ↓ sağa", L, H - 2);
+    g.font = `500 12px ${t.mono}`; g.fillStyle = t.ink3; g.fillText("↑ sola, ↓ sağa", L, H - 2);
   }
   function drawHist(t) {
     const { g, w, h: H } = fit(cvH), L = 30, Rr = w - 8, T = 22, B = H - 24, W = weights(n, p), C = counts(n), mx = Math.max(...W, ...C);
@@ -68,7 +70,7 @@ export default function mount(el, opts = {}) {
       g.fillStyle = t.ink3; g.globalAlpha = 0.5; g.fillRect(X(k) - bw, B - (C[k] / mx) * (B - T), bw, (C[k] / mx) * (B - T)); g.globalAlpha = 1;
       g.fillStyle = t.laplas; g.fillRect(X(k), B - (W[k] / mx) * (B - T), bw, (W[k] / mx) * (B - T));
     }
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3; g.textAlign = "center";
+    g.font = `500 12px ${t.mono}`; g.fillStyle = t.ink3; g.textAlign = "center";
     for (let k = 0; k <= n; k++) if (n <= 6 || k % 2 === 0) g.fillText(fmt(k / n, n > 4 ? 1 : 2), X(k), B + 14);
     g.textAlign = "start"; g.fillText("■ budaq sayı", L, 10); g.fillStyle = t.laplas; g.fillText("■ Born çəkisi", L + 90, 10);
     g.fillStyle = t.ink3; g.fillText("↑ tezliyi k/n", Rr - 80, H - 2);

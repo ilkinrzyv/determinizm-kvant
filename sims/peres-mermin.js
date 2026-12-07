@@ -27,10 +27,10 @@ export default function mount(el) {
     title: "Doqquz ədəd, altı şərt: kontekstsiz qiymətlər mümkündürmü?",
     tag: "Alət 5.6",
     question: "Koxen–Spekker teoremi (5.6) iki kubitdə: doqquz kəmiyyətin hər birinin qiyməti +1 və ya −1-dir. Kvant mexanikasına görə hər sətirdə üç kəmiyyətin hasili +1, sütunlarda da +1, yalnız sonuncu sütunda −1-dir. Sual: hər kəmiyyətə ölçmədən əvvəl, kontekstdən asılı olmayan bir qiymət yazmaq mümkündürmü?",
-    steps: [
-      "Xanalara toxunaraq +1 və −1 yazın və altı şərtin neçəsinin ödəndiyinə baxın.",
-      "«512 variantın hamısını yoxla» düyməsini basın: bütün mümkün yazılışlar yoxlanılır.",
-      "«Operatorları göstər» xanalardakı kvant kəmiyyətlərini, «Niyə?» qısa sübutu açır; «Sıfırla» hamısını +1 edir.",
+    ask: [
+      ["Koxen–Spekker nə göstərdi?", "Saymon Koxen (Simon Kochen) və Ernst Spekker (Ernst Specker, 1967) göstərdilər ki, üç və daha çox ölçülü Hilbert fəzasında bütün kəmiyyətlərə ölçmə kontekstindən asılı olmayan dəqiq qiymətlər təyin etmək mümkün deyil.", "5.6"],
+      ["Deterministik nəzəriyyə üçün nə deməkdir?", "Deməli, istənilən deterministik gizli parametr nəzəriyyəsi kontekstual olmalıdır: ölçmənin nəticəsi təkcə sistemdən deyil, hansı digər kəmiyyətlərin birlikdə ölçüldüyündən də asılıdır.", "5.6"],
+      ["Determinizm təkzib olunurmu?", "Teorem determinizmi təkzib etmir, lakin “kəmiyyətlər ölçmədən əvvəl müəyyən qiymətlərə malikdir və ölçmə onları sadəcə aşkar edir” şəklindəki klassik mənzərəni istisna edir.", "5.6"],
     ],
     result: "512 variantın heç biri altı şərtin hamısını ödəmir — ən yaxşısı 5/6. Doqquz qiymətin hasilini sətirlər üzrə hesablasaq +1, sütunlar üzrə −1 alınır. Deməli, istənilən deterministik gizli parametr nəzəriyyəsi kontekstual olmalıdır: nəticə hansı kəmiyyətlərin birlikdə ölçüldüyündən də asılıdır. Teorem determinizmi təkzib etmir (Bom nəzəriyyəsi məhz belədir).",
   });
@@ -42,10 +42,11 @@ export default function mount(el) {
   const result = h("p", { class: "mono", style: "min-height:1.2em" });
   ui.body.append(h("div", {}, grid), h("div", { class: "note" }, score, why, result));
   ui.controls.append(
-    button("Operatorları göstər", function () { showOps = !showOps; this.setAttribute("aria-pressed", String(showOps)); paint(); }, false),
     button("512 variantın hamısını yoxla", () => { const b = bruteForce(); result.textContent = `512 variant: 6/6 ödəyən — ${b.perfect}; ən yaxşısı — ${b.best}/6`; }),
-    button("Niyə?", () => { why.hidden = !why.hidden; }),
-    button("Sıfırla", () => { v.forEach((r) => r.fill(1)); result.textContent = ""; paint(); }));
+    button("Niyə?", () => { why.hidden = !why.hidden; }));
+  ui.more.append(h("div", { class: "controls" },
+    button("Operatorları göstər", function () { showOps = !showOps; this.setAttribute("aria-pressed", String(showOps)); paint(); }, false),
+    button("Sıfırla", () => { v.forEach((r) => r.fill(1)); result.textContent = ""; paint(); })));
 
   function paint() {
     const c = check(v), kids = [];

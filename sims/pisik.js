@@ -4,7 +4,7 @@
 // frequency p (Copenhagen, GRW), Bohm's hidden decay times give the same frequency while each run is fixed in
 // advance; GRW: one particle localises about once per 10¹⁶ s, ~10²³ particles in about 10⁻⁷ s.
 import { mulberry32, fmt, fmtInt, theme, fit, h, lifecycle } from "./lib/core.js";
-import { frame, button, segmented, slider, stat } from "./lib/ui.js";
+import { frame, button, slider, stat } from "./lib/ui.js";
 
 export const pDead = (t) => 1 - 2 ** -t;
 export const grwTime = (n, single = 1e16) => single / n; // seconds
@@ -23,11 +23,16 @@ export default function mount(el, opts = {}) {
     title: "Şrödingerin pişiyi, interpretasiyaya görə",
     tag: "Alət 4.2",
     question: "Şrödingerin pişiyi (4.2): pişiyin taleyi radioaktiv atoma bağlıdır və tənliyə görə qutu açılana qədər “diri” və “ölü” hallarının superpozisiyasıdır. Eyni riyaziyyatı dörd interpretasiya fərqli oxuyur: harada həqiqi təsadüf var, harada yalnız bizim bilməməyimiz?",
-    steps: [
-      "Bir interpretasiya seçin: «Kopenhagen», «De Broyl–Bom», «Everett» və ya «GRW». Kart onun pişik barədə nə dediyini göstərir.",
-      "«t / T» sürgüsü ilə vaxtı dəyişin (T — atomun yarımparçalanma dövrü): atomun parçalanma ehtimalı p(t) artır.",
-      "«Qutunu aç» düyməsini basın, sonra «Yenidən hazırla» ilə təkrarlayın: “Açılışlar” sayğacında ölü pişiyin tezliyi p(t)-yə yaxınlaşır.",
+    ask: [
+      ["Şrödinger nəyi göstərmək istəyirdi?", "O, mikroskopik qeyri-müəyyənliyin makroskopik qeyri-müəyyənliyə çevrildiyini və standart formalizmin bu keçidi necə həll etdiyinin aydın olmadığını göstərmək istəyirdi.", "4.2"],
+      ["Pişik həqiqətən yarıdiridirmi?", "Şrödingerin məqsədi pişiyin həqiqətən “yarıdiri” olduğunu iddia etmək deyildi.", "4.2"],
+      ["Tənlik nə deyir?", "Şrödinger tənliyinə görə bir saatdan sonra sistem “diri pişik” və “ölü pişik” hallarının superpozisiyasıdır.", "4.2"],
     ],
+    view: {
+      options: Object.entries(VIEWS).map(([k, v]) => [k, v[0], v[1]]),
+      value: "kop", story: 8,
+      onchange: (v) => { view = v; tally = [0, 0]; close(); },
+    },
     legend: [
       ["l", "dalğa funksiyası: diri və ölü hallarının amplitudası (Everett-də budaqlar)"],
       ["b", "radioaktiv atom"],
@@ -35,14 +40,14 @@ export default function mount(el, opts = {}) {
     result: "Dörd interpretasiyada da açılışların statistikası eynidir: ölü pişik p(t) tezliyi ilə tapılır. Fərq hekayədədir: Kopenhagendə nəticə açılanda təsadüfən seçilir; Bomda əvvəlcədən müəyyəndir, sadəcə bilinmir; Everettdə hər iki nəticə ayrı budaqlarda baş verir; GRW-də isə superpozisiya təxminən 10⁻⁷ saniyədə öz-özünə təsadüfi kollaps olur.",
   });
   const cv = h("canvas", { style: "height:240px", role: "img", "aria-label": "Qutu, atom və pişik" });
-  const card = h("div", { class: "card note", "aria-live": "polite" });
-  ui.body.append(cv, card);
+  ui.body.append(cv);
   const sT = slider("t / T", { min: 0, max: 3, step: 0.1, value: t, format: (v) => fmt(v, 1) }, (v) => { t = v; close(); });
   const openB = button("Qutunu aç", () => { open ? close() : doOpen(); });
-  ui.controls.append(segmented(Object.entries(VIEWS).map(([k, v]) => [k, v[0]]), view, (v) => { view = v; tally = [0, 0]; close(); }).el, sT.el, openB,
-    button("Yenidən hazırla", () => { hidden = hiddenDecay(rnd); close(); }));
+  ui.controls.append(openB, button("Yenidən hazırla", () => { hidden = hiddenDecay(rnd); close(); }));
+  ui.more.append(h("div", { class: "controls" }, sT.el));
   const R = { a: stat("Amplituda: diri / ölü", "l", "√(1 − p) və √p"), p: stat("P(ölü) = p(t)", "l", "p(t) = 1 − 2^(−t/T)"), n: stat("Açılışlar: diri / ölü", "b") };
-  ui.readout.append(R.a.el, R.p.el, R.n.el);
+  ui.readout.append(R.p.el, R.n.el);
+  ui.more.append(h("div", { class: "readout" }, R.a.el));
 
   function close() { open = false; res = null; openB.textContent = "Qutunu aç"; draw(); }
   function doOpen() {
@@ -68,7 +73,7 @@ export default function mount(el, opts = {}) {
     const { g, w, h: H } = fit(cv), th = theme(el), p = pDead(t), s = Math.min(34, H * 0.14, w * 0.07), bx = w * 0.06, bw = w * 0.88, by = 18, bh = H - 36;
     g.clearRect(0, 0, w, H);
     g.strokeStyle = th.ink2; g.lineWidth = open ? 1 : 2; g.setLineDash(open ? [4, 4] : []); g.strokeRect(bx, by, bw, bh); g.setLineDash([]);
-    g.font = `500 10px ${th.mono}`; g.fillStyle = th.ink3; g.fillText(open ? "qutu açıqdır" : "qutu bağlıdır", bx + 6, by - 5);
+    g.font = `500 12px ${th.mono}`; g.fillStyle = th.ink3; g.fillText(open ? "qutu açıqdır" : "qutu bağlıdır", bx + 6, by - 5);
     // atom
     g.fillStyle = th.born; g.beginPath(); g.arc(bx + 26, by + bh / 2, 7, 0, 7); g.fill();
     g.fillStyle = th.ink3; g.fillText("atom", bx + 12, by + bh / 2 + 22);
@@ -79,17 +84,16 @@ export default function mount(el, opts = {}) {
       if (view === "bom" || view === "grw") { // already definite inside; we just don't look
         cat(g, th, mid, cy, s, view === "bom" ? hidden < t : false, th.ink3, 0.35);
         g.fillStyle = th.ink2; g.textAlign = "center"; g.font = `500 20px ${th.display}`; g.fillText("?", mid, cy + s * 0.25); g.textAlign = "start";
-        g.font = `500 10px ${th.mono}`; g.fillStyle = th.ink3; g.fillText(view === "bom" ? "artıq müəyyəndir, bilinmir" : "artıq kollaps olub", mid - 60, by + bh - 8);
+        g.font = `500 12px ${th.mono}`; g.fillStyle = th.ink3; g.fillText(view === "bom" ? "artıq müəyyəndir, bilinmir" : "artıq kollaps olub", mid - 60, by + bh - 8);
       } else {
         cat(g, th, mid - s * 2.1, cy, s, false, th.laplas, 0.25 + 0.75 * alive * alive);
         cat(g, th, mid + s * 2.1, cy, s, true, th.laplas, 0.25 + 0.75 * dead * dead);
-        g.font = `500 10px ${th.mono}`; g.fillStyle = th.laplas; g.textAlign = "center";
+        g.font = `500 12px ${th.mono}`; g.fillStyle = th.laplas; g.textAlign = "center";
         g.fillText(shown ? `budaq ${fmt(1 - p)}` : `${fmt(alive)} · diri`, mid - s * 2.1, by + bh - 8);
         g.fillText(shown ? `budaq ${fmt(p)}` : `${fmt(dead)} · ölü`, mid + s * 2.1, by + bh - 8); g.textAlign = "start";
         if (!shown) { g.fillStyle = th.ink3; g.fillText("+", mid - 3, cy + 4); }
       }
     } else cat(g, th, mid, cy, s * 1.2, res === 1, th.born);
-    card.replaceChildren(h("b", {}, VIEWS[view][0] + ". "), VIEWS[view][1]);
     R.a.set(`${fmt(Math.sqrt(1 - p))} / ${fmt(Math.sqrt(p))}`); R.p.set(fmt(p)); R.n.set(view === "eve" ? "hər ikisi" : `${fmtInt(tally[0])} / ${fmtInt(tally[1])}`);
   }
   hidden = hiddenDecay(rnd);

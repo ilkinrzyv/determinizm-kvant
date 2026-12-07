@@ -43,10 +43,10 @@ export default function mount(el, opts = {}) {
     title: "Bom trayektoriyaları: deterministik yollar, tanış zolaqlar",
     tag: "Alət 6.2",
     question: "De Broyl–Bom nəzəriyyəsi (6.2): hissəciklərin həmişə dəqiq mövqeyi var, dalğa funksiyası isə onların hərəkətini idarə edir. İki yarıqdan keçən hissəciklər burada deterministik trayektoriyalarla hərəkət edir — yalnız başlanğıc mövqe bilinmir.",
-    steps: [
-      "Trayektoriyalara baxın: hər xətt bir hissəciyin yoludur. Başlanğıc nöqtələri |ψ|²-yə görə təsadüfi seçilib, sonrası tam müəyyəndir.",
-      "Histoqrama baxın: trayektoriyaların sonu ekranda adi interferensiya zolaqlarını yaradır.",
-      "«Trayektoriya sayı» ilə xətləri artırın, «Yeni başlanğıclar» ilə başqa başlanğıc mövqelər seçin.",
+    ask: [
+      ["Bom nəzəriyyəsi deterministikdirmi?", "tam deterministikdir. Kollaps fundamental proses deyil; ölçmə adi fiziki qarşılıqlı təsirdir.", "6.2"],
+      ["Ehtimal haradan gəlir?", "Ehtimal Laplas ruhunda məlumatsızlıqdır, lakin bu məlumatsızlıq prinsipialdır", "6.2"],
+      ["Qiyməti nədir?", "açıq qeyri-lokallıq — bir hissəciyin sürəti istənilən qədər uzaq digər hissəciklərin ani mövqelərindən asılıdır.", "6.2"],
     ],
     legend: [
       ["l", "deterministik trayektoriyalar və |ψ|² proqnozu"],
@@ -58,9 +58,11 @@ export default function mount(el, opts = {}) {
   const cv = h("canvas", { style: "height:380px", role: "img", "aria-label": "İki yarıqdan sonra Bom trayektoriyaları" });
   ui.body.append(cv);
   const sN = slider("Trayektoriya sayı", { min: 10, max: 120, step: 10, value: S.n }, (v) => { S.n = v; compute(); });
-  ui.controls.append(sN.el, button("Yeni başlanğıclar", () => { S.seed = (Math.random() * 1e9) | 0; compute(); }));
+  ui.controls.append(button("Yeni başlanğıclar", () => { S.seed = (Math.random() * 1e9) | 0; compute(); }));
+  ui.more.append(h("div", { class: "controls" }, sN.el));
   const r = { n: stat("Trayektoriya"), e: stat("Ekrana düşən (histoqram)", "b"), x: stat("Oxu keçən", "l", "oxu keçən trayektoriya: həmişə 0") };
-  ui.readout.append(r.n.el, r.e.el, r.x.el);
+  ui.readout.append(r.e.el, r.x.el);
+  ui.more.append(h("div", { class: "readout" }, r.n.el));
 
   function compute() {
     const rnd = mulberry32(S.seed);
@@ -101,7 +103,7 @@ export default function mount(el, opts = {}) {
     const rmax = Math.max(...rh.map((p) => p[1]));
     g.strokeStyle = t.laplas; g.lineWidth = 1.4; g.beginPath();
     rh.forEach(([y, v], k) => { const X2 = x0 + (v / rmax) * (side - 14); k ? g.lineTo(X2, Y(y)) : g.moveTo(X2, Y(y)); }); g.stroke();
-    g.font = `500 10px ${t.mono}`; g.fillStyle = t.ink3;
+    g.font = `500 12px ${t.mono}`; g.fillStyle = t.ink3;
     g.fillText("YARIQLAR", 12, 14); g.fillText("EKRAN", x0, 14);
     r.n.set(fmtInt(S.lines.length)); r.e.set(fmtInt(S.ends.length)); r.x.set(fmtInt(S.crossings));
   }

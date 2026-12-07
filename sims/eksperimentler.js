@@ -30,9 +30,10 @@ export default function mount(el) {
     title: "Bell eksperimentləri və boşluqlar",
     tag: "Alət 5.4",
     question: "Bell bərabərsizliyinin eksperimental yoxlanışları (1972–2022) və “boşluqlar”. Boşluq nəticəni yenə də lokal modellə izah etməyə imkan verən texniki çatışmazlıqdır (məsələn, detektorların hissəciklərin bir hissəsini qeydə almaması). Alət 5.4-dəki cədvəli zaman oxunda göstərir.",
-    steps: [
-      "Zaman oxunda bir nöqtəyə toxunun və ya «Növbəti →» və «← Əvvəlki» ilə mərhələləri ardıcıl keçin.",
-      "Kartda həmin təcrübənin nəyi göstərdiyi açılır; aşağıda isə o ana qədər hər boşluğun vəziyyəti görünür.",
+    ask: [
+      ["Pozulma necə təsdiqləndi?", "Bell bərabərsizliyinin pozulması yarım əsrlik eksperimental proqram ərzində getdikcə daha ciddi şəraitdə təsdiqləndi", "5.4"],
+      ["Boşluqlar nədir?", "“Boşluqlar” (ing. loopholes) eksperimentin nəticəsini yenə də lokal modellə izah etməyə imkan verən texniki çatışmazlıqlardır.", "5.4"],
+      ["Determinizm təkzib olundumu?", "Bu, məqalənin ən vacib məqamlarından biridir: Bell bərabərsizliyinin pozulması “determinizm təkzib olundu” demək deyil.", "5.5"],
     ],
     legend: [
       ["b", "təcrübə mərhələsi (doldurulmuş — artıq keçilmiş)"],
