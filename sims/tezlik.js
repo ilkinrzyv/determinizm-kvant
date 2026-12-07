@@ -18,7 +18,7 @@ export function series(rnd, n, p = 0.5) { const f = new Float64Array(n); let k =
 const NMAX = 100000, RUNS = 5;
 
 export default function mount(el, opts = {}) {
-  let seed = +opts.seed || 7, runs, n = reducedMotion() ? NMAX : 1, play = !reducedMotion(), pick = 0;
+  let seed = +opts.seed || 7, runs, n = reducedMotion() ? NMAX : 1, play = !reducedMotion();
   const ui = frame(el, {
     title: "Tezlik ½-ə yaxınlaşır",
     tag: "Alət 1.6",
@@ -31,7 +31,7 @@ export default function mount(el, opts = {}) {
     view: {
       options: TABLE.map((r, i) => [i, r[0].split(" ")[0], `${r[0]}: ehtimal — ${lc(r[1])}. Determinizmlə münasibəti: ${lc(r[2])}. Müəlliflər: ${r[3]}.`]),
       value: 0, story: 6,
-      onchange: (v) => { pick = v; if (play && n >= NMAX) { n = 1; life.kick(); } },
+      onchange: () => { if (play && n >= NMAX) { n = 1; life.kick(); } },
       onplay: (on) => { play = on; if (on && n >= NMAX) n = 1; life.kick(); },
     },
     legend: [

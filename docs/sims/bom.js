@@ -2,7 +2,7 @@
 // Gaussian packets (σ₀ = 0,2) at y = ±1; guidance equation dy/dt = Im(ψ′/ψ) (text: dQ/dt = (ħ/m) Im(∇ψ/ψ)).
 // Starting positions are drawn from |ψ(y,0)|² (quantum equilibrium), then everything is deterministic.
 // Checks: no trajectory crosses the symmetry axis y = 0; endpoints reproduce the spread of |ψ(y,T)|².
-import { mulberry32, fmt, fmtInt, theme, fit, h, lifecycle, rk4 } from "./lib/core.js";
+import { mulberry32, fmtInt, theme, fit, h, lifecycle, rk4 } from "./lib/core.js";
 import { frame, button, slider, stat } from "./lib/ui.js";
 
 export const PAR = { s0: 0.2, c: 1, T: 1 };

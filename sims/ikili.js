@@ -20,7 +20,7 @@ export const TABLE = [
 const SPAN = 16;
 
 export default function mount(el, opts = {}) {
-  let rnd = mulberry32(+opts.seed || 4), t, phi0, t0, segs, marks, play = !reducedMotion(), auto = false, nextAuto = 0, which = 0;
+  let rnd = mulberry32(+opts.seed || 4), t, phi0, t0, segs, marks, play = !reducedMotion(), auto = false, nextAuto = 0;
   const ui = frame(el, {
     title: "İkili nəzəriyyə: U və R zaman oxunda",
     tag: "Alət 3.6",
@@ -36,7 +36,7 @@ export default function mount(el, opts = {}) {
         [1, "R: kollaps", "Ölçmə zamanı kollaps baş verir (fon Neymanın 1-ci prosesi): nəticə təsadüfidir, hal sıçrayışla dəyişir və bu dəyişmə dönməzdir. Dərhal təkrar ölçmə eyni nəticəni verir."],
       ],
       value: 0, story: 9,
-      onchange: (v) => { which = v; auto = v === 1; nextAuto = t + 0.6; },
+      onchange: (v) => { auto = v === 1; nextAuto = t + 0.6; },
       onplay: (on) => { play = on; if (on) life.kick(); },
     },
     legend: [

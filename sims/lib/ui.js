@@ -54,7 +54,7 @@ export function frame(el, { title, tag, question, view, ask = [], onmark, steps 
   const qs = questions(ask, onmark, () => api.close);
   el.replaceChildren(head, h("div", { class: "sim-main" }, body, view ? say : null, controls, readout, moreBox),
     h("div", { class: "sim-side" }, guide, qs, leg, res, cap));
-  const story = view ? situations(el, view, controls, say) : null;
+  const story = view ? situations(view, controls, say) : null;
   const api = opener(el, { title, head, body, controls, readout, dock, onopen: (on) => story?.open(on) });
   new MutationObserver(() => { moreBox.hidden = !more.childElementCount; }).observe(more, { childList: true });
   moreBox.hidden = true;
@@ -62,7 +62,7 @@ export function frame(el, { title, tag, question, view, ask = [], onmark, steps 
 }
 
 // The switch between situations, its sentence and, with view.story, the round through them while the tool is open.
-function situations(el, view, controls, say) {
+function situations(view, controls, say) {
   const opts = view.options, sec = view.story || 0;
   let cur = view.value ?? opts[0][0], running = !reducedMotion(), auto = false, t = 0, raf = 0, last = 0, open = false;
   const btns = opts.map(([v, label]) => button(label, () => { auto = false; show(v); }, v === cur));

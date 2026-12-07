@@ -54,8 +54,8 @@ export default function mount(el) {
     for (const ans of ["Bəli", "Xeyr"]) {
       grid.append(h("span", { class: "mono", style: "align-self:center" }, ans));
       const inRow = ROWS.map((r, i) => [r, i]).filter(([r]) => r[1] === ans);
-      if (ans === "Bəli") { grid.append(btn(inRow[0], t, "grid-column:span 3")); continue; }
-      for (const c of COLS) { const hit = inRow.find(([r]) => r[2] === c); grid.append(hit ? btn(hit, t, "") : h("span")); }
+      if (ans === "Bəli") { grid.append(btn(inRow[0], "grid-column:span 3")); continue; }
+      for (const c of COLS) { const hit = inRow.find(([r]) => r[2] === c); grid.append(hit ? btn(hit, "") : h("span")); }
     }
     const r = ROWS[pick];
     card.replaceChildren(h("b", { style: "font:500 1.1rem var(--font-display)" }, r[0]),
@@ -73,7 +73,7 @@ export default function mount(el) {
     svg.append(s("text", { x: X(-8), y: 24, "text-anchor": "middle", fill: t.ink2, "font-family": t.mono, "font-size": 11 }, `← ${gapOrders} tərtib →`));
     scale.replaceChildren(svg);
   }
-  function btn([r, i], t, style) {
+  function btn([r, i], style) {
     const b = h("button", { type: "button", "aria-pressed": String(i === pick), style: `${style};border-radius:10px;text-transform:none;letter-spacing:0;font:500 clamp(.7rem,2.6vw,.95rem)/1.2 var(--font-display);padding:.6rem .35rem;white-space:normal;overflow-wrap:anywhere;min-width:0` }, r[0]);
     b.addEventListener("click", () => { pick = i; draw(); });
     return b;

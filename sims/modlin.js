@@ -1,8 +1,8 @@
 // 4.3 — Maudlin's trilemma (replaces figure 2). Text from book/05-addim4-olcme.md §4.3.
 // Check: rejecting A → de Broglie–Bohm (deterministic), B → GRW/CSL (indeterministic), C → Everett (globally
 // deterministic): two of three exits are deterministic, as the figure caption states.
-import { h, theme, lifecycle } from "./lib/core.js";
-import { frame, button } from "./lib/ui.js";
+import { theme, lifecycle } from "./lib/core.js";
+import { frame } from "./lib/ui.js";
 
 export const CLAIMS = {
   A: ["Tamlıq", "dalğa funksiyası sistemin bütün fiziki xassələrini təsvir edir"],

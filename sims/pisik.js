@@ -56,7 +56,7 @@ export default function mount(el, opts = {}) {
     if (res < 2) tally[res]++;
     draw();
   }
-  function cat(g, th, x, y, s, dead, col, alpha = 1) {
+  function cat(g, x, y, s, dead, col, alpha = 1) {
     g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = 1.5;
     g.beginPath(); g.ellipse(x, y + s * 0.9, s * 0.9, s * 0.6, 0, 0, 7); g.stroke(); // body
     g.beginPath(); g.arc(x, y, s * 0.55, 0, 7); g.stroke(); // head
@@ -82,18 +82,18 @@ export default function mount(el, opts = {}) {
       const shown = open && view === "eve";
       const alive = Math.sqrt(1 - p), dead = Math.sqrt(p);
       if (view === "bom" || view === "grw") { // already definite inside; we just don't look
-        cat(g, th, mid, cy, s, view === "bom" ? hidden < t : false, th.ink3, 0.35);
+        cat(g, mid, cy, s, view === "bom" ? hidden < t : false, th.ink3, 0.35);
         g.fillStyle = th.ink2; g.textAlign = "center"; g.font = `500 20px ${th.display}`; g.fillText("?", mid, cy + s * 0.25); g.textAlign = "start";
         g.font = `500 12px ${th.mono}`; g.fillStyle = th.ink3; g.fillText(view === "bom" ? "artıq müəyyəndir, bilinmir" : "artıq kollaps olub", mid - 60, by + bh - 8);
       } else {
-        cat(g, th, mid - s * 2.1, cy, s, false, th.laplas, 0.25 + 0.75 * alive * alive);
-        cat(g, th, mid + s * 2.1, cy, s, true, th.laplas, 0.25 + 0.75 * dead * dead);
+        cat(g, mid - s * 2.1, cy, s, false, th.laplas, 0.25 + 0.75 * alive * alive);
+        cat(g, mid + s * 2.1, cy, s, true, th.laplas, 0.25 + 0.75 * dead * dead);
         g.font = `500 12px ${th.mono}`; g.fillStyle = th.laplas; g.textAlign = "center";
         g.fillText(shown ? `budaq ${fmt(1 - p)}` : `${fmt(alive)} · diri`, mid - s * 2.1, by + bh - 8);
         g.fillText(shown ? `budaq ${fmt(p)}` : `${fmt(dead)} · ölü`, mid + s * 2.1, by + bh - 8); g.textAlign = "start";
         if (!shown) { g.fillStyle = th.ink3; g.fillText("+", mid - 3, cy + 4); }
       }
-    } else cat(g, th, mid, cy, s * 1.2, res === 1, th.born);
+    } else cat(g, mid, cy, s * 1.2, res === 1, th.born);
     R.a.set(`${fmt(Math.sqrt(1 - p))} / ${fmt(Math.sqrt(p))}`); R.p.set(fmt(p)); R.n.set(view === "eve" ? "hər ikisi" : `${fmtInt(tally[0])} / ${fmtInt(tally[1])}`);
   }
   hidden = hiddenDecay(rnd);
