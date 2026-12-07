@@ -36,7 +36,7 @@ export default function mount(el, opts = {}) {
     view: {
       options: Object.entries(VIEWS).map(([k, v]) => [k, v[0], v[1] + " Ekrandakı histoqram isə hər üç izahda eynidir."]),
       value: "kop", story: 9,
-      onchange: (v) => { view = v; trails = []; draw(); life.kick(); },
+      onchange: (v) => { view = v; trails = []; if (!play && !hits[v].length) for (let i = 0; i < 400; i++) one(false); draw(); life.kick(); },
       onplay: (on) => { play = on; if (on) life.kick(); },
     },
     legend: [
@@ -50,7 +50,7 @@ export default function mount(el, opts = {}) {
   const cvH = h("canvas", { style: "height:260px", role: "img", "aria-label": "Ekranda histoqram" });
   ui.body.append(cvP, cvH);
   ui.controls.append(button("+200", () => { for (let i = 0; i < 200; i++) one(false); draw(); }));
-  ui.more.append(h("div", { class: "controls" }, button("Sıfırla", () => { hits = { kop: [], bom: [], eve: [] }; trails = []; draw(); })));
+  ui.more.append(h("div", { class: "controls" }, button("Sıfırla", () => { hits = { kop: [], bom: [], eve: [] }; trails = []; draw(); life.kick(); })));
   const R = { n: stat("Bu izahda zərbə"), d: stat("|ψ|²-dən fərq", "b", "0 = proqnozla tam eyni"), m: stat("⟨|y|⟩: ölçmə / proqnoz", "l", "mərkəzdən orta məsafə") };
   ui.readout.append(R.d.el, R.m.el);
   ui.more.append(h("div", { class: "readout" }, R.n.el));

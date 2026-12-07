@@ -58,7 +58,7 @@ export default function mount(el, opts = {}) {
 
   function reset() {
     A = start(P.deg); B = start(P.deg, 10 ** P.exp); P.t = 0; P.horizon = null; trailA = []; trailB = []; logs = [];
-    if (reducedMotion()) step(12);
+    if (!P.play) step(30);
     draw(); life && life.kick();
   }
   function step(sec) {

@@ -65,8 +65,8 @@ export default function mount(el, opts = {}) {
         [1e-4, "Xəta 10⁻⁴", "Xəta 10⁻⁴ olanda proqnoz daha tez ayrılır: dünya deterministik qalır, proqnoz isə mümkün olmur."],
       ],
       value: 0, story: 8,
-      onchange: (v) => { eps = v; i = N; dir = 1; revB.setAttribute("aria-pressed", "false"); build(); life.kick(); },
-      onplay: (on) => { play = on; if (on) life.kick(); },
+      onchange: (v) => { eps = v; i = play ? N : 2 * N; dir = 1; revB.setAttribute("aria-pressed", "false"); build(); life.kick(); },
+      onplay: (on) => { play = on; if (on && dir > 0 && i >= 2 * N) i = N; if (on) life.kick(); },
     },
     legend: [
       ["dl", "hissəciyin həqiqi yeri"],
@@ -118,7 +118,7 @@ export default function mount(el, opts = {}) {
     if (!play) return "stop";
     acc += (dt * 0.6) / DT; const n = Math.floor(acc); acc -= n; if (!n) return false;
     i += dir * n;
-    if (i >= 2 * N || i <= 0) { i = Math.max(0, Math.min(2 * N, i)); ui.view.pause(); draw(); return "stop"; }
+    if (i >= 2 * N || i <= 0) { i = Math.max(0, Math.min(2 * N, i)); draw(); return "stop"; }
   });
   build();
   return { destroy: () => life.stop() };

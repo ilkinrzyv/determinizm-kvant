@@ -270,8 +270,8 @@ export default function mount(el, opts = {}) {
   const life = lifecycle(el, draw, (dt) => {
     S.since += dt;
     if (!S.play) return S.since < 0.7 ? true : "stop";
-    if (hit.n >= CAP) { ui.view.pause(); return "stop"; }
-    S.acc += dt * Math.min(3000, 2 + hit.n * 0.25); // slow start: single electrons are visible, then it speeds up
+    if (hit.n >= CAP) return "stop";
+    S.acc += dt * Math.min(3000, 2 + hit.n * 0.7); // slow start: single electrons are visible, then it speeds up
     const k = Math.floor(S.acc); S.acc -= k;
     return push(k) || S.since < 0.7 ? true : false;
   });

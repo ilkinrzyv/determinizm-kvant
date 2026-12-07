@@ -33,7 +33,7 @@ export default function mount(el, opts = {}) {
         [3.5, "T = 3,5", "Yenə eyni başlanğıc: qanun nə anı, nə istiqaməti seçir. Heç tərpənməmək, yəni r(t) = 0 da həlldir."],
       ],
       value: 2, story: 7,
-      onchange: (v) => { T = v; dir = v === 2 ? -1 : 1; sT.set(T); dirS.set(dir); go(); },
+      onchange: (v) => { T = v; dir = v === 2 ? -1 : 1; sT.set(T); dirS.set(dir); if (ui.view.running) go(); else { play = false; t = end(); draw(); } },
       onplay: (on) => { play = on; if (on) { if (t >= end()) t = 0; life.kick(); } },
     },
     legend: [
@@ -48,7 +48,7 @@ export default function mount(el, opts = {}) {
   ui.body.append(cvD, cvR);
   const sT = slider("T", { min: 0, max: 4, step: 0.1, value: T, format: (v) => fmt(v, 1) }, (v) => { T = v; t = play ? 0 : end(); draw(); });
   const dirS = segmented([[-1, "← sola"], [1, "sağa →"]], dir, (v) => { dir = v; draw(); });
-  const go = () => { t = 0; play = true; life.kick(); };
+  const go = () => { t = 0; if (ui.view.running) { play = true; life.kick(); } else ui.view.play(); };
   ui.controls.append(button("Təsadüfi T", () => { T = Math.round(rnd() * 40) / 10; dir = rnd() < 0.5 ? -1 : 1; sT.set(T); dirS.set(dir); go(); }));
   ui.more.append(h("div", { class: "controls" }, sT.el, dirS.el, button("Burax", go)));
   const R = { t: stat("t"), r: stat("r(t)", "l", "zirvədən məsafə"), a: stat("r″", "l", "təcil"), s: stat("√r", "l", "qüvvə: hər an r″-ə bərabərdir") };

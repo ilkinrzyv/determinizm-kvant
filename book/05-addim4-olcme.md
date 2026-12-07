@@ -25,7 +25,7 @@ Nümunə
 :   ↑ halındakı elektron ($\alpha = 1$, $\beta = 0$) cihazı tək $G_{\uparrow}$ halına keçirir: problem yoxdur. $\alpha = \beta = 1/\sqrt{2}$ olduqda isə xəttilik nəticəni də bölür: cihaz eyni çəki ilə həm $G_{\uparrow}$, həm $G_{\downarrow}$ halındadır.
 
 Determinizm üçün
-:   Bu, Laplas qatıdır və problem də buradadır: deterministik təkamül tək nəticə vermir. Tək nəticə üçün ya tənlik ölçmədə pozulmalı, ya dalğa funksiyası tam təsvir sayılmamalı, ya da hər iki nəticə reallaşmalıdır (4.1-in 6-cı bəndi).
+:   Bu, Laplas qatıdır və problem də buradadır: deterministik təkamül tək nəticə vermir. Biz isə həmişə tək nəticə görürük; deməli, ya tənlik ölçmədə pozulur, ya dalğa funksiyası tam təsvir deyil, ya da hər iki nəticə həqiqətən reallaşır (4.1-in 6-cı bəndi).
 :::
 
 5.  Nəticədə cihazın özü "↑ göstərir" və "↓ göstərir" hallarının superpozisiyasına düşür. Lakin biz həmişə yalnız bir müəyyən nəticə görürük.

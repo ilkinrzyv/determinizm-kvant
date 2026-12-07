@@ -31,7 +31,7 @@ export default function mount(el, opts = {}) {
     view: {
       options: TABLE.map((r, i) => [i, r[0].split(" ")[0], `${r[0]}: ehtimal — ${lc(r[1])}. Determinizmlə münasibəti: ${lc(r[2])}. Müəlliflər: ${r[3]}.`]),
       value: 0, story: 6,
-      onchange: (v) => { pick = v; },
+      onchange: (v) => { pick = v; if (play && n >= NMAX) { n = 1; life.kick(); } },
       onplay: (on) => { play = on; if (on && n >= NMAX) n = 1; life.kick(); },
     },
     legend: [
@@ -74,7 +74,7 @@ export default function mount(el, opts = {}) {
   const life = lifecycle(el, draw, (dt) => {
     if (!play) return "stop";
     n = Math.min(NMAX, Math.ceil(n * (1 + dt * 1.4)) + 1);
-    if (n >= NMAX) { ui.view.pause(); draw(); return "stop"; }
+    if (n >= NMAX) { draw(); return "stop"; }
   });
   build();
   return { destroy: () => life.stop() };

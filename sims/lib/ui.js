@@ -68,7 +68,7 @@ function situations(el, view, controls, say) {
   const btns = opts.map(([v, label]) => button(label, () => { auto = false; show(v); }, v === cur));
   const seg = h("div", { class: "seg view", role: "group", "aria-label": "Vəziyyət" }, btns);
   // «Dayan» only for a tool that moves (view.onplay); «Əvvəldən» only with a round (view.story)
-  const run = view.onplay ? button("Dayan", () => setRun(!running)) : null;
+  const run = view.onplay ? button(running ? "Dayan" : "Davam et", () => setRun(!running)) : null;
   const again = sec ? button("Əvvəldən", () => { auto = true; show(opts[0][0]); setRun(true); }) : null;
   controls.prepend(seg, ...[run, again].filter(Boolean));
   function show(v) {

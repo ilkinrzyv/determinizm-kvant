@@ -136,8 +136,8 @@ a.xref:hover{text-decoration-color:var(--laplas)}
 .byline .acts a:hover{border-color:var(--ink-3)}
 .byline .resume{flex-basis:100%;font-size:.95rem;color:var(--laplas);text-decoration:underline 1px var(--laplas-soft);text-underline-offset:.2em}
 .byline .resume:hover{text-decoration-color:var(--laplas)}
-.byline .start{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.byline .ask{border-color:var(--laplas);color:var(--laplas)}
+.byline .acts .start{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.byline .acts .ask{border-color:var(--laplas);color:var(--laplas)}
 .home-steps,.home-toc{max-width:72rem;margin:5.5rem auto 0}
 .home-steps h2,.home-toc h2{font:400 clamp(1.9rem,3.6vw,2.7rem)/1.1 var(--font-display);margin:0 0 1rem}
 .home-toc .toc-list{columns:2 22rem;column-gap:3rem}
@@ -220,7 +220,7 @@ details.izah[open] > .izah-b{margin-top:.6rem;padding:1rem 1.1rem;background:var
 .izah-b dd p{margin:0 0 .4rem}
 .izah-b dd ul{list-style:none;padding:0;margin:0}
 .izah-b dd li{margin:.3rem 0;padding-left:0}
-.izah-f{margin:1rem 0 0;padding-top:.7rem;border-top:1px solid var(--aid-edge);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;
+.izah-b .izah-f{margin:1rem 0 0;padding-top:.7rem;border-top:1px solid var(--aid-edge);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;
   font:italic 400 .82rem var(--font-text);color:var(--ink-2)}
 .izah-tool{font:500 .9rem var(--font-text);font-style:normal;color:var(--paper);background:var(--ink);text-decoration:none;border-radius:3px;padding:.4rem .8rem}
 .izah-panel{position:fixed;z-index:34;top:3.2rem;right:.75rem;width:min(30rem,calc(100vw - 1.5rem));max-height:calc(100svh - 4.2rem);overflow:auto;

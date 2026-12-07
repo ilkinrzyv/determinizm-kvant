@@ -83,7 +83,7 @@ Sözlə
 Simvollar
 :   - $P(\uparrow)$ — ↑ nəticəsinin ehtimalı: eyni hazırlanmış çoxlu elektronda ↑-ların payı.
     - $\left\langle \uparrow \middle| \psi \right\rangle$ — $\psi$ halının ↑ halı üzərinə proyeksiyası; bu ədəd α-ya bərabərdir.
-    - $|\ldots|^{2}$ — kompleks ədədin modulunun kvadratı: həmişə 0 ilə 1 arasında olan adi ədəd.
+    - $|\ldots|^{2}$ — kompleks ədədin modulunun kvadratı: mənfi olmayan adi (həqiqi) ədəd; hal 3.2-dəki kimi normallaşdırıldığı üçün burada 0 ilə 1 arasında olur.
     - $\alpha$, $\beta$ — 3.2-dəki amplitudalar; $|\alpha|^{2} + |\beta|^{2} = 1$ olduğuna görə iki ehtimalın cəmi 1-dir.
 
 Nümunə

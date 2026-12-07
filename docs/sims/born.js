@@ -1,4 +1,5 @@
-// 3.4 — Born rule. |ψ⟩ = α|↑⟩ + β|↓⟩ with α = cos θ, β = sin θ (real amplitudes suffice here).
+// 3.4 — Born rule. |ψ⟩ = α|↑⟩ + β|↓⟩ with α = cos φ, β = sin φ (real amplitudes suffice here); φ is the state vector's
+// angle, half of Stern–Gerlach's preparation angle θ (stern-gerlax.js: cos²(θ/2)). The code keeps the name theta.
 // Checks: P(↑) = |α|², |α|² + |β|² = 1; at α = β = 1/√2 each outcome has 50 %; the frequency of ↑ tends to |α|².
 import { mulberry32, fmt, fmtInt, theme, fit, h, lifecycle } from "./lib/core.js";
 import { frame, button, slider, stat } from "./lib/ui.js";
@@ -36,12 +37,12 @@ export default function mount(el, opts = {}) {
       ["L", "|α|²: ↑ ehtimalı"],
       ["B", "|β|²: ↓ ehtimalı; ölçmə nəticələrinin sütunları"],
     ],
-    result: "θ = 45°-də α = β = 1/√2 və hər nəticənin ehtimalı 50%-dir. Ölçmə sayı artdıqca ↑ tezliyi |α|²-yə yaxınlaşır, amma tək nəticə hal vektorundan çıxmır: qanun yalnız ehtimalları müəyyən edir.",
+    result: "Vektor 45° döndükdə (Stern–Gerlax alətində θ = 90°) α = β = 1/√2 və hər nəticənin ehtimalı 50%-dir. Ölçmə sayı artdıqca ↑ tezliyi |α|²-yə yaxınlaşır, amma tək nəticə hal vektorundan çıxmır: qanun yalnız ehtimalları müəyyən edir.",
   });
   const stC = h("canvas", { style: "height:300px", "aria-label": "Hal vektoru: çevirmək üçün sürüşdürün" });
   const hC = h("canvas", { style: "height:300px", "aria-label": "Ölçmə nəticələrinin histoqramı" });
   ui.body.append(stC, hC);
-  const th = slider("θ", { min: 0, max: 90, value: S.theta, unit: "°" }, (v) => setTheta(v));
+  const th = slider("Vektorun bucağı", { min: 0, max: 90, value: S.theta, unit: "°" }, (v) => setTheta(v));
   ui.controls.append(button("Bir dəfə ölç", () => add(1)), button("100 dəfə", () => add(100)));
   ui.more.append(h("div", { class: "controls" }, th.el, button("Sıfırla", () => { S.up = S.down = 0; S.rnd = mulberry32((Math.random() * 1e9) | 0); draw(); })));
   const r = { p: stat("Proqnoz |α|²", "l", "↑ ehtimalı"), f: stat("Tezlik ↑", "b", "↑ nəticələrinin payı"), n: stat("Ölçmə sayı") };
