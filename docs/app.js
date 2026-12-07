@@ -128,7 +128,61 @@ const io = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: "600px 0px" });
 document.querySelectorAll("figure.sim-slot").forEach((el) => io.observe(el));
-// «Aləti aç» in a formula's explanation box: bring the tool in (it mounts), then open it
+/* ---- «Düsturu izah et»: the explanation opens in its own panel (right on wide screens, a bottom sheet on phones), the
+   formula repeated on top, so it never runs into the dissertation's text («Bağla ×», Escape, a click elsewhere).
+   Without JS the <details> opens in place. ---- */
+let izah = null, izahFrom = null;
+function closeIzah(back) {
+  if (!izah || izah.hidden) return;
+  izah.hidden = true;
+  izahFrom?.setAttribute("aria-expanded", "false");
+  if (back) izahFrom?.focus({ preventScroll: true });
+}
+function openIzah(sum) {
+  const box = sum.parentElement;
+  if (!izah) {
+    izah = document.createElement("aside");
+    izah.className = "izah-panel";
+    izah.setAttribute("role", "dialog");
+    izah.setAttribute("aria-label", "Düsturu izah et");
+    izah.tabIndex = -1;
+    document.body.append(izah);
+  }
+  closeIzah(false);
+  let h = box, sec = "";
+  while ((h = h.previousElementSibling)) if (/^H[23]$/.test(h.tagName)) { sec = h.querySelector(".n")?.textContent.trim() || ""; break; }
+  const head = document.createElement("div");
+  head.className = "izah-h";
+  const title = document.createElement("b");
+  title.textContent = "Düsturu izah et";
+  const x = document.createElement("button");
+  x.type = "button"; x.className = "x"; x.textContent = "Bağla ×";
+  x.addEventListener("click", () => closeIzah(true));
+  head.append(title);
+  if (sec) { const s = document.createElement("span"); s.className = "sec"; s.textContent = sec; head.append(s); }
+  const q = sum.querySelector(".izah-q");
+  if (q) head.append(q.cloneNode(true));
+  head.append(x);
+  const eq = box.previousElementSibling?.classList.contains("eq") ? [box.previousElementSibling.cloneNode(true)] : [];
+  izah.replaceChildren(head, ...eq, box.querySelector(".izah-b").cloneNode(true));
+  izah.hidden = false;
+  izah.scrollTop = 0;
+  izahFrom = sum;
+  sum.setAttribute("aria-expanded", "true");
+  izah.focus({ preventScroll: true });
+}
+document.querySelectorAll("details.izah > summary").forEach((s) => { s.setAttribute("aria-haspopup", "dialog"); s.setAttribute("aria-expanded", "false"); });
+document.addEventListener("click", (e) => {
+  const sum = e.target.closest("details.izah > summary");
+  if (sum) {
+    e.preventDefault();
+    return izahFrom === sum && izah && !izah.hidden ? closeIzah(true) : openIzah(sum);
+  }
+  if (izah && !izah.hidden && (!izah.contains(e.target) || e.target.closest("[data-open-sim]"))) closeIzah(false);
+});
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeIzah(true); });
+
+// «Aləti aç» in a formula's explanation: bring the tool in (it mounts), then open it
 document.addEventListener("click", (e) => {
   const a = e.target.closest("[data-open-sim]");
   const slot = a && document.querySelector(`figure.sim-slot[data-sim="${a.dataset.openSim}"]`);

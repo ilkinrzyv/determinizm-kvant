@@ -25,5 +25,8 @@ paths: ["build/build_site.py", "build/app.*", "build/bilik.js", "build/sw.templa
   slugs in `PAGES`. `app.js`: theme (localStorage `dikv-theme`), TOC drawer, progress bar, resume (`dikv-last`),
   lazy tool mounting, service worker + "Yeni versiya" notice. `sw.js` precaches every file in `docs/` (videos too)
   except `img/`, and answers `<video>` byte-range requests from the cache with 206 (`partial()`).
+- «Düsturu izah et» (`izah_boxes`, content.md): under the formula only a small control; `app.js` opens the
+  explanation in its own panel (`.izah-panel`: right on wide screens, bottom sheet ≤ 640 px) with the formula cloned
+  on top, so it never runs into the text. Without JS the `<details>` opens in place on a plate.
 - Figures 1–4: a tool with `figure: N` takes the figure's place on screen; the docx PNG stays after it as
   `figure.print-only` (lazy, hidden on screen, not precached), so print shows the picture instead of the tool card.
