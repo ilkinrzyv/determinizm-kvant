@@ -10,6 +10,11 @@ paths: ["book/**", "build/split_docx.py"]
 - Tables: pipe tables. Figures: `::::: figure` div with `![caption](img/fig-….png)` and a `::: caption` div.
 - Interactive tool in the text: a fenced block on its own line, ```` ```sim chsh ```` with optional `key: value`
   lines (see `sims.md`). Place it right after the paragraph it illustrates; never replace the owner's text with it.
+- Formula explanation (owner's request 2026-12-07): right after a `$$…$$` paragraph, a pandoc div
+  `::: {.izah qat="laplas|born|iki" sim="<tool on the same page>"}` holding a definition list with Sözlə / Simvollar /
+  Nümunə / Determinizm üçün. The build makes it a folded «Düsturu izah et» box marked as a reader's aid, not the
+  dissertation's text; it stays out of the guide, terms, citations, cross-refs and print. Claude drafts, the owner
+  approves the wording; numbers must match the text (0,75, 2√2 ≈ 2,83). Drafted so far: 3.3, 3.4, 5.3 (S ≤ 2).
 - Explainer video: ```` ```video iki-yariq ```` with `caption:` and `label:` lines → `book/video/iki-yariq.mp4` +
   `.jpg` poster, rendered from `video/` (Remotion: `cd video && npm run render:iki-yariq && npm run poster:iki-yariq`).
   It goes before the tool it introduces.

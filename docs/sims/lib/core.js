@@ -94,3 +94,10 @@ export function rk4(f, t, y, dt) {
   const k1 = f(t, y), k2 = f(t + dt / 2, add(y, k1, dt / 2)), k3 = f(t + dt / 2, add(y, k2, dt / 2)), k4 = f(t + dt, add(y, k3, dt));
   return y.map((v, i) => v + (dt / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
 }
+
+// A question's mark on a canvas (ui.js ask → onmark): the region it is about, washed in its layer's colour (tone "l"
+// Laplas, "b" Born) inside a dashed ink outline
+export function ring(g, t, x, y, w, hh, tone = "l") {
+  g.save(); g.fillStyle = tone === "b" ? t.bornSoft : t.laplasSoft; g.strokeStyle = t.ink; g.lineWidth = 1.25; g.setLineDash([4, 3]);
+  g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, hh, 6); else g.rect(x, y, w, hh); g.fill(); g.stroke(); g.restore();
+}

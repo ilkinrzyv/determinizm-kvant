@@ -187,8 +187,40 @@ def fix_figures(soup):
             fig["class"] = ["fig", "print-only"]
             slot.insert_after(fig.extract())
     for t in soup.find_all("table"):
+        if t.find_parent(class_="izah"):
+            continue
         wrap = tag(soup, "div", {"class": "table-wrap"})
         t.wrap(wrap)
+
+
+QAT = {"laplas": "Laplas qatı", "born": "Born qatı", "iki": "İki qat"}
+
+
+def izah_boxes(soup):
+    """::: {.izah qat=born sim=stern-gerlax} under a formula → a folded «Düsturu izah et» box (a reader's aid, not the
+    dissertation's text: kept out of the guide, terms, citations and print)."""
+    for div in soup.select("div.izah"):
+        qat, sim = div.get("data-qat", ""), div.get("data-sim", "")
+        box = tag(soup, "details", {"class": "izah"})
+        summ = tag(soup, "summary")
+        summ.append(tag(soup, "span", {"class": "izah-t"}, "Düsturu izah et"))
+        if qat:
+            if qat not in QAT:
+                ERR.append(f"izah: unknown qat={qat}")
+            summ.append(tag(soup, "span", {"class": f"izah-q {qat}"}, QAT.get(qat, qat)))
+        box.append(summ)
+        body = tag(soup, "div", {"class": "izah-b"})
+        for c in list(div.contents):
+            body.append(c.extract())
+        foot = tag(soup, "p", {"class": "izah-f"}, "Oxucu üçün əlavə izah; dissertasiyanın mətni deyil.")
+        if sim:
+            if not soup.select_one(f'figure.sim-slot[data-sim="{sim}"]'):
+                ERR.append(f"izah: tool {sim} is not on this page")
+            foot.append(" ")
+            foot.append(tag(soup, "a", {"href": "#", "class": "izah-tool", "data-open-sim": sim}, "Aləti aç"))
+        body.append(foot)
+        box.append(body)
+        div.replace_with(box)
 
 
 SKIP = {"a", "code", "pre", "h1", "h2", "h3", "h4", "script", "style", "aside", "figcaption"}
@@ -202,7 +234,7 @@ def text_nodes(root):
         for p in s.parents:
             if p is root:
                 break
-            if p.name in SKIP or (p.get("class") and ({"math", "katex", "sim-slot", "katex-display"} & set(p["class"]))):
+            if p.name in SKIP or (p.get("class") and ({"math", "katex", "sim-slot", "katex-display", "izah"} & set(p["class"]))):
                 bad = True
                 break
         if not bad:
@@ -384,7 +416,7 @@ def guide_index(pages, terms):
         sec, n = len(data["secs"]), 0
         data["secs"].append([pi, "", "", p["short"], tools.get("", 0)])
         for el in art.find_all(["h2", "h3", "p", "li", "tr", "figcaption"]):
-            if el.find_parent("aside") or el.find_parent(class_="katex"):
+            if el.find_parent("aside") or el.find_parent(class_="katex") or el.find_parent(class_="izah"):
                 continue
             if el.name in ("h2", "h3"):
                 s = secs[el["id"]]
@@ -581,6 +613,7 @@ def main():
     for p in pages:
         soup, art = p["soup"], p["soup"].article
         fix_figures(soup)
+        izah_boxes(soup)
         if p["slug"] != "edebiyyat":
             link_citations(soup, art, p, bib, set())
         if p["slug"] not in ("elaveler", "edebiyyat"):

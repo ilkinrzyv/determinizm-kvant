@@ -23,6 +23,25 @@ Burada α və β kompleks ədədlərdir və ehtimal amplitudaları adlanır. Sup
 
 $$i\hslash\,\frac{\partial}{\partial t}\,\left| \psi(t) \right\rangle = \widehat{H}\,\left| \psi(t) \right\rangle\quad \Longrightarrow \quad\left| \psi(t) \right\rangle = e^{- i\widehat{H}t/\hslash}\,\left| \psi(0) \right\rangle$$
 
+::: {.izah qat="laplas" sim="blox"}
+Sözlə
+:   Halın zamanla necə dəyişəcəyini sistemin Hamilton operatoru tam müəyyən edir. İlkin hal məlumdursa, istənilən sonrakı və əvvəlki andakı hal birmənalı hesablanır.
+
+Simvollar
+:   - $\left| \psi(t) \right\rangle$ — sistemin $t$ anındakı halı (dalğa funksiyası).
+    - $\frac{\partial}{\partial t}$ — zamana görə dəyişmə sürəti.
+    - $\widehat{H}$ — Hamilton operatoru: sistemin enerjisini və ona təsir edən sahələri təsvir edir.
+    - $\hslash$ — Plank sabiti ($h/2\pi$): kvant hadisələrinin miqyasını göstərən ədəd.
+    - $i$ — xəyali vahid: $i^2 = -1$.
+    - $e^{-i\widehat{H}t/\hslash}$ — ilkin hal $\left| \psi(0) \right\rangle$-ı $t$ anındakı hala aparan dəyişmə; onda təsadüfi heç nə yoxdur.
+
+Nümunə
+:   Maqnit sahəsi z oxu boyuncadırsa və spin bu oxa bucaq altında hazırlanıbsa, tənlik spinin istiqamətinin z oxu ətrafında sabit sürətlə fırlandığını verir. Hansı anda hansı istiqamətdə olacağı əvvəlcədən dəqiq bilinir; $t$-ni $-t$ ilə əvəz etsək, keçmiş hal alınır.
+
+Determinizm üçün
+:   Bu, Laplas qatıdır: tənlikdə təsadüf yoxdur. Təsadüf yalnız ölçmədə, Born qaydasında (3.4) yaranır.
+:::
+
 Bu tənliyin üç xassəsi determinizm üçün həlledicidir:
 
 - **Deterministikdir:** ilkin hal ψ(0) və Hamilton operatoru H məlumdursa, istənilən t anında hal birmənalı müəyyən olunur. Öz-qoşma Hamilton operatoru üçün həllin yeganəliyi Stoun teoremi ilə təmin olunur.
@@ -39,6 +58,23 @@ Dalğa funksiyası səviyyəsində kvant mexanikası Laplas üçün ideal mənz�
 Spin ölçüldükdə nəticə ya ↑, ya da ↓ olur, heç vaxt superpozisiya müşahidə olunmur. Nəticənin ehtimalı Born qaydası ilə verilir:
 
 $$P( \uparrow ) = \left| \left\langle \uparrow \middle| \psi \right\rangle \right|^{2} = |\alpha|^{2},\quad\quad P( \downarrow ) = |\beta|^{2}$$
+
+::: {.izah qat="born" sim="stern-gerlax"}
+Sözlə
+:   Ölçmədə ↑ alınma ehtimalı halın ↑ amplitudası α-nın modulunun kvadratına bərabərdir; ↓ üçün eyni qayda β ilə işləyir.
+
+Simvollar
+:   - $P(\uparrow)$ — ↑ nəticəsinin ehtimalı: eyni hazırlanmış çoxlu elektronda ↑-ların payı.
+    - $\left\langle \uparrow \middle| \psi \right\rangle$ — $\psi$ halının ↑ halı üzərinə proyeksiyası; bu ədəd α-ya bərabərdir.
+    - $|\ldots|^{2}$ — kompleks ədədin modulunun kvadratı: həmişə 0 ilə 1 arasında olan adi ədəd.
+    - $\alpha$, $\beta$ — 3.2-dəki amplitudalar; $|\alpha|^{2} + |\beta|^{2} = 1$ olduğuna görə iki ehtimalın cəmi 1-dir.
+
+Nümunə
+:   $\alpha = \sqrt{3}/2$ və $\beta = 1/2$ olarsa, $P(\uparrow) = 3/4$, yəni 0,75, $P(\downarrow) = 1/4$, yəni 0,25. Min elektrondan təxminən 750-si ↑ verər, amma hansıların ↑ verəcəyini düstur demir. Stern–Gerlax alətində θ = 60° məhz bu haldır.
+
+Determinizm üçün
+:   Bu, Born qatıdır: düstur tək nəticəni yox, yalnız tezliyi proqnozlaşdırır. Təsadüf nəzəriyyəyə məhz burada daxil olur.
+:::
 
 Məsələn, α = β = 1/√2 olduqda hər nəticənin ehtimalı 50%-dir. Eyni şəkildə hazırlanmış min elektronun təxminən yarısı ↑, yarısı ↓ verəcək. Lakin konkret elektronun hansı nəticəni verəcəyini nəzəriyyə müəyyən etmir və standart formalizmdə bundan artıq məlumat yoxdur.
 

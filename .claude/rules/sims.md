@@ -18,8 +18,20 @@ paths: ["sims/**"]
   `sims/lib/ui.js` (`frame`, `button`, `segmented`, `slider`, `stat`); also `lib/quad.js` (2×2 maps) and `lib/proj3d.js`
   (3D camera, `stroke3d`, drag to turn); do not re-implement them. No DOM access at
   import time: export the model (pure functions) so `build/test/physics.test.mjs` can import it in Node.
-- `frame()` takes question / steps / legend / result (header of `lib/ui.js`); the last test enforces it. Control names in
-  steps as «Label» + "düyməsini basın", no suffix after », no "sağda/solda".
+- `frame()` takes question / legend / result and either steps (older tools) or the reader-first guide (header of
+  `lib/ui.js`); the last test enforces it. Control names in steps as «Label» + "düyməsini basın", no suffix after », no
+  "sağda/solda".
+- Reader-first guide (owner's decision 2026-12-07; the reader is a philosopher, not a physicist: never ask them to
+  predict or compute). Pilots: `stern-gerlax`, `chsh`; the other 36 still use steps.
+  - `view`: ONE switch between 2–3 philosophically different situations, each with one sentence of what changes
+    (e.g. lokal model / kvant cütləri / superdeterminizm). Experiments with a time course set `story` (seconds per
+    situation): opened, the tool plays the situations in turn; «Dayan» freezes it (`onplay`); paused or reduced motion,
+    a switch shows its end state at once.
+  - `ask`: 2–4 philosopher's questions; each answer is an exact sentence of the dissertation with its section
+    (`"3.4"`, `"3"` for a step's opening), never new text; the test checks it against `book/`. `onmark(mark)` washes the
+    part of the figure the question is about (`ring()` in `core.js`, tone l / b).
+  - `ui.more` («Ətraflı», folded): sliders, counters, tables, extra readouts. `ui.readout` keeps at most the
+    prediction / measured pair. Canvas labels 12–13 px at least.
 - Closed by default (`frame()`, all screens): a tool is a card (tag, title, «Aləti aç», the question). «Aləti aç» or
   a click on the card opens it over the whole window («Bağla ×», Escape, Back close it; Tab goes round inside it): visual + controls + readouts
   first, guide/legend/result beside them (≥ 900 px) or under them. While closed the tool is laid out out of sight, so

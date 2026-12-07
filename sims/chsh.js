@@ -2,8 +2,8 @@
 // so any local mixture has S ≤ 2; quantum singlet E(a,b) = −cos θ gives S = 2√2 ≈ 2,83 at a=0°, a′=90°,
 // b=45°, b′=135°; Bob's marginal does not depend on Alice's setting (5.7); breaking measurement independence
 // (6.6) lets local tables reach 2√2.
-import { mulberry32, fmt, fmtInt, theme, fit, h, lifecycle } from "./lib/core.js";
-import { frame, button, segmented, slider, stat } from "./lib/ui.js";
+import { mulberry32, fmt, fmtInt, theme, fit, h, lifecycle, reducedMotion, ring } from "./lib/core.js";
+import { frame, button, slider, stat } from "./lib/ui.js";
 
 const RAD = Math.PI / 180;
 export const Eqm = (a, b) => -Math.cos((a - b) * RAD);
@@ -60,17 +60,28 @@ const sign = (v) => (v > 0 ? "+1" : "−1");
 
 export default function mount(el, opts = {}) {
   const cfg = { mode: opts.mode || "local", table: [1, 1, 1, 1], randomLambda: false, angles: [0, 90, 45, 135] };
-  let rnd = mulberry32(+opts.seed || 1964), stats = emptyStats(), trace = [], flow = false;
+  let rnd = mulberry32(+opts.seed || 1964), stats = emptyStats(), trace = [], flow = !reducedMotion(), mark = null;
   const ui = frame(el, {
     title: "CHSH oyunu: lokal strategiya kvanta qalib gələ bilərmi?",
     tag: "Alət 5.3",
     question: "CHSH oyunu Bell teoreminin sadə formasıdır. Alisa iki parametrdən birini (a və ya a′), Bob da birini (b və ya b′) təsadüfi seçir; hər ölçmənin nəticəsi +1 və ya −1-dir. Korrelyasiyalardan S kəmiyyəti hesablanır: istənilən lokal gizli parametr modelində S ≤ 2, kvant mexanikasında isə S 2√2 ≈ 2,83-ə çatır.",
-    steps: [
-      "«Lokal model» rejimində A, A′, B, B′ düymələri cütün əvvəlcədən hazırlanmış cavablarıdır: onları dəyişin. Hansı cədvəli seçsəniz də s(λ) = ±2 olur — 16 cədvəlin hamısı aşağıda göstərilib.",
-      "«+100 cüt» və ya «+1000» ilə cüt göndərin («Axın» — davamlı): ölçülmüş S 2-ni aşmır. «Hər cütə təsadüfi cədvəl» lokal qarışığı yoxlayır — S ancaq kiçilir.",
-      "«Kvant» seçin və «Optimal bucaqlar» düyməsini basın (0°, 90°, 45°, 135°): S təxminən 2,83 olur.",
-      "«Superdeterminizm» seçin: cədvəllər yenə lokaldır, amma Alisa və Bobun seçimlərindən asılı paylanır — bu halda S də 2√2-yə çatır.",
+    view: {
+      options: [
+        ["local", "Lokal model", "Hər cüt dörd cavabı (A, A′, B, B′) əvvəlcədən özü ilə daşıyır. Cavablar necə seçilsə də ölçülmüş S 2-ni aşmır."],
+        ["quantum", "Kvant cütləri", "Dolaşıq cütlər 0°, 90°, 45°, 135° bucaqlarında S ≈ 2,83 verir: lokal hədd olan 2 aşılır."],
+        ["superdet", "Superdeterminizm", "Cavablar yenə əvvəlcədən yazılıb, amma Alisa və Bobun seçimləri ilə əlaqəlidir. Ölçmə müstəqilliyi pozulanda lokal model də 2,83-ə çatır."],
+      ],
+      value: cfg.mode, story: 10,
+      onchange: (m) => { cfg.mode = m; buildPanel(); reset(); },
+      onplay: (on) => { flow = on; if (on) life.kick(); },
+    },
+    ask: [
+      ["Bell nəyi sübut edir?", "kvant mexanikasının proqnozları heç bir lokal gizli parametr nəzəriyyəsi ilə təkrarlana bilməz.", "5.3", "qm"],
+      ["Lokal model niyə 2-ni aşmır?", "B = B′ olarsa, birinci mötərizə 0, ikincisi ±2 olur; B = −B′ olarsa, birinci mötərizə ±2, ikincisi 0 olur. Hər iki halda s(λ) = ±2.", "5.3", "limit"],
+      ["Determinizm təkzib olunurmu?", "Deməli, teoremin hədəfi determinizm deyil, lokallıqdır.", "5.3"],
+      ["Superdeterminizm nə deyir?", "Bell teoreminin ölçmə müstəqilliyi fərziyyəsi pozulur: eksperimentatorun parametr seçimi də, ölçülən hissəciklərin gizli parametrləri də ümumi başlanğıc şərtlərlə korrelyasiyalıdır. Bu halda nəzəriyyə həm lokal, həm də deterministik ola bilər.", "6.6"],
     ],
+    onmark: (m) => { mark = m; draw(); },
     legend: [
       ["b", "ölçülmüş S (cütlər artdıqca)"],
       ["l", "nəzəri S və kvant həddi 2√2"],
@@ -80,17 +91,15 @@ export default function mount(el, opts = {}) {
   });
   const panel = h("div", { class: "note" });
   const cv = h("canvas", { style: "height:280px", "aria-label": "S-in ölçmə sayına görə qiymətləndirilməsi" });
-  ui.body.append(panel, cv);
+  ui.body.append(cv);
 
-  const st = { S: stat("Ölçülmüş S", "b"), T: stat("Nəzəri S", "l"), N: stat("Cüt sayı"), P0: stat("Bob +1 | a", "", "Alisa a seçəndə Bobun +1 tezliyi"), P1: stat("Bob +1 | a′", "", "Alisa a′ seçəndə: yenə eynidir") };
-  ui.readout.append(...Object.values(st).map((s) => s.el));
+  const st = { S: stat("Ölçülmüş S", "b", "lokal hədd 2, kvant həddi 2,83"), T: stat("Nəzəri S", "l"), N: stat("Cüt sayı"), P0: stat("Bob +1 | a", "", "Alisa a seçəndə Bobun +1 tezliyi"), P1: stat("Bob +1 | a′", "", "Alisa a′ seçəndə: yenə eynidir") };
+  ui.readout.append(st.S.el, st.T.el);
+  ui.more.append(panel, h("div", { class: "controls" }, button("+100 cüt", () => add(100)), button("+1000", () => add(1000)),
+    button("Sıfırla", () => { rnd = mulberry32((Math.random() * 1e9) | 0); reset(); })), h("div", { class: "readout" }, st.N.el, st.P0.el, st.P1.el));
 
-  const reset = () => { stats = emptyStats(); trace = []; refresh(); };
-  const seg = segmented([["local", "Lokal model"], ["quantum", "Kvant"], ["superdet", "Superdeterminizm"]], cfg.mode,
-    (m) => { cfg.mode = m; buildPanel(); reset(); });
-  const flowBtn = button("Axın", () => { flow = !flow; flowBtn.setAttribute("aria-pressed", String(flow)); life.kick(); }, false);
-  ui.controls.append(seg.el, button("+100 cüt", () => add(100)), button("+1000", () => add(1000)), flowBtn,
-    button("Sıfırla", () => { rnd = mulberry32((Math.random() * 1e9) | 0); reset(); }));
+  // paused (or reduced motion): a switch shows a thousand pairs at once
+  const reset = () => { stats = emptyStats(); trace = []; if (!flow) add(1000); else refresh(); };
 
   function add(k) {
     const step = Math.max(1, Math.round(k / 20));
@@ -149,15 +158,17 @@ export default function mount(el, opts = {}) {
 
   function draw() {
     const { g, w, h: H } = fit(cv), t = theme(el);
-    const L = 44, R = w - 10, T = 14, B = H - 26, ymax = 3.2;
+    const L = 44, R = w - 10, T = 16, B = H - 28, ymax = 3.2;
     const Y = (v) => B - (v / ymax) * (B - T);
     const nMax = Math.max(1000, trace.length ? trace[trace.length - 1][0] : 0);
     const X = (n) => L + (n / nMax) * (R - L);
     g.clearRect(0, 0, w, H);
-    g.font = `500 11px ${t.mono}`; g.fillStyle = t.ink3; g.strokeStyle = t.rule; g.lineWidth = 1;
+    if (mark === "limit") ring(g, t, L, Y(2) - 12, R - L, Y(0) - Y(2) + 12, "l");
+    if (mark === "qm") ring(g, t, L, Y(2 * Math.SQRT2) - 14, R - L, 28, "l");
+    g.font = `500 13px ${t.mono}`; g.fillStyle = t.ink3; g.strokeStyle = t.rule; g.lineWidth = 1;
     g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(R, B); g.stroke();
     for (const v of [0, 1, 2, 3]) g.fillText(String(v), L - 16, Y(v) + 4);
-    g.fillText("cüt sayı →", R - 70, B + 18); g.fillText("S", 6, T + 6);
+    g.fillText("cüt sayı →", R - 80, B + 20); g.fillText("S", 6, T + 6);
     const hline = (v, col, dash, label) => {
       g.strokeStyle = col; g.setLineDash(dash); g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(R, Y(v)); g.stroke(); g.setLineDash([]);
       g.fillStyle = col; g.fillText(label, L + 6, Y(v) - 5);
@@ -171,6 +182,6 @@ export default function mount(el, opts = {}) {
 
   buildPanel();
   const life = lifecycle(el, draw, () => { if (!flow) return "stop"; add(40); return false; });
-  refresh();
+  reset();
   return { destroy: () => life.stop() };
 }

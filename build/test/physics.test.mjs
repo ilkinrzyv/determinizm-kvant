@@ -407,16 +407,27 @@ test("8 three levels and argument map: prices match 5.5; every cited section exi
   for (const r of cited) assert.ok(heads.has(r), "missing section " + r);
 });
 
-test("every tool explains itself: question, steps naming real controls, result", () => {
-  const dir = new URL("../../sims/", import.meta.url);
+test("every tool explains itself: question, steps or questions answered by the text, result", async () => {
+  const dir = new URL("../../sims/", import.meta.url), book = new URL("../../book/", import.meta.url);
+  const { fold } = await import("../../sims/lib/ui.js");
   const tools = readdirSync(dir).filter((n) => n.endsWith(".js")).map((n) => [n, readFileSync(new URL(n, dir), "utf8")]).filter(([, s]) => s.includes("frame(el"));
   assert.equal(tools.length, 38);
   for (const [n, s] of tools) {
     const a = s.indexOf("question:"), b = s.indexOf("\n", s.indexOf("result:", a));
     assert.ok(a > 0 && b > a, n + ": no guide");
     const guide = s.slice(a, b), rest = s.slice(0, a) + s.slice(b);
-    const steps = guide.slice(guide.indexOf("steps: ["), guide.indexOf("\n    ],")).split("\n").filter((l) => /^\s+"/.test(l));
-    assert.ok(steps.length >= 2, n + ": fewer than two steps");
+    const block = (k) => { const i = guide.indexOf(k + ": ["); return i < 0 ? "" : guide.slice(i, guide.indexOf("\n    ],", i)); };
+    const steps = block("steps").split("\n").filter((l) => /^\s+"/.test(l));
+    const asks = [...block("ask").matchAll(/^\s+\["([^"]+)", "([^"]+)", "([^"]+)"/gm)];
+    assert.ok(steps.length >= 2 || asks.length >= 2, n + ": fewer than two steps or questions");
+    // a question's answer is the dissertation's own sentence, in the book file of the section it names
+    for (const [, q, quote, where] of asks) {
+      const [st] = where.split(".");
+      const file = readdirSync(book).find((f) => (/^\d$/.test(st) ? f.includes(`-addim${st}-`) : f.includes(st === "C" ? "elave-c" : "elaveler")));
+      assert.ok(file, `${n}: «${q}» names no section`);
+      const md = readFileSync(new URL(file, book), "utf8").replace(/\*+/g, "");
+      assert.ok(fold(md).includes(fold(quote)), `${n}: the answer to «${q}» is not a sentence of ${file}`);
+    }
     assert.ok(!/»[a-zəıöüğşç]/i.test(guide), n + ": a suffix glued to a control name");
     for (const [, label] of guide.matchAll(/«([^»]+)»/g)) assert.ok(rest.includes(label), `${n}: «${label}» is not a control of this tool`);
   }

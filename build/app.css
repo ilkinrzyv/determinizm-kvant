@@ -203,3 +203,26 @@ a.xref:hover{text-decoration-color:var(--laplas)}
 .plate-tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 .sw{display:inline-block;width:1.6em;height:.12em;vertical-align:middle;background:var(--laplas);margin-right:.4em}
 .sw.d{height:.45em;width:.45em;border-radius:50%;background:var(--born)}
+
+/* ---- «Düsturu izah et» (build_site.py izah_boxes): a folded reader's aid under a formula, not the dissertation's text ---- */
+details.izah{margin:-.6rem 0 1.5rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+details.izah > summary{display:flex;align-items:baseline;gap:.8rem;padding:.5rem 0;cursor:pointer;list-style:none;font-size:.95rem;color:var(--ink-2)}
+details.izah > summary::-webkit-details-marker{display:none}
+details.izah > summary::before{content:"+";width:.8em;color:var(--ink-3)}
+details.izah[open] > summary::before{content:"−"}
+details.izah > summary:hover .izah-t{color:var(--ink)}
+details.izah > summary:focus-visible{outline:2px solid var(--born);outline-offset:2px}
+.izah-q{margin-left:auto;font-style:italic;font-size:.84rem;color:var(--ink-3);padding-bottom:.1rem}
+.izah-q.laplas{border-bottom:1.5px solid var(--laplas)} .izah-q.born{border-bottom:2px dotted var(--born)}
+.izah-q.iki{border-bottom:1.5px solid var(--laplas);box-shadow:0 3px 0 -1px var(--paper),0 4px 0 -1px var(--born)}
+.izah-b{padding:.2rem 0 .9rem}
+.izah-b dl{margin:0;display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.55rem 1.2rem}
+.izah-b dt{font:italic 400 .9rem/1.5 var(--font-text);color:var(--ink-3);padding-top:.1rem}
+.izah-b dd{margin:0;font-size:1rem;line-height:1.55}
+.izah-b dd p{margin:0 0 .4rem}
+.izah-b dd ul{list-style:none;padding:0;margin:0}
+.izah-b dd li{margin:.25rem 0;padding-left:0}
+.izah-f{margin:.8rem 0 0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem;font:italic 400 .84rem var(--font-text);color:var(--ink-3)}
+.izah-tool{font:500 .9rem var(--font-text);font-style:normal;color:var(--paper);background:var(--ink);text-decoration:none;border-radius:3px;padding:.4rem .8rem}
+@media (max-width:640px){.izah-b dl{grid-template-columns:1fr;gap:.15rem}.izah-b dd{margin-bottom:.5rem}}
+@media print{details.izah{display:none}}

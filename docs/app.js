@@ -128,6 +128,17 @@ const io = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: "600px 0px" });
 document.querySelectorAll("figure.sim-slot").forEach((el) => io.observe(el));
+// «Aləti aç» in a formula's explanation box: bring the tool in (it mounts), then open it
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-open-sim]");
+  const slot = a && document.querySelector(`figure.sim-slot[data-sim="${a.dataset.openSim}"]`);
+  if (!slot) return;
+  e.preventDefault();
+  slot.scrollIntoView({ block: "center" });
+  const t0 = Date.now();
+  const tryOpen = () => { const b = slot.querySelector(".fs-btn"); if (b) b.click(); else if (Date.now() - t0 < 5000) setTimeout(tryOpen, 80); };
+  tryOpen();
+});
 
 /* ---- offline: service worker + update notice ---- */
 if ("serviceWorker" in navigator && location.protocol !== "file:") {

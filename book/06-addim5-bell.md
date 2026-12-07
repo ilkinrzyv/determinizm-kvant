@@ -49,6 +49,23 @@ $$s(\lambda)\; = \; A\,(B - B')\; + \; A'\,(B + B')$$
 
 $$S\; = \; \left| \, E(a,b) - E(a,b') + E(a',b) + E(a',b')\, \right|\; \leq \; 2$$
 
+::: {.izah qat="iki" sim="chsh"}
+Sözlə
+:   Hər cütün nəticələri onun gizli parametri λ və yalnız öz tərəfin seçimi ilə müəyyən olunursa, seçimlər də λ-dan asılı deyilsə, dörd korrelyasiyadan qurulan S ədədi 2-dən böyük ola bilməz.
+
+Simvollar
+:   - $a$, $a'$ — Alisanın iki mümkün ölçmə parametri (detektorunun istiqaməti); $b$, $b'$ — Bobun iki parametri.
+    - $E(a,b)$ — korrelyasiya: Alisa $a$, Bob $b$ seçəndə nəticələrin hasilinin (+1 və ya −1) orta qiyməti. +1 nəticələrin həmişə eyni, −1 həmişə əks olduğunu, 0 isə əlaqə olmadığını göstərir.
+    - $|\ldots|$ — modul: işarəsindən asılı olmayaraq ədədin böyüklüyü.
+    - $\leq 2$ — lokal hədd.
+
+Nümunə
+:   Addım 3-ə görə hər cüt üçün $s(\lambda) = \pm 2$ olur. ±2-lərin orta qiyməti −2 ilə +2 arasında qalır, ona görə $S \leq 2$. Kvant cütləri isə Addım 5-dəki bucaqlarda $S = 2\sqrt{2}$, yəni təxminən 2,83 verir.
+
+Determinizm üçün
+:   Bərabərsizlik determinizmi yox, lokallığı sınayır: o, stoxastik lokal modellər üçün də doğrudur (bu bölmənin sonundakı «Mühüm qeyd»).
+:::
+
 Bu, CHSH bərabərsizliyidir: istənilən lokal gizli parametr nəzəriyyəsi onu ödəməlidir.
 
 *Addım 5.* Kvant mexanikası sinqlet halda olan spin cütü üçün korrelyasiyanı E(a, b) = −cos θ kimi proqnozlaşdırır; burada θ parametrlər arasındakı bucaqdır. a = 0°, a′ = 90°, b = 45°, b′ = 135° seçildikdə:
