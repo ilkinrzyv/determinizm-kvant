@@ -18,7 +18,8 @@ techniques such plates used: the engraved line and stipple.
 - Stipple (`.stip` in `build/app.css`): an outline in `--laplas` + a carmine copy masked by dot tiles
   `design/stipple-{a,b,c}.svg` (seeded jittered grids, 36/44/52 px). Density `d0` (solid line only) … `d3`. Chapter
   numerals: steps 1–2 `d0`, 3–4 `d1`, 5–6 `d2`, 7–8 `d3`, appendices `d1` (`chapter_page` in `build_site.py`). The cover
-  sets "Determinizm" solid and "indeterminizm" in stipple, with a small italic "və" between, as on an old title page.
+  is a plain title page: "Determinizm" roman, a small italic "və", "indeterminizm" in Bodoni italic, all in ink (owner's
+  decision 2026-12-07: no stipple word, no two-slit plate on the cover).
 - A reader's aid (the «Düsturu izah et» panel and its button) sits on its own surface, `--aid` (pale blue-grey; dark
   `#232E3D`), never the page's colour, so it cannot be read as the dissertation's text; its formula sits on `--paper`.
 - A tool is a plate (`figure.sim`): a `--paper-2` field inside a plate mark (`--plate-edge` line, `--plate-hi` bevel).

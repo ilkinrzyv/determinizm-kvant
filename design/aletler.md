@@ -9,7 +9,7 @@ Texnika: Canvas 2D, SVG, KaTeX. Xarici qrafik kitabxanası yoxdur; 3D (Blox sfer
 
 | # | Bölmə | Alət | Fayl | Vəziyyət |
 |---|---|---|---|---|
-| 1 | üz | İki yarıq lövhəsi (xətt + nöqtə) | `lovhe` | ✓ |
+| 1 | üz | İki yarıq lövhəsi (xətt + nöqtə) | ~~`lovhe`~~ | çıxarıldı (müəllifin qərarı, 2026-12-07) |
 | 2 | üz | Səkkiz addım marşrutu | `marsrut` | ✓ |
 | 3 | 1.1 | Laplas demonu, "zamanı geri çevir" | `laplas` | ✓ |
 | 4 | 1.2 | W, W′ dünyaları: üst-üstə və ya budaqlanma | `dunyalar` | ✓ |

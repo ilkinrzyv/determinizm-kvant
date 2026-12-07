@@ -21,7 +21,7 @@ paths: ["build/build_site.py", "build/app.*", "build/bilik.js", "build/sw.templa
 - Notes are floats in the right margin (Tufte-style) above 1100 px; below that they are hidden. A tap on a term or
   citation never moves the page (app.js prevents the jump to `#n-…`): wide screens light up the margin note, narrow
   ones open a copy of it in a bottom sheet (`.note-sheet`). `:target` still opens a note reached by a direct link.
-- Pages: `index.html` (cover plate `sims/lovhe.js`, route `sims/marsrut.js`, full TOC), one page per book file,
+- Pages: `index.html` (title page, route `sims/marsrut.js`, full TOC), one page per book file,
   slugs in `PAGES`. `app.js`: theme (localStorage `dikv-theme`), TOC drawer, progress bar, resume (`dikv-last`),
   lazy tool mounting, service worker + "Yeni versiya" notice. `sw.js` precaches every file in `docs/` (videos too)
   except `img/`, and answers `<video>` byte-range requests from the cache with 206 (`partial()`).

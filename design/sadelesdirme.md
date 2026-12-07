@@ -43,7 +43,7 @@ bütün ekranı tutur. Bu, aşağıdakı təklifin bir hissəsini artıq həll e
 
 | # | Bölmə | Alət | Təklif | Görünən qalır | «Ətraflı»ya keçir / qeyd |
 |---|---|---|---|---|---|
-| 1 | üz | `lovhe` İki yarıq lövhəsi | ✓ | hamısı | dekorativ, idarəsizdir |
+| 1 | üz | `lovhe` İki yarıq lövhəsi | — | — | üz səhifədən çıxarıldı (müəllifin qərarı, 2026-12-07) |
 | 2 | üz | `marsrut` Səkkiz addım | ✓ | hamısı | |
 | 3 | 1.1 | `laplas` Laplas demonu | ◐ | bilyard, «zamanı geri çevir», xəta seçimi (10⁻⁹) | `t` sürgüsü; zaman, demonun xətası, başlanğıc xəta göstəriciləri. Ontoloji / epistemik fərqin əsas aləti |
 | 4 | 1.2 | `dunyalar` W və W′ | ◐ | «Deterministik / Stoxastik qanun» seçimi, dünyaların xətləri | `t₀` və «Dünya sayı» sürgüləri; W(t₀) − W′(t₀), max \|W − W′\| göstəriciləri. Montague–Erman tərifi fəlsəfi mərkəzdir |
