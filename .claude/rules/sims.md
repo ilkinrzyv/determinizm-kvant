@@ -46,3 +46,25 @@ paths: ["sims/**"]
   tool with a long body puts its filters above it (`cedvel.js`).
 - Add a test for the section's numbers, register the tool in `sims/index.html` (`SIMS`), mark it ✓ in
   `design/aletler.md`; check it in the gallery (`?only=<name>` opens it; light, dark, 375 px wide: no horizontal scroll).
+
+## lib API at a glance (read this instead of `lib/*.js`; if they differ, the source wins and this list is fixed)
+
+- `frame(el, {title, tag, question, view, ask, onmark, legend, result, caption, wide = true, steps})` →
+  `{body, controls, readout, more, cap, result, view}`. «…» in steps / legend / result renders as a control name.
+  - `view = {options: [[value, label, sentence], …], value, onchange(v), story: seconds, onplay(running)}`; the
+    returned `ui.view` = `{value, running, set(v), pause(), play()}` (null without `view`).
+  - `ask = [[question, quote, where, mark], …]`, `onmark(mark | null)`; `legend = [[tone, text], …]`, tone
+    `l` / `b` line or dot, `L` / `B` filled area, `i` grey line.
+- `button(label, onclick, pressed?)` → `<button>`; `segmented([[v, label], …], value, onchange)` → `{el, set(v)}`;
+  `slider(label, {min, max, step, value, unit, format}, oninput)` → `{el, input, set(v)}`;
+  `stat(label, tone = "" | "l" | "b", hint)` → `{el, set(text)}`.
+- core: `mulberry32(seed)` → `() => [0, 1)`; `fmt(x, d = 2)` (decimal comma, true minus, "—" if not finite);
+  `fmtInt(n)` (space between thousands); `theme(el)` → `{paper, paper2, ink, ink2, ink3, rule, laplas, laplasSoft,
+  born, bornSoft, mono, display}` (call on every draw); `fit(canvas)` → `{g, w, h}` (DPR-scaled 2D context, CSS px);
+  `h(tag, attrs, ...kids)`; `lifecycle(root, draw, tick?)` → `{kick(), stop()}` (`tick(dt)` returns false = no
+  redraw, "stop" = pause until `kick()`); `rk4(f, t, y, dt)`; `ring(g, theme, x, y, w, h, tone = "l")`;
+  `reducedMotion()`; `css(el, name)`.
+- `quad({cols, rows, label, pick})` → `{el, cells, select(i)}` (2×2 map, cells row-major); proj3d:
+  `camera(yaw, pitch)`, `project(cam, [x, y, z], scale, cx, cy)` → `[sx, sy, depth]`,
+  `stroke3d(g, pts, {color, width, back, dash})`, `circle3d(f, n)`, `dragView(cv, cam, onchange)`.
+- Smallest complete example to copy from: `sims/born.js` (frame, ask, more, readout, lifecycle; 122 lines).

@@ -591,12 +591,57 @@ def write_pwa():
     return version, len(assets), sum(f.stat().st_size for f in files)
 
 
+BLOCK_RE = re.compile(r"^```(sim|video) ([\w-]+)|^(:::)\s*\{\.izah(?:[^}]*?qat=\"?(\w+))?|^!\[")
+
+
+def write_map(paths):
+    """design/kitab-xeritesi.md: where each section, tool, video, formula aid and figure sits in book/, by line, so
+    Claude can open the right lines instead of reading whole book files. Rewritten on every build."""
+    out = ["# Kitabın xəritəsi", "",
+           "Avtomatik: `python build/build_site.py` hər dəfə yenidən yazır, əl ilə dəyişmə. `L` = `book/` faylında "
+           "sətir. Hər bölmədən sonra içindəki bloklar: `sim` alət, `video`, `izah:qat` («Düsturu izah et»), "
+           "`Şəkil N` (docx şəkli; `→ Şəkil N` = onun yerini tutan alət).", ""]
+    fig = 0
+    for path in paths:
+        lines = path.read_text(encoding="utf-8").splitlines()
+        rows, fence, title = [["", "(bölmədən əvvəl)", []]], None, path.stem
+        for i, line in enumerate(lines, 1):
+            if fence is not None:
+                if line.startswith("```"):
+                    fence = None
+                elif m := re.match(r"figure:\s*(\d+)", line):
+                    fence[0] += f" → Şəkil {m.group(1)}"
+                continue
+            if line.startswith("# "):
+                title = line[2:].strip()
+            elif m := re.match(r"(#{2,4}) (.+)", line):
+                rows.append(["  " * (len(m.group(1)) - 2), f"L{i} {m.group(2).strip()}", []])
+            elif m := BLOCK_RE.match(line):
+                if m.group(1):
+                    fence = [f"{m.group(1)} {m.group(2)} L{i}"]
+                    rows[-1][2].append(fence)
+                elif m.group(3):
+                    rows[-1][2].append([f"izah{':' + m.group(4) if m.group(4) else ''} L{i}"])
+                else:
+                    fig += 1
+                    rows[-1][2].append([f"Şəkil {fig} L{i}"])
+            elif line.startswith("```"):
+                fence = [""]
+        kb = f"{path.stat().st_size / 1000:.1f}".replace(".", ",")
+        out += [f"## {path.name} · {title} · {len(lines)} sətir, {kb} KB"]
+        out += [f"{ind}- {head}" + (" — " + ", ".join(b[0] for b in blocks) if blocks else "")
+                for ind, head, blocks in rows if head[0] == "L" or blocks]
+        out.append("")
+    (ROOT / "design" / "kitab-xeritesi.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
+
+
 # ---------------------------------------------------------------- main
 def main():
     bib, terms = bibliography(), glossary()
     rx, order = term_regex(terms)
-    pages = []
-    for path, slug, kicker, numeral in page_files():
+    pages, files = [], page_files()
+    write_map([f[0] for f in files])
+    for path, slug, kicker, numeral in files:
         soup, title, sections = parse_page(path, slug)
         short = re.sub(r"^\d+-(?:ci|cü|cı|cu) addım\.\s*", "", title)
         pages.append({"slug": slug, "kicker": kicker, "numeral": numeral, "title": title, "short": short,

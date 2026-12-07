@@ -4,3 +4,6 @@ libs/
 fonts/
 dist/
 source/
+package-lock.json
+__pycache__/
+video/out/

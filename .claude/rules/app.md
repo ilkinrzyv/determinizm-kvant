@@ -30,3 +30,22 @@ paths: ["build/build_site.py", "build/app.*", "build/bilik.js", "build/sw.templa
   on top, so it never runs into the text. Without JS the `<details>` opens in place on a plate.
 - Figures 1–4: a tool with `figure: N` takes the figure's place on screen; the docx PNG stays after it as
   `figure.print-only` (lazy, hidden on screen, not precached), so print shows the picture instead of the tool card.
+
+## `build_site.py` map (find one with `grep -n "^def name"`; read only that function)
+
+- Sources: `page_files()` (book files → `PAGES`: slug, kicker, numeral), `preprocess()` (```` ```sim ```` →
+  `figure.sim-slot`, ```` ```video ```` → `video()`), `bibliography()` (`13-edebiyyat.md` → entries with year and
+  "→ Mətndə" sections), `glossary()` (Əlavə A table).
+- One page: `parse_page()` (pandoc → soup; `#` = title, `##`/`###` → ids `s-3-4` + `span.n`), `fix_figures()`
+  (Şəkil 1–4, `figure: N` tool + print-only PNG), `izah_boxes()`, `render_math()` (all formulas, one
+  `katex_render.mjs` call).
+- Text walkers: `text_nodes()` (skips links, code, math, tool slots, izah), `split_apply()` (regex → new nodes),
+  `block_of()`, `section_of()` (nearest numbered heading).
+- Links: `link_citations()` with `norm()` / `_common()` (name matching), `link_xrefs()` ("bax: 6.2"),
+  `term_regex()` + `link_terms()`.
+- Guide: `plain()`, `guide_index()` → `docs/bilik.json`.
+- HTML: `head()`, `topbar()`, `toc_html()`, `chapter_page()` (also the numeral's stipple density), `index_page()`
+  (title page).
+- Output: `copy_assets()` (wipes `docs/`; copies `design/` without `*.md`, sims, fonts, KaTeX, img, video, icons,
+  app files), `write_pwa()` (`sw.js` from the template, version = hash of all files, manifest), `write_map()`
+  (`design/kitab-xeritesi.md`), `main()` (order of the passes, summary lines).

@@ -11,6 +11,7 @@ not resemble the Dövlət Qulluğu or QA books.
 
 ```bash
 pip install -r build/requirements.txt ; cd build && npm ci && cd ..
+python build/check.py         # after every change: build + tests + git diff --stat, short output ("test": tests only)
 python build/build_site.py    # book/ → docs/ (whole site + sw.js); must end with "errors 0"
 cd build && npm test          # physics checks for every tool (build/test/physics.test.mjs)
 python build/icons.py         # only to redraw the app icons (build/icons/)
@@ -34,8 +35,9 @@ you press "Yenilə" or unregister it (DevTools → Application, or `navigator.se
 - `sims/<name>.js`: one interactive tool per file (contract in `.claude/rules/sims.md`); shared helpers in
   `sims/lib/`, chrome CSS `sims/sim.css`, gallery `sims/index.html` (`?only=chsh`).
 - `design/`: `tokens.css` (fonts, colours, base — shared), `stipple-*.svg` (dot tiles), `konsept.html` (old v0
-  concept), and `aletler.md` — the list of all ~40
-  illustrations/tools with status. Read `aletler.md` to pick the next tool; mark ✓ when one is done.
+  concept), `aletler.md` — the list of all ~40 illustrations/tools with status (mark ✓ when one is done),
+  `novbeti.md` — open work across sessions (owner-readable; tick or delete an item when done), and
+  `kitab-xeritesi.md` — the map of `book/`, written by every build (never edit it).
 - `build/`: `build_site.py`, `katex_render.mjs` (math pre-rendered at build time), `app.css` / `app.js` (site look
   and behaviour), `sw.template.js`, `icons.py`, `split_docx.py`, `vendor.mjs`, tests.
 - `docs/`: built output (committed for Pages). `libs/`, `fonts/`: vendored by `npm run vendor`.
@@ -50,12 +52,34 @@ figures, references), `sims.md` (tool contract), `design.md` (look and tokens), 
 
 ## Saving tokens
 
-- Read one `book/` file (or one `##` section of it) at a time; `12-elave-c.md` and `13-edebiyyat.md` are 35/25 KB:
-  Grep them. Find a section with `grep -n '^#' book/*.md`.
+- Start from `design/kitab-xeritesi.md` (6 KB): every section, tool, video, izah box and figure with its `book/`
+  line and each file's size; then read only those lines (`offset`/`limit`). `12-elave-c.md` and `13-edebiyyat.md`
+  are 43/27 KB: Grep them.
+- Library and build code: the API list at the end of `.claude/rules/sims.md` and the `build_site.py` map at the end of
+  `.claude/rules/app.md` say which function to open; read that function, not the whole file.
+- Check with `python build/check.py`, not with the full build and test logs.
 - `docs/`, `libs/`, `fonts/`, `build/node_modules/`, `video/node_modules/` are denied in `.claude/settings.json` and skipped by `.ignore`:
   check the built site in the browser or through `build_site.py`'s summary, not by reading `docs/`.
 - Keep every JS file small (one tool per file, under ~300 lines); no single giant `app.js`.
 - Do searches yourself; no subagents unless the owner asks.
+
+## Owner's words → code
+
+| Owner says | In the code |
+|---|---|
+| açar, vəziyyət; «Dayan»; hekayə (özü ardıcıl göstərir) | `frame({view})`, `view.options`; `view.onplay`; `view.story` (`sims/lib/ui.js`) |
+| suallar; sualın şəkildə işıqlanması | `frame({ask})` = `[sual, sitat, bölmə, mark]`; `onmark` → `ring()` (`core.js`) |
+| «Ətraflı» | `ui.more` (sürgü, sayğac, cədvəl) |
+| «Aləti aç», alət kartı | `opener()` in `ui.js`, class `.fs` when open, `.shut` closed |
+| «Düsturu izah et», izah qutusu | `::: {.izah qat=… sim=…}` in `book/`, `izah_boxes()`, `.izah-panel` (`app.js`), `--aid` |
+| Laplas qatı / Born qatı / iki qat | `--laplas` line / `--born` dots; legend tone `l` / `b`; izah `qat="laplas"/"born"/"iki"` |
+| lövhə (görünüş) | design v1 "the plate" (`.claude/rules/design.md`); a tool is a plate, `figure.sim` |
+| nöqtə sıxlığı | stipple `.stip` `d0`…`d3` (`app.css`, `chapter_page()`) |
+| Bələdçi, «Axtar», «Sual ver» | `build/bilik.js` + `docs/bilik.json` (`guide_index()`) |
+| addım N; Əlavə C | `book/0{N+1}-addimN-*.md`, page `addim-N.html`; `12-elave-c.md`, sections `C.1`… |
+| Şəkil N | `book/img/fig-*.png`; a tool with `figure: N` takes its place |
+| marşrut (üz səhifədəki addımlar) | `sims/marsrut.js` |
+| qalereya | `sims/index.html?only=<name>` |
 
 ## Rules
 
