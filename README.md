@@ -1,6 +1,6 @@
 # Kvant fizikası işığında determinizm və indeterminizm
 
-İlkin Rzayevin magistr dissertasiyasının illüstrativ, interaktiv versiyası: addım-addım fəlsəfi təhlil,
+Nəzrin Baxşiyevanın magistr dissertasiyasının illüstrativ, interaktiv versiyası: addım-addım fəlsəfi təhlil,
 canlı alətlər (Born qaydası, iki yarıq, Bell/CHSH, Koxen–Spekker və s.), oflayn işləyən veb-tətbiq.
 
 - Mətn: [`book/`](book/) (hər addım ayrıca Markdown faylı), orijinal: [`source/`](source/)

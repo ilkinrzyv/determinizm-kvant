@@ -514,7 +514,7 @@ def chapter_page(p, prev, nxt, toc):
   {nav}
 </main>
 <aside id="toc" class="toc" hidden><div class="k">Mündəricat</div>{toc}</aside>
-<footer class="foot"><span>İlkin Rzayev, magistr dissertasiyası</span><a href="sims/">Alətlər qalereyası</a></footer>
+<footer class="foot"><span>Nəzrin Baxşiyeva, magistr dissertasiyası</span><a href="sims/">Alətlər qalereyası</a></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>
@@ -531,7 +531,7 @@ def index_page(pages, toc):
   <section class="cover">
     <h1>Determinizm <span class="va">və</span> <em>indeterminizm</em></h1>
     <p class="sub">kvant fizikası işığında — addım-addım fəlsəfi təhlil</p>
-    <div class="byline"><span><b>İlkin Rzayev</b><i>Magistr dissertasiyası, fəlsəfə, 2026</i></span><div class="acts"><a class="start" href="annotasiya.html">Oxumağa başla</a><button type="button" class="ask" data-bilik>Sual ver: Bələdçi</button></div><a class="resume" id="resume" hidden href="#"></a></div>
+    <div class="byline"><span><b>Nəzrin Baxşiyeva</b><i>Magistr dissertasiyası, Elm Fəlsəfəsi, 2026</i></span><div class="acts"><a class="start" href="annotasiya.html">Oxumağa başla</a><button type="button" class="ask" data-bilik>Sual ver: Bələdçi</button></div><a class="resume" id="resume" hidden href="#"></a></div>
   </section>
   <section class="home-steps">
     <h2>Səkkiz addım</h2>
@@ -543,7 +543,7 @@ def index_page(pages, toc):
   </section>
 </main>
 <aside id="toc" class="toc" hidden><div class="k">Mündəricat</div>{toc}</aside>
-<footer class="foot"><span>İlkin Rzayev, magistr dissertasiyası</span><a href="sims/">Alətlər qalereyası</a></footer>
+<footer class="foot"><span>Nəzrin Baxşiyeva, magistr dissertasiyası</span><a href="sims/">Alətlər qalereyası</a></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>
