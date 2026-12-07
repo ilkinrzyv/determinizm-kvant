@@ -3,3 +3,4 @@ build/shots/
 dist/
 __pycache__/
 ~$*
+.serena/
