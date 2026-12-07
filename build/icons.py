@@ -9,7 +9,7 @@ import zlib
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent / "icons"
-PAPER, LAPLAS, BORN = (243, 238, 228), (37, 54, 138), (196, 70, 28)
+PAPER, LAPLAS, BORN = (248, 248, 245), (30, 74, 134), (179, 23, 63)
 
 
 def intensity(u):  # same two-slit pattern as sims/iki-yariq.js, u in [-1, 1]
