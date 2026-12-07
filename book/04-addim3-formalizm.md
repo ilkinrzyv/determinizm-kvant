@@ -15,6 +15,23 @@ Elektron "yuxarı" və "aşağı" halların superpozisiyasında ola bilər:
 
 $$\left| \psi \right\rangle = \alpha\,\left| \uparrow \right\rangle + \beta\,\left| \downarrow \right\rangle,\quad\quad|\alpha|^{2} + |\beta|^{2} = 1$$
 
+::: {.izah qat="laplas" sim="stern-gerlax"}
+Sözlə
+:   Elektronun spin halı iki əsas halın, ↑ və ↓-un, α və β çəkiləri ilə cəmidir. Çəkilərin modul kvadratlarının cəmi 1-dir.
+
+Simvollar
+:   - $\left| \psi \right\rangle$ — elektronun spin halı (Dirak işarəsi).
+    - $\left| \uparrow \right\rangle$, $\left| \downarrow \right\rangle$ — iki əsas hal: ölçmədə ↑ və ↓ nəticələrinə uyğun gələn hallar.
+    - $\alpha$, $\beta$ — ehtimal amplitudaları: kompleks ədədlər.
+    - $|\alpha|^{2} + |\beta|^{2} = 1$ — normallaşma şərti: 3.4-də bu iki ədəd ↑ və ↓ ehtimallarına çevrilir, ehtimalların cəmi isə 1 olmalıdır.
+
+Nümunə
+:   Spin z oxuna θ = 60° bucaq altında hazırlanıbsa, $\alpha = \cos 30^{\circ} = \sqrt{3}/2$ və $\beta = \sin 30^{\circ} = 1/2$ olur: $|\alpha|^{2} + |\beta|^{2} = 3/4 + 1/4 = 1$. θ = 90° olduqda $\alpha = \beta = 1/\sqrt{2}$ alınır: 3.4-dəki 50%-lik misal.
+
+Determinizm üçün
+:   Superpozisiya "elektron əslində ya ↑, ya ↓-dir, biz bilmirik" demək deyil. Hal tam müəyyəndir və deterministik dəyişir; qeyri-müəyyən olan yalnız ölçmənin nəticəsidir.
+:::
+
 Burada α və β kompleks ədədlərdir və ehtimal amplitudaları adlanır. Superpozisiya "elektron əslində ya yuxarı, ya aşağıdır, biz sadəcə bilmirik" demək deyil. Belə statistik qarışıq başqa istiqamətdə aparılan ölçmələrdə superpozisiyadan fərqli nəticələr verərdi və interferensiya təcrübələri bu fərqi eksperimental olaraq aşkar edir.
 
 ## Addım 3.3. Şrödinger tənliyi: deterministik təkamül
@@ -109,6 +126,24 @@ Sonrakı bütün mübahisə bu iki prosesin münasibəti ətrafında gedir. Koll
 Heyzenberqin münasibəti Kennard (1927) və Robertson (1929) tərəfindən ciddi riyazi formada isbat olunmuşdur:
 
 $$\Delta x\,\Delta p\; \geq \; \frac{\hslash}{2},\qquad\qquad \Delta A\,\Delta B\; \geq \; \frac{1}{2}\,\left| \left\langle \left\lbrack \widehat{A},\widehat{B} \right\rbrack \right\rangle \right|$$
+
+::: {.izah sim="qeyri-mueyyenlik"}
+Sözlə
+:   Eyni hazırlanmış çoxlu hissəcikdə mövqe ölçmələrinin səpələnməsi ilə impuls ölçmələrinin səpələnməsinin hasili ħ/2-dən kiçik ola bilməz. İkinci düstur eyni qaydanı istənilən iki kəmiyyət üçün ümumiləşdirir.
+
+Simvollar
+:   - $\Delta x$ — mövqenin standart meyli: ölçmə nəticələrinin orta qiymət ətrafında nə qədər səpələndiyi.
+    - $\Delta p$ — impulsun (kütlə × sürət) standart meyli.
+    - $\hslash$ — Plank sabiti ($h/2\pi$).
+    - $\widehat{A}$, $\widehat{B}$ — istənilən iki ölçülən kəmiyyətin operatorları.
+    - $[\widehat{A},\widehat{B}] = \widehat{A}\widehat{B} - \widehat{B}\widehat{A}$ — kommutator; $\langle \ldots \rangle$ — orta qiymət.
+
+Nümunə
+:   Mövqe və impuls üçün $[\widehat{x},\widehat{p}] = i\hslash$, ona görə ikinci düstur birincini verir: $\frac{1}{2}|i\hslash| = \hslash/2$. Paket iki dəfə daraldılsa, Δp üçün alt hədd ħ/(2Δx) iki dəfə artır; Qauss paketində Δp də məhz iki dəfə böyüyür.
+
+Determinizm üçün
+:   Bu, ansamblın statistikası haqqında riyazi teoremdir (statistik oxunuş). Özlüyündə determinizmi təkzib etmir: de Broyl–Bom nəzəriyyəsində dəqiq trayektoriyalar var və münasibət yenə ödənir (6.2).
+:::
 
 Bu münasibətin üç oxunuşu mövcuddur:
 

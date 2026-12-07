@@ -18,6 +18,24 @@ Eyni empirik proqnozları verən interpretasiyalar determinizm sualına bir-biri
 
 $$\frac{d\mathbf{Q}_{k}}{dt}\; = \; \frac{\hslash}{m_{k}}\, Im\left( \frac{\nabla_{k}\psi}{\psi} \right)\left( \mathbf{Q}_{1},\ldots,\mathbf{Q}_{N} \right)$$
 
+::: {.izah qat="laplas" sim="bom"}
+Sözlə
+:   Hər hissəciyin sürəti dalğa funksiyasının həmin anda bütün hissəciklərin mövqelərindəki formasından birmənalı hesablanır. Mövqelər və ψ məlumdursa, trayektoriyalar tam müəyyəndir.
+
+Simvollar
+:   - $\mathbf{Q}_{k}$ — k-cı hissəciyin mövqeyi; $\frac{d\mathbf{Q}_{k}}{dt}$ — onun sürəti.
+    - $m_{k}$ — k-cı hissəciyin kütləsi; $\hslash$ — Plank sabiti.
+    - $\psi$ — Şrödinger tənliyi ilə dəyişən dalğa funksiyası; $\nabla_{k}\psi$ — onun k-cı hissəciyin koordinatlarına görə dəyişmə sürəti (qradiyent).
+    - $Im$ — kompleks ədədin xəyali hissəsi.
+    - $\left( \mathbf{Q}_{1},\ldots,\mathbf{Q}_{N} \right)$ — ifadə bütün N hissəciyin eyni andakı mövqelərində hesablanır.
+
+Nümunə
+:   Bir hissəcik üçün ψ müstəvi dalğadırsa, $\psi \propto e^{ipx/\hslash}$, onda $\frac{\nabla\psi}{\psi} = ip/\hslash$ və sürət $p/m$ alınır: adi klassik sürət. İki yarıqlı təcrübədə isə ψ-nin forması trayektoriyaları ekranda zolaqlara yığır.
+
+Determinizm üçün
+:   Tam Laplas qatı: təsadüf yalnız başlanğıc mövqeləri bilməməyimizdən gəlir (kvant tarazlığı, |ψ|²). Qiyməti qeyri-lokallıqdır: bir hissəciyin sürəti istənilən qədər uzaq hissəciklərin ani mövqelərindən asılıdır.
+:::
+
 - **Determinizm:** tam deterministikdir. Kollaps fundamental proses deyil; ölçmə adi fiziki qarşılıqlı təsirdir. Effektiv "kollaps" dalğa funksiyasının boş budaqlarının hissəciklərə təsirini praktik olaraq itirməsindən irəli gəlir.
 - **Ehtimalın statusu:** epistemikdir. Başlanğıc mövqelər \|ψ\|² paylanmasına uyğundur (kvant tarazlığı) və Born qaydası bu tarazlıqdan çıxır. Ehtimal Laplas ruhunda məlumatsızlıqdır, lakin bu məlumatsızlıq prinsipialdır (bax: 5.7).
 - **Qiymət:** açıq qeyri-lokallıq — bir hissəciyin sürəti istənilən qədər uzaq digər hissəciklərin ani mövqelərindən asılıdır. Bu, üstün zaman qatının (ing. *preferred foliation*) tələb olunmasına və nisbilik nəzəriyyəsinin ruhu ilə gərginliyə gətirir, baxmayaraq ki, siqnal göndərməyə imkan vermir. Kvant sahə nəzəriyyəsinə genişləndirilməsi də əlavə çətinliklər yaradır.

@@ -432,3 +432,19 @@ test("every tool explains itself: question, steps or questions answered by the t
     for (const [, label] of guide.matchAll(/«([^»]+)»/g)) assert.ok(rest.includes(label), `${n}: «${label}» is not a control of this tool`);
   }
 });
+
+test("every display formula has its «Düsturu izah et» box with the four parts", () => {
+  const book = new URL("../../book/", import.meta.url);
+  let n = 0;
+  for (const f of readdirSync(book).filter((x) => x.endsWith(".md"))) {
+    const md = readFileSync(new URL(f, book), "utf8");
+    for (const m of md.matchAll(/\$\$[\s\S]*?\$\$\n/g)) {
+      const after = md.slice(m.index + m[0].length).replace(/^\n/, "");
+      assert.ok(after.startsWith("::: {.izah"), `${f}: no explanation after ${m[0].slice(0, 40)}`);
+      const box = after.slice(0, after.indexOf("\n:::\n"));
+      for (const part of ["Sözlə", "Simvollar", "Nümunə", "Determinizm üçün"]) assert.ok(box.includes("\n" + part + "\n:   "), `${f}: ${part} missing`);
+      n++;
+    }
+  }
+  assert.equal(n, 14);
+});

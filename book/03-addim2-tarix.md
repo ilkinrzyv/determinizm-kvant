@@ -33,6 +33,24 @@ $$\frac{d^{2}r}{dt^{2}} = \sqrt{r},\quad\quad r(t) = \left\{ \begin{matrix}
 \frac{(t - T)^{4}}{144}, & t \geq T
 \end{matrix} \right.$$
 
+::: {.izah sim="norton"}
+Sözlə
+:   Günbəzin zirvəsindəki kürənin təcili zirvədən məsafənin kvadrat kökünə bərabərdir. Bu tənliyin həlli yeganə deyil: kürə ya həmişə sükunətdə qalır, ya da istənilən T anında özbaşına hərəkətə başlayır.
+
+Simvollar
+:   - $r$ — kürənin günbəz səthi boyunca zirvədən məsafəsi.
+    - $\frac{d^{2}r}{dt^{2}}$ — təcil: məsafənin zamana görə ikinci törəməsi.
+    - $\sqrt{r}$ — günbəzin formasından gələn qüvvə (uyğun vahidlərdə): zirvədə sıfırdır, uzaqlaşdıqca böyüyür.
+    - $T$ — hərəkətin başladığı an; ixtiyaridir.
+    - $\frac{(t - T)^{4}}{144}$ — T anından sonrakı yol: yavaş başlayır, sonra sürətlənir.
+
+Nümunə
+:   Həll yoxlanılır: $r = (t - T)^{4}/144$ üçün təcil $(t - T)^{2}/12$-dir, $\sqrt{r}$ də $(t - T)^{2}/12$-dir. T = 2 seçilsə, t = 8 anında kürə zirvədən 9 vahid uzaqdadır; T = 5 seçilsə, eyni anda cəmi 81/144 ≈ 0,56 vahid. Bu həllərin hamısı, $r(t) = 0$ da, eyni başlanğıcdan çıxır: zirvədə sükunət.
+
+Determinizm üçün
+:   Klassik Nyuton qanunu burada Montequ–Erman tərifini (1.2) pozur: eyni vəziyyətdən sonsuz sayda gələcək çıxır. Səbəb r = 0 nöqtəsində Lipşits şərtinin ödənməməsidir.
+:::
+
 Burada T ixtiyaridir; r(t) = 0 da həll olduğu üçün eyni başlanğıc şərtdən sonsuz sayıda gələcək çıxır. Səbəb budur ki, tənliyin sağ tərəfi r = 0 nöqtəsində Lipşits şərtini ödəmir və həllin yeganəlik teoremi işləmir.
 
 ```sim norton

@@ -14,7 +14,7 @@ paths: ["book/**", "build/split_docx.py"]
   `::: {.izah qat="laplas|born|iki" sim="<tool on the same page>"}` holding a definition list with Sözlə / Simvollar /
   Nümunə / Determinizm üçün. The build makes it a folded «Düsturu izah et» box marked as a reader's aid, not the
   dissertation's text; it stays out of the guide, terms, citations, cross-refs and print. Claude drafts, the owner
-  approves the wording; numbers must match the text (0,75, 2√2 ≈ 2,83). Drafted so far: 3.3, 3.4, 5.3 (S ≤ 2).
+  approves the wording; numbers must match the text (0,75, 2√2 ≈ 2,83). All 14 display formulas have one (a test checks it).
 - Explainer video: ```` ```video iki-yariq ```` with `caption:` and `label:` lines → `book/video/iki-yariq.mp4` +
   `.jpg` poster, rendered from `video/` (Remotion: `cd video && npm run render:iki-yariq && npm run poster:iki-yariq`).
   It goes before the tool it introduces.

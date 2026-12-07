@@ -63,11 +63,43 @@ Bell (1981) sonralar qeyd edirdi ki, determinizmin onun analizinin ilkin fərziy
 
 $$P(A,B \mid a,b,\lambda)\; = \; P(A \mid a,\lambda)\, P(B \mid b,\lambda)$$
 
+::: {.izah qat="born"}
+Sözlə
+:   λ verildikdə Alisa və Bobun nəticələrinin birgə ehtimalı ayrı-ayrı ehtimalların hasilinə bərabərdir. Hər tərəfin nəticə ehtimalı yalnız öz parametrindən və λ-dan asılıdır.
+
+Simvollar
+:   - $P(A,B \mid a,b,\lambda)$ — a, b parametrləri və λ verildikdə Alisanın A, Bobun B nəticəsini birlikdə alma ehtimalı; "$\mid$" işarəsi "verildikdə" deməkdir.
+    - $P(A \mid a,\lambda)$ — Alisanın nəticə ehtimalı: yalnız onun öz parametri a və λ-dan asılıdır.
+    - $\lambda$ — keçmiş işıq konuslarındakı vəziyyətin tam təsviri, gizli parametrlər də daxil.
+
+Nümunə
+:   Tutaq ki, λ verildikdə Alisanın +1 alma ehtimalı 0,6, Bobunku 0,5-dir. Faktorlaşma deyir ki, ikisinin birlikdə +1 alma ehtimalı 0,6 × 0,5 = 0,3-dür. Nəticələr arasındakı korrelyasiya yalnız λ-nın cütdən cütə dəyişməsindən gələ bilər.
+
+Determinizm üçün
+:   Şərt ehtimallarla yazılıb və nəticələrin təsadüfi olmasına icazə verir. Buna görə bu şərt ölçmə müstəqilliyi ilə birlikdə CHSH bərabərsizliyini determinizm fərziyyəsi olmadan verir.
+:::
+
 Bu şərt və ölçmə müstəqilliyi birlikdə CHSH bərabərsizliyini verir; determinizm fərziyyəsi tələb olunmur. Hovard Vayzman (Howard Wiseman, 2014) bu iki arqumenti "Con Bellin iki teoremi" adlandırır.
 
 **Addım 3. Carrett–Şimoni ayrılışı.** Con Carrett (Jon Jarrett, 1984) göstərmişdir ki, faktorlaşma iki müstəqil şərtin birləşməsidir; Abner Şimoni (Abner Shimony, 1984) onları aşağıdakı kimi adlandırmışdır:
 
 $$\text{PI:}\; P(A \mid a,b,\lambda) = P(A \mid a,\lambda)\qquad\qquad \text{OI:}\; P(A \mid a,b,B,\lambda) = P(A \mid a,b,\lambda)$$
+
+::: {.izah qat="born"}
+Sözlə
+:   Faktorlaşma iki ayrı şərtə bölünür. PI: Alisanın nəticə ehtimalı Bobun hansı parametri seçməsindən asılı deyil. OI: Bobun hansı nəticəni aldığından da asılı deyil.
+
+Simvollar
+:   - PI — parametr müstəqilliyi; OI — nəticə müstəqilliyi.
+    - $P(A \mid a,b,\lambda)$ — Bobun parametri b də verildikdə Alisanın nəticə ehtimalı; PI deyir ki, b-ni bilmək bu ehtimalı dəyişmir.
+    - $P(A \mid a,b,B,\lambda)$ — Bobun nəticəsi B də verildikdə; OI deyir ki, B-ni bilmək Alisanın ehtimalını dəyişmir.
+
+Nümunə
+:   Deterministik nəzəriyyədə λ verildikdə hər ehtimal 0 və ya 1-dir; bu halda Bobun nəticəsini bilmək heç nə əlavə etmir və OI avtomatik ödənir. Bom nəzəriyyəsi PI-ni pozur. İndeterministik nəzəriyyələr isə PI-ni saxlayıb OI-ni poza bilər.
+
+Determinizm üçün
+:   Bell bərabərsizliyinin pozulması bu iki şərtdən ən azı birinin pozulmasını tələb edir. Deterministik nəzəriyyə üçün bu, məhz parametr müstəqilliyidir (bu bölmənin 4-cü addımı).
+:::
 
 - **Parametr müstəqilliyi (PI):** Alisanın nəticəsi Bobun parametr seçimindən asılı deyil.
 - **Nəticə müstəqilliyi (OI):** Alisanın nəticəsi Bobun nəticəsindən asılı deyil.
@@ -205,6 +237,22 @@ Herman 1935-ci ildə, Bell teoremindən 29 il əvvəl yazırdı. Bell korrelyasi
 **Sualın dəqiq qoyuluşu.** Bell teoremi ölçmə müstəqilliyi fərziyyəsinə əsaslanır (bax: 5.3):
 
 $$\rho(\lambda \mid a,b)\; = \; \rho(\lambda)$$
+
+::: {.izah}
+Sözlə
+:   Cütlərin gizli parametrlərinin paylanması Alisa və Bobun hansı parametrləri seçəcəyindən asılı deyil. Başqa sözlə, seçimlər ölçülən hissəciklərlə statistik əlaqəli deyil.
+
+Simvollar
+:   - $\rho(\lambda)$ — gizli parametr λ-nın paylanması: hansı λ-nın nə qədər tez-tez rast gəldiyi.
+    - $\rho(\lambda \mid a,b)$ — yalnız a və b seçildiyi hallarda λ-nın paylanması.
+    - $a$, $b$ — Alisa və Bobun parametr seçimləri.
+
+Nümunə
+:   Dərman sınağında xəstələrin hansı qrupa düşəcəyi püşklə seçilir ki, qruplar başqa cəhətdən fərqlənməsin. Bell testində də parametrlər təsadüfi seçilir; şərt deyir ki, bu seçim cütlərin xassələri ilə əlaqəli deyil. Superdeterminizmdə isə seçim də, λ da ortaq başlanğıc şərtlərdən gəlir və əlaqəli ola bilər.
+
+Determinizm üçün
+:   Bu, metafizik iradə azadlığı yox, metodoloji statistik müstəqillik fərziyyəsidir. Ondan imtina edən superdeterminizm lokal və deterministik qala bilər (6.6), amma randomizə edilmiş təcrübələrin etibarlılığı sual altına düşür.
+:::
 
 Bu fərziyyə çox vaxt "azad seçim" və ya "azad iradə" fərziyyəsi adlandırılır; superdeterminizm ondan imtina edir (bax: 6.6). Sual iki hissədən ibarətdir: bu fərziyyənin epistemoloji statusu nədir və ondan imtina elmi metodu pozurmu?
 

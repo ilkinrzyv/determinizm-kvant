@@ -26,6 +26,24 @@ Riçard Montequ (Richard Montague, 1974) və Con Erman (John Earman, 1986) xətt
 
 $$\forall\, W,W' \in \mathcal{M}_{L}:\quad\quad W\left( t_{0} \right) = W'\left( t_{0} \right)\; \Longrightarrow \; W(t) = W'(t)\quad\text{bütün }t\text{ üçün}$$
 
+::: {.izah qat="laplas" sim="dunyalar"}
+Sözlə
+:   L qanunlarına tabe olan iki mümkün dünya hər hansı bir anda tam eyni vəziyyətdədirsə, onlar bütün digər anlarda da eynidir. Yəni qanunlar bir anın vəziyyətindən bütün tarixi, gələcəyi də, keçmişi də birmənalı müəyyən edir.
+
+Simvollar
+:   - $\forall$ — "istənilən", "hər bir".
+    - $W$, $W'$ — iki mümkün dünya: hər biri bütün zaman boyunca bir tarixdir.
+    - $\mathcal{M}_{L}$ — L qanunlarına tabe olan bütün mümkün dünyaların çoxluğu; $\in$ "daxildir" deməkdir.
+    - $W(t_{0})$ — dünyanın $t_{0}$ anındakı vəziyyəti.
+    - $\Longrightarrow$ — "onda", "buradan çıxır".
+
+Nümunə
+:   Nyuton mexanikasında iki dünyanın bütün hissəciklərinin mövqe və sürətləri $t_{0}$ anında eynidirsə və tənliyin həlli yeganədirsə, onların bütün keçmişi və gələcəyi də eynidir. Stoxastik qanunda isə eyni vəziyyətdən fərqli gələcəklər çıxa bilər; Nortonun günbəzi (2.3) bunun klassik fizikada da mümkün olduğunu göstərir.
+
+Determinizm üçün
+:   Tərifdə bilik, proqnoz və ya müşahidəçi yoxdur: determinizm qanunların xassəsidir. Sual tənliklərin həllinin yeganəliyi sualına çevrilir.
+:::
+
 Bu tərifin üç üstünlüyü var:
 
 1.  Bilik, hesablama və müşahidəçi kimi epistemik anlayışlardan azaddır.

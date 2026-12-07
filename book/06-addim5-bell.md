@@ -43,6 +43,22 @@ Bell belə bir sual qoydu: Bom nəzəriyyəsinin qeyri-lokallığı onun təsad�
 
 $$s(\lambda)\; = \; A\,(B - B')\; + \; A'\,(B + B')$$
 
+::: {.izah qat="laplas" sim="chsh"}
+Sözlə
+:   Hər cüt dörd cavabı əvvəlcədən daşıyırsa (A, A′, B, B′, hər biri +1 və ya −1), bu dörd ədəddən qurulan s(λ) həmişə ya +2, ya −2 olur.
+
+Simvollar
+:   - $\lambda$ — cütün gizli parametri: cütün əvvəlcədən "yazılmış" bütün cavabları.
+    - $A$, $A'$ — Alisanın a və a′ parametrlərində alacağı nəticələr; $B$, $B'$ — Bobun b və b′-də alacağı nəticələr. Hər biri +1 və ya −1-dir.
+    - $s(\lambda)$ — bu cüt üçün hesablanan ədəd.
+
+Nümunə
+:   A = A′ = B = B′ = +1 olsa, s = (+1)·0 + (+1)·2 = 2. Yalnız B′ = −1 olsa, s = (+1)·2 + (+1)·0 = 2. A′ = −1, qalanları +1 olsa, s = (+1)·0 + (−1)·2 = −2. Mümkün 16 cədvəlin hamısında nəticə ±2-dir; CHSH alətinin «Ətraflı» bölməsində hamısı göstərilir.
+
+Determinizm üçün
+:   Bu, lokal deterministik modelin qatıdır: hər cüt nəticələrini əvvəlcədən daşıyır. Növbəti addımda orta qiymət S ≤ 2 həddini verir.
+:::
+
 *Addım 3.* B və B′ ya bərabərdir, ya da əks işarəlidir. B = B′ olarsa, birinci mötərizə 0, ikincisi ±2 olur; B = −B′ olarsa, birinci mötərizə ±2, ikincisi 0 olur. Hər iki halda s(λ) = ±2.
 
 *Addım 4.* Bütün cütlər üzrə orta qiymət götürək və korrelyasiyanı E(a, b) = ⟨A·B⟩ ilə işarə edək. ±2 qiymətlərinin orta qiyməti modulca 2-dən böyük ola bilmədiyi üçün:
@@ -71,6 +87,22 @@ Bu, CHSH bərabərsizliyidir: istənilən lokal gizli parametr nəzəriyyəsi on
 *Addım 5.* Kvant mexanikası sinqlet halda olan spin cütü üçün korrelyasiyanı E(a, b) = −cos θ kimi proqnozlaşdırır; burada θ parametrlər arasındakı bucaqdır. a = 0°, a′ = 90°, b = 45°, b′ = 135° seçildikdə:
 
 $$S_{QM}\; = \; \left| - \frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2} \right|\; = \; 2\sqrt{2}\; \approx \; 2,83\; > \; 2$$
+
+::: {.izah qat="born" sim="korrelyasiya"}
+Sözlə
+:   Kvant mexanikası sinqlet cüt üçün korrelyasiyanı −cos θ kimi proqnozlaşdırır. Seçilmiş dörd bucaqda CHSH ifadəsinin dörd həddinin hər biri −√2/2-dir, cəmlərinin modulu isə 2√2 ≈ 2,83-dür: lokal hədd olan 2-dən böyük.
+
+Simvollar
+:   - $S_{QM}$ — kvant mexanikasının proqnozlaşdırdığı S.
+    - $-\frac{\sqrt{2}}{2}$ — hər bir hədd. Üç cütdə bucaq fərqi 45°-dir və E = −cos 45°. Dördüncüdə, (a, b′) cütündə, fərq 135°-dir və E = −cos 135° = +√2/2, amma S-ə mənfi işarə ilə daxil olur.
+    - $2\sqrt{2}$ — Tsirelson həddi: kvant mexanikasında mümkün maksimum.
+
+Nümunə
+:   √2/2 ≈ 0,707, belə dörd hədd: 4 × 0,707 ≈ 2,83. Bucaqlar başqa seçiləndə S kiçilə bilər: dörd parametr eyni olsa, hər E = −1 olur və S = |−1 + 1 − 1 − 1| = 2.
+
+Determinizm üçün
+:   Bu, Born qatıdır: ölçmə statistikasının proqnozu. 2,83 > 2 olduğu üçün bu proqnozları heç bir lokal gizli parametr modeli təkrarlaya bilməz. Hədəf lokallıqdır, determinizm deyil (bu bölmənin sonundakı «Mühüm qeyd»).
+:::
 
 ```sim korrelyasiya
 ```

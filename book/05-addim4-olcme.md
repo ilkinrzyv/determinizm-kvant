@@ -11,6 +11,23 @@
 
 $$\left( \alpha\,\left| \uparrow \right\rangle + \beta\,\left| \downarrow \right\rangle \right) \otimes \left| G_{0} \right\rangle\; \overset{\; \widehat{U}\; }{\rightarrow}\; \alpha\,\left| \uparrow \right\rangle\left| G_{\uparrow} \right\rangle\; + \; \beta\,\left| \downarrow \right\rangle\left| G_{\downarrow} \right\rangle$$
 
+::: {.izah qat="laplas" sim="olcme"}
+Sözlə
+:   Elektron superpozisiyadadırsa, ölçmə cihazı ilə qarşılıqlı təsirdən sonra cihaz da superpozisiyaya düşür: "↑ göstərir" və "↓ göstərir" halları elektronun çəkiləri ilə birlikdə qalır.
+
+Simvollar
+:   - $\otimes$ — iki sistemin, elektron və cihazın, birgə halı.
+    - $\left| G_{0} \right\rangle$ — cihazın "hazır" halı; $\left| G_{\uparrow} \right\rangle$, $\left| G_{\downarrow} \right\rangle$ — "↑ göstərir" və "↓ göstərir" halları.
+    - $\widehat{U}$ — ölçmə qarşılıqlı təsiri zamanı Şrödinger tənliyinin verdiyi təkamül (3.3).
+    - $\alpha$, $\beta$ — elektronun amplitudaları; ölçmədən sonra onlar elektron və cihaz cütünə keçir.
+
+Nümunə
+:   ↑ halındakı elektron ($\alpha = 1$, $\beta = 0$) cihazı tək $G_{\uparrow}$ halına keçirir: problem yoxdur. $\alpha = \beta = 1/\sqrt{2}$ olduqda isə xəttilik nəticəni də bölür: cihaz eyni çəki ilə həm $G_{\uparrow}$, həm $G_{\downarrow}$ halındadır.
+
+Determinizm üçün
+:   Bu, Laplas qatıdır və problem də buradadır: deterministik təkamül tək nəticə vermir. Tək nəticə üçün ya tənlik ölçmədə pozulmalı, ya dalğa funksiyası tam təsvir sayılmamalı, ya da hər iki nəticə reallaşmalıdır (4.1-in 6-cı bəndi).
+:::
+
 5.  Nəticədə cihazın özü "↑ göstərir" və "↓ göstərir" hallarının superpozisiyasına düşür. Lakin biz həmişə yalnız bir müəyyən nəticə görürük.
 6.  Deməli, ya Şrödinger tənliyi ölçmə zamanı pozulur, ya dalğa funksiyası reallığın tam təsviri deyil, ya da hər iki nəticə həqiqətən reallaşır.
 
