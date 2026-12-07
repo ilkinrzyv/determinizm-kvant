@@ -24,7 +24,7 @@ export function theme(el) {
   return {
     paper: v("--paper"), paper2: v("--paper-2"), ink: v("--ink"), ink2: v("--ink-2"), ink3: v("--ink-3"),
     rule: v("--rule"), laplas: v("--laplas"), laplasSoft: v("--laplas-soft"), born: v("--born"),
-    bornSoft: v("--born-soft"), mono: v("--font-mono"), display: v("--font-display"),
+    bornSoft: v("--born-soft"), mono: v("--font-label"), display: v("--font-display"),
   };
 }
 

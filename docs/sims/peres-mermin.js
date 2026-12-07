@@ -35,7 +35,7 @@ export default function mount(el) {
     result: "512 variantın heç biri altı şərtin hamısını ödəmir — ən yaxşısı 5/6. Doqquz qiymətin hasilini sətirlər üzrə hesablasaq +1, sütunlar üzrə −1 alınır. Deməli, istənilən deterministik gizli parametr nəzəriyyəsi kontekstual olmalıdır: nəticə hansı kəmiyyətlərin birlikdə ölçüldüyündən də asılıdır. Teorem determinizmi təkzib etmir (Bom nəzəriyyəsi məhz belədir).",
   });
   const grid = h("div", { style: "display:grid;grid-template-columns:repeat(3,minmax(3.2rem,4.6rem)) auto;gap:.45rem;align-items:center;justify-content:center" });
-  const score = h("p", { style: "font:500 1.05rem var(--font-mono);margin:.2rem 0 .8rem" });
+  const score = h("p", { style: "font:500 1.05rem var(--font-label);margin:.2rem 0 .8rem" });
   const why = h("div", { class: "card note", hidden: true },
     h("b", {}, "Niyə mümkün deyil? "),
     "Doqquz ədədin hamısının hasilini iki yolla hesablayaq. Sətirlər üzrə: (+1)·(+1)·(+1) = +1. Sütunlar üzrə: (+1)·(+1)·(−1) = −1. Amma hər xana hər hesabda düz bir dəfə iştirak edir, deməli, iki hasil eyni olmalıdır. Ziddiyyət: ölçmədən əvvəl müəyyən olan, kontekstdən asılı olmayan qiymətlər yoxdur.");

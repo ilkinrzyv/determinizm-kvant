@@ -65,7 +65,7 @@ export default function mount(el) {
       if (e !== era) { era = e; list.append(h("li", { class: "mono", style: "margin:1rem 0 .4rem;position:relative;left:-.2rem" }, ERAS[e])); }
       const col = tone === "l" ? t.laplas : tone === "b" ? t.born : t.ink3, isOpen = open.has(i);
       const btn = h("button", { type: "button", "aria-expanded": String(isOpen), style: "all:unset;cursor:pointer;display:block;width:100%" },
-        h("span", { style: `font:500 .7rem var(--font-mono);color:${t.ink3};margin-right:.5rem` }, when),
+        h("span", { style: `font:500 .7rem var(--font-label);color:${t.ink3};margin-right:.5rem` }, when),
         h("span", { style: "font:500 1rem var(--font-display)" }, who));
       btn.addEventListener("click", () => { isOpen ? open.delete(i) : open.add(i); draw(); });
       const dot = h("span", { style: `position:absolute;left:-1.82rem;top:.35rem;width:.62rem;height:.62rem;border-radius:50%;background:${tone === "b" ? col : t.paper2};border:2px solid ${col}` });

@@ -33,7 +33,8 @@ you press "Yenilə" or unregister it (DevTools → Application, or `navigator.se
 - `book/video/`: explainer videos rendered from `video/` (mp4 + jpg poster), placed with ```` ```video name ```` blocks.
 - `sims/<name>.js`: one interactive tool per file (contract in `.claude/rules/sims.md`); shared helpers in
   `sims/lib/`, chrome CSS `sims/sim.css`, gallery `sims/index.html` (`?only=chsh`).
-- `design/`: `tokens.css` (fonts, colours, base — shared), `konsept.html`, and `aletler.md` — the list of all ~40
+- `design/`: `tokens.css` (fonts, colours, base — shared), `stipple-*.svg` (dot tiles), `konsept.html` (old v0
+  concept), and `aletler.md` — the list of all ~40
   illustrations/tools with status. Read `aletler.md` to pick the next tool; mark ✓ when one is done.
 - `build/`: `build_site.py`, `katex_render.mjs` (math pre-rendered at build time), `app.css` / `app.js` (site look
   and behaviour), `sw.template.js`, `icons.py`, `split_docx.py`, `vendor.mjs`, tests.

@@ -46,7 +46,7 @@ export default function mount(el) {
   const cols = PATHS.map((p) => {
     const btn = h("button", { type: "button", "aria-pressed": "false", style: "display:block;width:100%;text-align:left;border-radius:10px;padding:.6rem .75rem;text-transform:none;letter-spacing:0" },
       h("span", { style: "display:block;font:500 .98rem var(--font-display)" }, p.name),
-      h("span", { style: "display:block;font:500 .66rem var(--font-mono);opacity:.75;margin-top:.15rem" }, "imtina: " + p.drop));
+      h("span", { style: "display:block;font:500 .66rem var(--font-label);opacity:.75;margin-top:.15rem" }, "imtina: " + p.drop));
     btn.addEventListener("click", () => { dropped.has(p.key) ? dropped.delete(p.key) : dropped.add(p.key); draw(); });
     const stem = h("div", { style: "width:0;height:1.1rem;margin:0 auto;border-left:1.5px solid var(--rule)" });
     const box = h("div", { class: "card", style: "transition:opacity .2s,border-color .2s" },

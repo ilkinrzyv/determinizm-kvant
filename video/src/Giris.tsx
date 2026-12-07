@@ -9,11 +9,11 @@ export const Giris: React.FC = () => {
 
   return (
     // lang="az": uppercase "i" becomes "İ" (the label below is text-transformed).
-    <AbsoluteFill lang="az" style={{ backgroundColor: "#F3EEE4", padding: "150px 160px 120px" }}>
+    <AbsoluteFill lang="az" style={{ backgroundColor: "#F8F8F5", padding: "150px 160px 120px" }}>
       <Interactive.Div
         name="Etiket"
         style={{
-          fontFamily: "JetBrains Mono",
+          fontFamily: "Literata",
           fontSize: 28,
           fontWeight: 500,
           letterSpacing: "0.12em",
@@ -31,7 +31,7 @@ export const Giris: React.FC = () => {
         name="Başlıq"
         style={{
           marginTop: 36,
-          fontFamily: "Fraunces",
+          fontFamily: "Libre Bodoni",
           fontSize: 104,
           fontWeight: 500,
           fontVariationSettings: '"SOFT" 100, "WONK" 1',
@@ -51,13 +51,13 @@ export const Giris: React.FC = () => {
       >
         Kvant fizikası işığında
         <br />
-        <span style={{ color: "#25368A" }}>determinizm</span> və <span style={{ color: "#C4461C" }}>indeterminizm</span>
+        <span style={{ color: "#1E4A86" }}>determinizm</span> və <span style={{ color: "#B3173F" }}>indeterminizm</span>
       </Interactive.Div>
       <Interactive.Div
         name="Alt başlıq"
         style={{
           marginTop: 28,
-          fontFamily: "Newsreader",
+          fontFamily: "Literata",
           fontStyle: "italic",
           fontSize: 50,
           color: "#5A554C",

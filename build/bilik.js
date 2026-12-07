@@ -143,7 +143,7 @@ function make() {
   out = el("div", { class: "bilik-out" });
   const x = el("button", { type: "button" }, "Bağla ×");
   panel = el("div", { id: "bilik", class: "bilik", role: "dialog", "aria-label": "Bələdçi: dissertasiyada axtarış" },
-    el("div", { class: "bilik-head" }, el("span", { class: "k" }, "Bələdçi · yalnız dissertasiyanın mətni"), x), input, status, out);
+    el("div", { class: "bilik-head" }, el("span", { class: "k" }, el("b", {}, "Bələdçi"), " yalnız dissertasiyanın mətni"), x), input, status, out);
   document.body.append(panel);
   x.addEventListener("click", () => close());
   input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(render, 120); });

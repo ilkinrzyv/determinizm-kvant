@@ -59,7 +59,7 @@ export const Basliq: React.FC = () => {
           opacity: interpolate(frame, [1 * fps, 1.9 * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
         }}
       >
-        <span style={{ color: "#25368A" }}>dalğa</span> və <span style={{ color: "#C4461C" }}>hissəcik</span> görünüşü
+        <span style={{ color: "#1E4A86" }}>dalğa</span> və <span style={{ color: "#B3173F" }}>hissəcik</span> görünüşü
       </Interactive.Div>
     </AbsoluteFill>
   );

@@ -430,8 +430,8 @@ def head(title, desc=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<meta name="theme-color" content="#F3EEE4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8F8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15181D" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -467,7 +467,9 @@ def toc_html(pages, current=None):
 
 
 def chapter_page(p, prev, nxt, toc):
-    num = f'<div class="numeral" aria-hidden="true">{p["numeral"]}</div>' if p["numeral"] else ""
+    # stipple density: steps 1–2 are the classical, engraved line; from step 3 the Born dots grow (as in sims/marsrut.js)
+    d = {"1": 0, "2": 0, "3": 1, "4": 1, "5": 2, "6": 2, "7": 3, "8": 3}.get(p["numeral"], 1)
+    num = f'<div class="numeral stip d{d}" data-t="{p["numeral"]}" aria-hidden="true">{p["numeral"]}</div>' if p["numeral"] else ""
     nav = '<nav class="pager">' + (
         f'<a class="prev" href="{prev["slug"]}.html"><span class="k">← {html.escape(prev["kicker"])}</span>{html.escape(prev["short"])}</a>' if prev else "<span></span>") + (
         f'<a class="next" href="{nxt["slug"]}.html"><span class="k">{html.escape(nxt["kicker"])} →</span>{html.escape(nxt["short"])}</a>' if nxt else "<span></span>") + "</nav>"
@@ -480,7 +482,7 @@ def chapter_page(p, prev, nxt, toc):
   {nav}
 </main>
 <aside id="toc" class="toc" hidden><div class="k">Mündəricat</div>{toc}</aside>
-<footer class="foot"><span>İlkin Rzayev · magistr dissertasiyası</span><a href="sims/">Alətlər qalereyası</a></footer>
+<footer class="foot"><span>İlkin Rzayev, magistr dissertasiyası</span><a href="sims/">Alətlər qalereyası</a></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>
@@ -495,25 +497,22 @@ def index_page(pages, toc):
 {topbar()}
 <main>
   <section class="cover">
-    <div class="k">Magistr dissertasiyası · Fəlsəfə · 2026</div>
-    <h1><span class="l">Determinizm</span> və <em>indeterminizm</em></h1>
+    <h1>Determinizm <span class="va">və</span> <span class="stip d3" data-t="indeterminizm">indeterminizm</span></h1>
     <p class="sub">kvant fizikası işığında — addım-addım fəlsəfi təhlil</p>
     <figure class="sim-slot bare" data-sim="lovhe" data-opts="{{}}"></figure>
-    <div class="byline"><span>İlkin Rzayev</span><a class="resume" id="resume" hidden href="#"></a><button type="button" class="ask" data-bilik>Sual ver: Bələdçi</button><a class="start" href="annotasiya.html">Oxumağa başla →</a></div>
+    <div class="byline"><span><b>İlkin Rzayev</b><i>Magistr dissertasiyası, fəlsəfə, 2026</i></span><a class="resume" id="resume" hidden href="#"></a><button type="button" class="ask" data-bilik>Sual ver: Bələdçi</button><a class="start" href="annotasiya.html">Oxumağa başla</a></div>
   </section>
   <section class="home-steps">
-    <div class="k">Marşrut</div>
     <h2>Səkkiz addım</h2>
     <figure class="sim-slot bare" data-sim="marsrut" data-opts="{html.escape(links)}"></figure>
   </section>
   <section class="home-toc">
-    <div class="k">Mündəricat</div>
     <h2>Bütün mətn</h2>
     {toc}
   </section>
 </main>
 <aside id="toc" class="toc" hidden><div class="k">Mündəricat</div>{toc}</aside>
-<footer class="foot"><span>İlkin Rzayev · magistr dissertasiyası</span><a href="sims/">Alətlər qalereyası</a></footer>
+<footer class="foot"><span>İlkin Rzayev, magistr dissertasiyası</span><a href="sims/">Alətlər qalereyası</a></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>
@@ -551,7 +550,7 @@ def write_pwa():
     (DOCS / "sw.js").write_text(sw, encoding="utf-8", newline="\n")
     manifest = {
         "name": SITE, "short_name": "Determinizm", "lang": "az", "start_url": "./", "scope": "./",
-        "display": "standalone", "background_color": "#F3EEE4", "theme_color": "#25368A",
+        "display": "standalone", "background_color": "#F8F8F5", "theme_color": "#1E4A86",
         "description": "Kvant fizikası işığında determinizm və indeterminizm — interaktiv magistr dissertasiyası",
         "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},

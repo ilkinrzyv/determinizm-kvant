@@ -30,7 +30,7 @@ export default function mount(el, opts = {}) {
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const nodes = titles.map((s, i) => {
     const inner = `<circle cx="${X(i)}" cy="${Y(i)}" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>
-      <text x="${X(i)}" y="${Y(i) - 44}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--ink-3)" letter-spacing=".06em">${String(i + 1).padStart(2, "0")}</text>
+      <text x="${X(i)}" y="${Y(i) - 44}" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--ink-3)" letter-spacing=".06em">${String(i + 1).padStart(2, "0")}</text>
       <text x="${X(i)}" y="${Y(i) + (i % 2 ? -22 : 34)}" text-anchor="middle" font-family="var(--font-display)" font-size="15" fill="var(--ink)">${esc(s)}</text>`;
     return links[i] ? `<a href="${links[i]}" class="route-node">${inner}</a>` : `<g>${inner}</g>`;
   }).join("");

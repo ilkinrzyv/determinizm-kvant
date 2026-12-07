@@ -5,8 +5,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#F3EEE4",
- "theme_color": "#25368A",
+ "background_color": "#F8F8F5",
+ "theme_color": "#1E4A86",
  "description": "Kvant fizikası işığında determinizm və indeterminizm — interaktiv magistr dissertasiyası",
  "icons": [
   {

@@ -103,7 +103,7 @@ export default function mount(el, opts = {}) {
     panel.replaceChildren();
     if (cfg.mode === "local") {
       const names = ["A", "A′", "B", "B′"];
-      const proof = h("p", { style: "font-family:var(--font-mono);font-size:.85rem;margin:.6rem 0" });
+      const proof = h("p", { style: "font-family:var(--font-label);font-size:.85rem;margin:.6rem 0" });
       const grid = h("div", { style: "display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-top:.5rem" });
       const cells = names.map((n, k) => {
         const b = h("button", { type: "button", class: "pm", style: "width:3.4rem;height:2.6rem;margin-right:.3rem",

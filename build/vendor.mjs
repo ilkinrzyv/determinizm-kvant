@@ -20,9 +20,8 @@ console.log(`libs/katex-${kv}`);
 
 // Fonts: latin + latin-ext subsets (Azerbaijani ə needs latin-ext), variable weight
 const FONTS = {
-  "@fontsource-variable/fraunces": /^fraunces-latin(-ext)?-full-(normal|italic)\.woff2$/,
-  "@fontsource-variable/newsreader": /^newsreader-latin(-ext)?-opsz-(normal|italic)\.woff2$/,
-  "@fontsource-variable/jetbrains-mono": /^jetbrains-mono-latin(-ext)?-wght-normal\.woff2$/,
+  "@fontsource-variable/libre-bodoni": /^libre-bodoni-latin(-ext)?-wght-(normal|italic)\.woff2$/,
+  "@fontsource-variable/literata": /^literata-latin(-ext)?-opsz-(normal|italic)\.woff2$/,
 };
 rmSync(join(root, "fonts"), { recursive: true, force: true });
 mkdirSync(join(root, "fonts"), { recursive: true });

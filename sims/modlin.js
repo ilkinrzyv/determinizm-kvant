@@ -79,7 +79,7 @@ export default function mount(el) {
       const ex = EXITS[pick];
       card.append(h("div", { class: "mono" }, pick === "K" ? "Kənara qoymaq" : `${pick}-${pick === "A" ? "dan" : "dən"} imtina`),
         h("p", { style: "font:500 1.25rem var(--font-display);margin:.3rem 0" }, ex.theory),
-        h("p", { class: ex.tone, style: "font:500 .8rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .5rem" }, ex.det),
+        h("p", { class: ex.tone, style: "font:italic 500 .9rem var(--font-label);margin:0 0 .5rem" }, ex.det),
         h("p", { style: "margin:0" }, ex.text));
     }
   }

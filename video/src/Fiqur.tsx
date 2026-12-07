@@ -5,8 +5,8 @@ import { Easing, interpolate, random, useCurrentFrame, useVideoConfig } from "re
 
 const W = 1600;
 const H = 320;
-const LAPLAS = "#25368A"; // --laplas in design/tokens.css
-const BORN = "#C4461C"; // --born
+const LAPLAS = "#1E4A86"; // --laplas in design/tokens.css
+const BORN = "#B3173F"; // --born
 
 const curve = (x: number) => H / 2 - 62 * Math.sin((x / W) * 2.2 * Math.PI + 0.35);
 
